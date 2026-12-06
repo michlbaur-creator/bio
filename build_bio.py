@@ -784,7 +784,7 @@ def _footer(base=""):
 
 def write_hub(listing):
     nf, na = len(listing["flora"]), len(listing["fauna"])
-    body = ('<div class="topbar"><a class="topbtn" id="installBtn" href="anleitung.html">📱 Als App aufs Handy</a></div>'
+    body = ('<div class="topbar"><a class="topbtn" id="installBtn" href="anleitung.html">📱 Als App installieren</a></div>'
         '<div class="hero"><img src="fauna/images/wiese/wiese-sommer.png" alt="Blühende Wiese" '
         'onerror="this.style.display=\'none\'">'
         '<div class="hero-apps"><a class="happ" href="https://flora.mibaso.de/">🌼 Flora</a>'
@@ -887,24 +887,16 @@ def write_sub(r, items):
         _shell(r["label"] + " — Bio Mibaso",r["akzent"], body, akzent=r["akzent"]))
 
 def write_anleitung():
+    # Anleitung kommt seit 6.12.2026 aus der gemeinsamen Datei https://mibaso.de/installieren.js
+    # (Repo „start“) – Texte nur dort ändern.
     steps = (
         '<div class="anl">'
         '<h1 style="font-family:Georgia,serif;font-weight:normal;color:var(--gruen);'
-        'font-size:clamp(24px,6vw,32px);margin:6px 0 4px;">Als App aufs Handy legen</h1>'
-        '<p class="lead" style="text-align:left;margin:8px 0 4px;max-width:none;">So liegt Bio Mibaso wie '
-        'eine echte App auf dem Startbildschirm — praktisch für den Unterricht.</p>'
-        '<h2>📱 iPhone / iPad</h2>'
-        '<ol><li>Im Browser oben rechts auf das <em>Teilen-Symbol</em></li>'
-        '<li><em>„In Chrome (alternativ Safari) öffnen"</em></li>'
-        '<li>Dort noch einmal auf das <em>Teilen-Symbol</em> (evtl. vorher <em>„Mehr anzeigen"</em>) → '
-        '<em>„Zum Home-Bildschirm"</em> → <em>„Hinzufügen"</em></li></ol>'
-        '<h2>🤖 Android</h2>'
-        '<p style="font-family:var(--sans);font-size:14px;margin:0 0 4px;"><strong>In Chrome:</strong></p>'
-        '<ol><li>Oben rechts auf das <em>Drei-Punkte-Menü</em> (⋮)</li>'
-        '<li><em>„App installieren"</em> oder <em>„Zum Startbildschirm hinzufügen"</em></li>'
-        '<li>Auf <em>„Installieren"</em> bzw. <em>„Hinzufügen"</em> tippen</li></ol>'
-        '<p class="tipp">Tipp: Du findest bio auch, wenn du <strong>bio.mibaso.de</strong> in die Suchmaske '
-        'eingibst — der Weg über Chrome/Safari funktioniert genauso.</p></div>')
+        'font-size:clamp(24px,6vw,32px);margin:6px 0 4px;">Als App installieren</h1>'
+        '<p class="lead" style="text-align:left;margin:8px 0 14px;max-width:none;">So liegt Bio Mibaso wie '
+        'eine echte App auf Handy, Tablet oder Computer — praktisch für den Unterricht.</p>'
+        '<div data-mibaso-install-seite></div></div>'
+        '<script src="https://mibaso.de/installieren.js" defer data-app="Bio Mibaso" data-farbe="#2F4F3E"></script>')
     body = ('<div class="subkopf"><a class="zurueck" href="index.html">‹ Bio Mibaso</a></div>'
             + steps + _footer(""))
     open(os.path.join(BIO, "anleitung.html"), "w", encoding="utf-8").write(
