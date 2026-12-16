@@ -129,7 +129,7 @@ ul.clean{margin:0;padding-left:1.2em;display:grid;gap:5px}
 .bogen .b-info{font-size:2.4cqw;color:#5d6b78}
 .bogen table{width:100%;border-collapse:collapse;margin-top:1.6cqw;font-size:2.3cqw}
 .bogen th{text-align:left;font-size:1.9cqw;letter-spacing:.12em;text-transform:uppercase;color:#a9762c;border-bottom:.2cqw solid #d9d2c1;padding:.8cqw .6cqw}
-.bogen td{border-bottom:.15cqw solid #e8e1cf;padding:.75cqw .6cqw;vertical-align:middle}
+.bogen td{border-bottom:.15cqw solid #e8e1cf;padding:.55cqw .6cqw;vertical-align:middle}
 .bogen td.sp .zelle{display:flex;align-items:center;gap:1.6cqw}
 .bogen td.sp .e{font-size:3.6cqw;width:5cqw;text-align:center}
 .bogen td.sp b{display:block;font-family:var(--serif);font-weight:normal;font-size:2.6cqw;color:#26312b;line-height:1.15}
@@ -185,7 +185,8 @@ const SPIELE = [
   { gruppe: "Rund ums Jahr", app: "fauna", em: "📅", t: "Durchs Jahr!", s: "Zwölf Monate als Kohlmeise, Rauchschwalbe oder Igel überstehen.", pass: "Lernspiel", href: "../fauna/interaktiv/durchs-jahr.html", key: "mibaso.fauna.durchsjahr", stufen: ["meise", "schwalbe", "igel"], namen: ["Kohlmeise", "Rauchschwalbe", "Igel"] },
   { gruppe: "Vögel", app: "fauna", em: "🪺", t: "Nestwerk", s: "Als Amsel, Rauchschwalbe oder Buchfink ein Nest nach Bauplan bauen.", pass: "Vogelpass", href: "../fauna/interaktiv/nestwerk.html", key: "mibaso.fauna.nestbau", stufen: ["amsel", "schwalbe", "buchfink"], namen: ["Amsel", "Rauchschwalbe", "Buchfink"] },
   { gruppe: "Haustiere", app: "fauna", em: "🐕", t: "Vom Wolf zum Hütehund", s: "Das Zuchtspiel: In sechs Würfen zum perfekten Hütehund.", pass: "Wild & zahm", href: "../fauna/interaktiv/zuchtspiel.html", key: "mibaso.fauna.zuchtspiel", stufen: ["hueten"], namen: ["Hütehund"] },
-  { gruppe: "Alle Fauna-Pässe", app: "fauna", em: "🏁", t: "Die Fauna-Rallye", s: "Das Würfelrennen durch alle sechs Fauna-Pässe: Fragen, Tierrätsel, Ereigniskarten und kleine Streiche.", pass: "Wiederholung", href: "../fauna/interaktiv/rallye.html", key: "mibaso.fauna.rallye", stufen: ["rennen", "tiere", "profi"], namen: ["Rennen", "Tier-Album", "Profi-Fragen"] }
+  { gruppe: "Alle Fauna-Pässe", app: "fauna", em: "🏁", t: "Die Fauna-Rallye", s: "Das Würfelrennen durch alle sechs Fauna-Pässe: Fragen, Tierrätsel, Ereigniskarten und kleine Streiche.", pass: "Wiederholung", href: "../fauna/interaktiv/rallye.html", key: "mibaso.fauna.rallye", stufen: ["rennen", "tiere", "profi"], namen: ["Rennen", "Tier-Album", "Profi-Fragen"] },
+  { gruppe: "Alle Flora-Pässe", app: "flora", em: "🌱", t: "Die Flora-Rallye", s: "Das Wettrennen der Samen durch Pflanzenpass und Waldpass: Fragen, Pflanzenrätsel, Wetter und kleine Streiche.", pass: "Wiederholung", href: "../flora/interaktiv/rallye.html", key: "mibaso.flora.rallye", stufen: ["rennen", "herbar", "profi"], namen: ["Rennen", "Herbarium", "Profi-Fragen"] }
 ];
 const RAENGE = [
   { ab: 0,  em: "🌱", n: "Naturneuling",          txt: "Jeder Forscher fängt klein an." },
@@ -351,13 +352,15 @@ function malBogen() {
   const S1 = L + 70, S2 = 640, S3 = Rr; let y = 460;
   x.font = `700 21px ${SANS}`; x.fillStyle = HONIG; x.fillText("S P I E L", L, y); x.fillText("S T U F E N", S2, y); x.textAlign = "right"; x.fillText("S T E R N E", S3, y); x.textAlign = "left";
   y += 16; x.fillStyle = "#d9d2c1"; x.fillRect(L, y, Rr - L, 2);
+  // Zeilen enger setzen, wenn sonst nicht alle Spiele über die Fußzeile passen
+  const roh = SPIELE.reduce((a, s) => a + Math.max(2, s.namen.length) * 28 + 16, 0), f = Math.min(1, (H - 130 - y) / roh);
   SPIELE.forEach((s, i) => {
-    const st = G.st[i], hoch = Math.max(2, s.namen.length) * 28 + 16, mitte = y + hoch / 2;
+    const st = G.st[i], hoch = (Math.max(2, s.namen.length) * 28 + 16) * f, mitte = y + hoch / 2;
     x.globalAlpha = st.gespielt ? 1 : .55;
     x.font = `44px ${SANS}`; x.textAlign = "center"; x.fillStyle = "#000"; x.fillText(s.em, L + 28, mitte + 15);
     x.textAlign = "left"; x.font = `34px ${SERIF}`; x.fillStyle = "#26312b"; x.fillText(s.t, S1, mitte - 2);
     x.font = `22px ${SANS}`; x.fillStyle = "#8a8577"; x.fillText(s.pass, S1, mitte + 30);
-    s.namen.forEach((nm, k) => { const yy = y + 12 + (k + 1) * 28 - 4 + (s.namen.length === 1 ? 14 : 0), n = st.je[k];
+    s.namen.forEach((nm, k) => { const yy = y + (12 + (k + 1) * 28 - 4 + (s.namen.length === 1 ? 14 : 0)) * f, n = st.je[k];
       x.font = `23px ${SANS}`; x.fillStyle = n ? "#26312b" : "#a8a294"; x.fillText(nm, S2, yy);
       const w = x.measureText(nm + " ").width; x.fillStyle = n ? "#d99a00" : "#d0c9b6"; x.fillText("★".repeat(n) + "☆".repeat(3 - n), S2 + w, yy); });
     x.textAlign = "right"; x.font = `40px ${SERIF}`; x.fillStyle = GRUEN; x.fillText(st.gespielt ? String(st.sterne) : "–", S3 - (st.gespielt ? 44 : 0), mitte + 14);

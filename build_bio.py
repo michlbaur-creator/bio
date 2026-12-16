@@ -34,7 +34,8 @@ if not BIO:
 
 REPOS = [
     {"key": "flora", "label": "Flora Mibaso", "emoji": "🌼", "akzent": "#2F4F3E",
-     "reihenfolge": ["garten", "pass", "pass2"],
+     # Pflanzenpass, Waldpass und danach die Flora-Rallye (Würfelspiel zu beiden Pässen)
+     "reihenfolge": ["garten", "pass", "pass2", "pass3"],
      "garten": {"href": "../garten/", "emoji": "🏡",
                 "eyebrow": "Dein Garten · für Flora und Fauna", "titel": "Mein Naturgarten",
                 "sub": "Ein Garten für alle acht Pässe. Pflanzenpass und Waldpass lassen Wiesenblumen und Waldrand wachsen, die Tier-Pässe holen Tiere dazu."},
@@ -43,7 +44,10 @@ REPOS = [
               "sub": "Sechs Stationen zu den Pflanzen der Wiese. Spiel dich zum Wiesen-Meister."},
      "pass2": {"href": "waldpass.html", "img": "images/wald/wald-banner-hell.jpg",
                "eyebrow": "Dein Waldpass · Klasse 5–10", "titel": "Expedition Wald",
-               "sub": "Acht Stationen vom Kronendach bis in den Boden. Spiel dich zum Wald-Meister."}},
+               "sub": "Acht Stationen vom Kronendach bis in den Boden. Spiel dich zum Wald-Meister."},
+     "pass3": {"href": "interaktiv/rallye.html", "img": "images/banner/rallye.jpg",
+               "eyebrow": "Würfelspiel · Klasse 5/6", "titel": "Die Flora-Rallye",
+               "sub": "Würfeln, raten, Streiche spielen: das Wettrennen der Samen durch Pflanzenpass und Waldpass, für zwei bis vier Spieler an einem Gerät."}},
     {"key": "fauna", "label": "Fauna Mibaso", "emoji": "🦋", "akzent": "#233D5C",
      # Reihenfolge der Kacheln = Jahreslauf: Wiese → Vögel → Zugvögel → Winter → Futterhaus,
      # danach Wild & zahm, „Durchs Jahr!“ als Klammer, die Fauna-Rallye (Würfelspiel zu allen sechs Pässen)
@@ -78,7 +82,7 @@ REPOS = [
                 "sub": "Ein Garten für alle acht Pässe. Die Tier-Pässe holen Tiere hinein, Pflanzenpass und Waldpass lassen Beet und Waldrand wachsen."},
      "spiele": {"href": "../spiele/", "emoji": "🎲",
                 "eyebrow": "Spielecke · Klasse 5/6", "titel": "Alle Lernspiele und dein Diplom",
-                "sub": "Zwölf Lernspiele auf einen Blick: Sterne sammeln, Rang verbessern und das Naturforscher-Diplom holen."}},
+                "sub": "Dreizehn Lernspiele auf einen Blick: Sterne sammeln, Rang verbessern und das Naturforscher-Diplom holen."}},
 ]
 
 # Thematische Gruppen je Repo: (Überschrift, Farbe, [Dateien]). Seit dem Fauna-Stil-
@@ -233,7 +237,7 @@ NATIVE_LIST = {
 }
 # beim Kopieren zu überspringen: die Expeditions-Pfade + der Forscherpass selbst
 NATIVE_SKIP = {
-    "flora": set(NATIVE_LIST["flora"]) | {"pollenpost.html", "haehersaat.html", "lichtrennen.html"},
+    "flora": set(NATIVE_LIST["flora"]) | {"pollenpost.html", "haehersaat.html", "lichtrennen.html", "rallye.html"},
     "fauna": set(NATIVE_LIST["fauna"]) | {"garten.html", "wiesenpass.html", "winterpass.html", "haustierpass.html", "vogelpass.html", "futterhauspass.html", "zugvogelpass.html", "durchs-jahr.html", "faehrtenleser.html", "zuchtspiel.html", "sammelflug.html", "kalte-kost.html", "nestwerk.html", "falterspiel.html", "libellenspiel.html", "rallye.html"},
 }
 
@@ -805,7 +809,7 @@ def write_hub(listing):
         '<a class="kachel k-fauna" href="fauna/"><span class="ke">🦋</span>'
         '<span class="kt">Fauna verstehen</span><span class="kb">Sechs Pässe von der Wiese bis zum Winter · Bestimmen &amp; Verwandtschaft</span></a>'
         '<a class="kachel k-garten" href="garten/"><span class="ke">🏡</span><span class="kt">Mein Naturgarten</span><span class="kb">Wächst mit jedem der acht Forscherpässe · Tiere ziehen ein, Blumen und Bäume wachsen</span></a>'
-        '<a class="kachel k-spiel" href="spiele/"><span class="ke">🎲</span><span class="kt">Spielecke</span><span class="kb">Zwölf Lernspiele · Sterne sammeln · Naturforscher-Diplom</span></a>'
+        '<a class="kachel k-spiel" href="spiele/"><span class="ke">🎲</span><span class="kt">Spielecke</span><span class="kb">Dreizehn Lernspiele · Sterne sammeln · Naturforscher-Diplom</span></a>'
         '<a class="kachel k-schule" href="https://mibaso.de/schule/#unterrichtsmaterial"><span class="ke">🏫</span><span class="kt">Für die Schule</span><span class="kb">Vertretungsstunde, ausgearbeitete Einheiten und Handreichungen für Lehrkräfte</span></a>'
         '<a class="kachel k-tafel" href="tafel/"><span class="ke">🖼️</span><span class="kt">Bildtafel für die Schule</span><span class="kb">Über 110 gemalte Bilder groß für Beamer/Smartboard · Vergleichen, Rätseln, Zuordnen</span></a>'
         '</div>' + _footer("") +
