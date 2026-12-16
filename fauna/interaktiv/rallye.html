@@ -45,13 +45,46 @@ h1,h2,h3{font-family:var(--serif);font-weight:normal;color:var(--blau);margin:0}
 .kopf .unter{margin:4px 0 0;font-style:italic;color:var(--blau-hell)}
 .kopf svg{width:58px;flex:none}
 
-/* Startseite */
-.titelbild{position:relative;margin:16px 0 0;border-radius:20px;overflow:hidden;background:#cfe3b8;min-height:210px}
-.titelbild>img{width:100%;height:240px;object-fit:cover;filter:saturate(1.05)}
-.titelbild .figurenreihe{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;align-items:flex-end;gap:2%}
-.titelbild .figurenreihe img{width:15%;max-width:92px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));animation:wipp 3s ease-in-out infinite}
-.titelbild .figurenreihe img:nth-child(2n){animation-delay:-1.5s}
-@keyframes wipp{50%{transform:translateY(-6px) rotate(-2deg)}}
+/* Startseite: Eingangsbild als kleine Bühne mit antippbaren Tieren */
+.titelbild{position:relative;margin:16px auto 0;max-width:600px;aspect-ratio:3/2;border-radius:20px;overflow:hidden;background:#cfe3b8;isolation:isolate;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.titelbild>.hg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(2.5px) saturate(.72) brightness(1.06);transform:scale(1.06)}
+.titelbild::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.06) 50%,rgba(35,60,15,.14))}
+.titelbild .bluete{position:absolute;left:33%;bottom:-3%;width:21%;z-index:3;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
+.titelbild .tier{position:absolute;padding:0;margin:0;border:0;background:none;touch-action:manipulation}
+.titelbild .tier .dreh,.titelbild .tier img{display:block;width:100%}
+.titelbild .tier img{height:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3));transform-origin:50% 85%}
+.titelbild .tier:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:12px}
+.titelbild .schatten{position:absolute;left:10%;right:10%;bottom:-3%;height:16%;z-index:-1;background:radial-gradient(closest-side,rgba(25,40,10,.45),rgba(25,40,10,0))}
+.titelbild .schild{position:absolute;left:var(--sx,50%);white-space:nowrap;font:700 11px/1 var(--sans);color:#fff;background:var(--fc);padding:4px 8px;border-radius:99px;box-shadow:0 1px 4px rgba(0,0,0,.35);pointer-events:none}
+.titelbild .schild.oben{top:0;transform:translate(-50%,-110%)}
+.titelbild .schild.unten{bottom:0;transform:translate(-50%,115%)}
+.titelbild .schild.seite{top:var(--sy,10%);transform:translateX(-50%)}
+.titelbild .gras{position:absolute;left:0;bottom:0;width:100%;height:15%;z-index:7;pointer-events:none}
+.titelbild .blase{position:absolute;z-index:10;max-width:74%;width:max-content;background:#fff;color:var(--text);border-radius:14px;padding:7px 11px;font:13px/1.3 var(--sans);box-shadow:0 4px 16px rgba(0,0,0,.28);animation:blase-auf .22s ease-out;transform-origin:var(--zx,50%) 100%}
+.titelbild .blase.unter{transform-origin:var(--zx,50%) 0}
+.titelbild .blase[hidden]{display:none}
+.titelbild .blase small{display:block;margin-top:4px;font-size:11.5px;color:var(--leise)}
+.titelbild .blase::after{content:"";position:absolute;left:var(--zx,50%);width:14px;height:14px;background:#fff;transform:translateX(-50%) rotate(45deg)}
+.titelbild .blase.ueber::after{bottom:-6px}
+.titelbild .blase.unter::after{top:-6px}
+.szene-tipp{margin:6px 0 0;text-align:center;font:13px var(--sans);color:var(--leise)}
+@keyframes blase-auf{from{opacity:0;transform:scale(.8)}}
+.titelbild .t-hilde img{animation:schweben 2.8s ease-in-out infinite}
+@keyframes schweben{50%{transform:translateY(-8%) rotate(4deg)}}
+.titelbild .tier.hopp img{animation:hopp .65s ease-out}
+@keyframes hopp{30%{transform:translateY(-18%) rotate(-5deg)}55%{transform:translateY(0) scaleY(.9)}75%{transform:translateY(-6%)}}
+.titelbild .tier.flatter img{animation:flatter .42s ease-in-out 3}
+@keyframes flatter{30%{transform:scaleX(.62) translateY(-4%)}65%{transform:scaleX(1.04)}}
+.titelbild .tier.wackel img{animation:wackel .55s ease-in-out}
+@keyframes wackel{20%{transform:rotate(-5deg) translateY(-2%)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg) translateY(-1%)}80%{transform:rotate(2deg)}}
+.titelbild .tier.summ img{animation:summ .5s linear}
+@keyframes summ{20%{transform:translate(-6%,-4%) rotate(-6deg)}40%{transform:translate(5%,3%) rotate(5deg)}60%{transform:translate(-4%,4%)}80%{transform:translate(4%,-3%)}}
+.titelbild .tier.nick img{animation:nick .6s ease-in-out}
+@keyframes nick{30%{transform:rotate(-8deg) translateY(-3%)}65%{transform:rotate(3deg)}}
+.fwahl.leuchtet{animation:leuchten 1.1s ease-in-out 2}
+@keyframes leuchten{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--fc) 45%,transparent)}}
+html.tafel .titelbild{max-width:470px}
+@media(min-width:560px){.titelbild .blase{font-size:15px;max-width:66%;padding:8px 12px}.titelbild .blase small{font-size:13px}.titelbild .schild{font-size:12.5px;padding:5px 10px}}
 .abschnitt{margin-top:24px}
 .abschnitt h2{font-size:24px;margin-bottom:4px}
 .figuren{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}
@@ -1595,6 +1628,76 @@ function spielMenue() {
 }
 
 /* ---------- Startseite ---------- */
+/* ---------- Eingangsbild: kleine Bühne mit antippbaren Tieren ---------- */
+// Lage in Prozent der Bühne (Seitenverhältnis 3:2): x links, b unten oder o oben, w Breite, a Höhe/Breite des Bildes,
+// ax Mitte des Tiers im Bild (für die Sprechblase), sx Lage des Namensschilds, tat Bewegung beim Antippen.
+const SZENE = {
+  elsa: { x: .5, o: 5, w: 26, a: 255 / 256, z: 2, schild: 'seite', ax: .3, sx: 74, sy: 14, tat: 'nick' },
+  schorsch: { x: 43, o: 12, w: 17, a: 244 / 256, z: 2, schild: 'unten', tat: 'flatter' },
+  fiete: { x: 70, o: 5, w: 19, a: 123 / 256, z: 2, schild: 'unten', tat: 'flatter' },
+  hilde: { x: 37.5, b: 27, w: 13, a: 240 / 256, z: 4, schild: 'oben', tat: 'summ' },
+  emil: { x: 9, b: 6, w: 15, a: 200 / 147, z: 4, schild: 'oben', tat: 'hopp', boden: true },
+  willi: { x: 61, b: 1, w: 39, a: 182 / 256, z: 5, schild: 'oben', tat: 'wackel', boden: true, spiegel: true }
+};
+const ICH = {
+  emil: 'Ich bin Emil! Ich starte mit drei Nüssen statt mit einer.',
+  elsa: 'Schack-schack, ich bin Elsa! Wen ich überhole, dem stibitze ich eine Nuss.',
+  hilde: 'Brumm, ich bin Hilde! Würfle ich eine 1, darf ich gleich noch mal würfeln.',
+  willi: 'Grunz, ich bin Willi! Mich schubst keiner. Ich schubse selbst drei Felder weit und rolle Steine einfach weg.',
+  fiete: 'Ich bin Fiete! Muss ich zurück, geht es für mich nur halb so weit.',
+  schorsch: 'Ich bin Schorsch! Auf Abkürzungen fliege ich zwei Felder weiter.'
+};
+const KLANG = { emil: 'nuss', willi: 'plumps', schorsch: 'zisch' };
+let GRAS = '', tierRunde = {}, blasenUhr = null;
+function gras() {
+  if (GRAS) return GRAS;
+  let s = 11, p = '';
+  const r = () => (s = (s * 9301 + 49297) % 233280) / 233280, n = v => v.toFixed(1);
+  const lage = (zahl, hMin, hDazu, farben) => {
+    for (let i = 0; i < zahl; i++) {
+      const x = r() * 610 - 5, h = hMin + r() * hDazu, l = (r() - .5) * 34, bw = 2.2 + r() * 4, f = farben[Math.floor(r() * farben.length)];
+      p += `<path d="M${n(x - bw)} 60Q${n(x + l * .25)} ${n(60 - h * .6)} ${n(x + l)} ${n(60 - h)}Q${n(x + l * .3 + bw * .5)} ${n(60 - h * .45)} ${n(x + bw)} 60Z" fill="${f}"/>`;
+    }
+  };
+  lage(70, 12, 26, ['#7fae4a', '#8dbb57', '#6f9f3f']);
+  lage(85, 18, 40, ['#3d6a21', '#4c7c29', '#5d9032', '#467526']);
+  return GRAS = `<svg class="gras" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">${p}</svg>`;
+}
+function szeneHtml(w) {
+  const tiere = FIGLISTE.map(f => {
+    const L = SZENE[f], F = FIG[f], s = w.teil[f];
+    const wer = s === 'mensch' ? `${esc(w.namen[f] || F.kurz)} 🙂` : s === 'ki' ? `${esc(F.kurz)} 🤖` : '';
+    return `<button class="tier t-${f}" data-tier="${f}" style="left:${L.x}%;${L.b != null ? 'bottom:' + L.b : 'top:' + L.o}%;width:${L.w}%;z-index:${L.z};--fc:${F.farbe}${L.sx ? `;--sx:${L.sx}%` : ''}${L.sy ? `;--sy:${L.sy}%` : ''}" aria-label="${esc(F.n)}: antippen und kennenlernen">${L.boden ? '<span class="schatten"></span>' : ''}<span class="dreh"${L.spiegel ? ' style="transform:scaleX(-1)"' : ''}><img src="${bild(D.figuren[f])}" alt=""></span>${wer ? `<span class="schild ${L.schild}">${wer}</span>` : ''}</button>`;
+  }).join('');
+  return `<div class="titelbild" id="szene"><img class="hg" src="${bild('wiese-sommer')}" alt=""><img class="bluete" src="${bild('tier-bluete')}" alt="">${tiere}${gras()}<div class="blase" id="blase" role="status" hidden></div></div>`;
+}
+function szeneAn(w) {
+  const sz = $('#szene'), bl = $('#blase');
+  if (!sz || !bl) return;
+  const zu = () => { clearTimeout(blasenUhr); bl.hidden = true; };
+  sz.onclick = e => {
+    const b = e.target.closest('.tier');
+    if (!b) { zu(); return; }
+    const f = b.dataset.tier, L = SZENE[f], F = FIG[f], s = w.teil[f];
+    b.classList.remove(L.tat); void b.offsetWidth; b.classList.add(L.tat);
+    b.addEventListener('animationend', () => b.classList.remove(L.tat), { once: true });
+    ton(KLANG[f] || 'hop');
+    const n = tierRunde[f] = (tierRunde[f] || 0) + 1;
+    const dazu = s === 'mensch' ? `🙂 Ich spiele mit${w.namen[f] ? `, ${esc(w.namen[f])} steuert mich` : ''}.` : s === 'ki' ? '🤖 Ich spiele mit, der Computer steuert mich.' : '👇 Unten kannst du mich mitspielen lassen.';
+    bl.innerHTML = n === 1 ? `${esc(ICH[f])}<small>${dazu}</small>` : esc(F.sprueche[(n - 2) % F.sprueche.length]);
+    const hoch = L.w * L.a * 1.5, oben = L.b != null ? 100 - L.b - hoch : L.o, mitte = L.x + L.w * (L.ax || .5);
+    bl.hidden = true; bl.className = 'blase'; bl.style.cssText = 'left:0'; void bl.offsetWidth; bl.hidden = false;
+    const bw = bl.offsetWidth / sz.offsetWidth * 100, links = Math.max(2, Math.min(98 - bw, mitte - bw / 2));
+    bl.style.left = links + '%';
+    bl.style.setProperty('--zx', Math.max(10, Math.min(90, (mitte - links) / bw * 100)) + '%');
+    if (L.b != null) { bl.classList.add('ueber'); bl.style.bottom = (100 - oben + 3) + '%'; }
+    else { bl.classList.add('unter'); bl.style.top = (oben + hoch + 3) + '%'; }
+    const k = $(`.fwahl[data-karte="${f}"]`);
+    if (k) { k.classList.remove('leuchtet'); void k.offsetWidth; k.classList.add('leuchtet'); }
+    clearTimeout(blasenUhr); blasenUhr = setTimeout(zu, 6500);
+  };
+}
+
 function start() {
   neuerLauf(); schliesseEbene(); G = null;
   const w = P.wahl || { teil: { emil: 'mensch', elsa: 'ki', hilde: 'ki' }, namen: {}, zonen: ZONEN_REIHE.slice() };
@@ -1607,10 +1710,10 @@ function start() {
     app.innerHTML = `<header class="kopf mit-zurueck"><div class="in"><a class="kopf-zurueck" href="../index.html">‹ Fauna</a>${LUPE}<div><h1>Die Fauna-Rallye</h1><p class="unter">Ein Würfelrennen durchs Naturjahr</p></div></div></header>
     <div class="huelle">
     ${gesp ? `<div class="fortsetzen">${portrait(D.figuren[gesp.spieler[gesp.dran].fig], FIG[gesp.spieler[gesp.dran].fig].farbe)}<div class="fort-text"><b style="font-family:var(--sans)">Angefangenes Spiel</b><br><span class="klein">${gesp.spieler.map(s => esc(s.name)).join(', ')} · Runde ${gesp.runde}</span></div><div class="fort-knoepfe"><button class="btn honig" id="weiterspielen">▶ Weiterspielen</button><button class="btn hell${sicher ? ' sicher' : ''}" id="beenden">${sicher ? 'Wirklich beenden?' : 'Spiel beenden'}</button></div></div>` : ''}
-    <div class="titelbild"><img src="${bild('wiese-sommer')}" alt="Sommerwiese"><div class="figurenreihe">${FIGLISTE.map(f => `<img src="${bild(D.figuren[f])}" alt="${esc(FIG[f].n)}">`).join('')}</div></div>
+    ${szeneHtml(w)}<p class="szene-tipp">👆 Tipp ein Tier an, dann stellt es sich vor.</p>
     <div class="hinweis-box">🪱 <b>Rudi Regenwurm:</b> Die Goldene Lupe liegt im Versteck des Eichelhähers, am Ende des Jahres. Wer sie zuerst findet, gewinnt! Unterwegs warten Fragen aus den Fauna-Pässen, Ereigniskarten, Fallen, Abkürzungen und Minispiele.</div>
     <section class="abschnitt"><h2>Wer spielt mit?</h2><p class="klein">Zwei bis vier Figuren. Jede kann von einem Menschen oder vom Computer gespielt werden. Mehrere Menschen spielen abwechselnd an diesem Gerät.</p>
-    <div class="figuren">${FIGLISTE.map(f => { const F = FIG[f], s = w.teil[f] || ''; return `<div class="fwahl${s ? ' an' : ''}" style="--fc:${F.farbe}">${portrait(D.figuren[f], F.farbe)}<div><b>${esc(F.n)}</b><small><span class="kraft">${esc(F.kraft)}:</span> ${esc(F.kraftText)}</small></div>
+    <div class="figuren">${FIGLISTE.map(f => { const F = FIG[f], s = w.teil[f] || ''; return `<div class="fwahl${s ? ' an' : ''}" data-karte="${f}" style="--fc:${F.farbe}">${portrait(D.figuren[f], F.farbe)}<div><b>${esc(F.n)}</b><small><span class="kraft">${esc(F.kraft)}:</span> ${esc(F.kraftText)}</small></div>
       <div class="wahl3"><button data-f="${f}" data-s="" aria-pressed="${!s}">Pause</button><button data-f="${f}" data-s="mensch" aria-pressed="${s === 'mensch'}">🙂 Mensch</button><button data-f="${f}" data-s="ki" aria-pressed="${s === 'ki'}">🤖 Computer</button></div>
       ${s === 'mensch' ? `<input type="text" maxlength="16" data-name="${f}" value="${esc(w.namen[f] || '')}" placeholder="Name, z. B. Oma Rita (sonst ${esc(F.kurz)})" aria-label="Name für ${esc(F.n)}">` : ''}</div>`; }).join('')}</div>
     ${teil.length > 4 ? '<p class="klein" style="color:var(--bad)">Höchstens vier Figuren, bitte eine auf Pause stellen.</p>' : teil.length < 2 ? '<p class="klein" style="color:var(--bad)">Mindestens zwei Figuren, damit es ein Rennen wird.</p>' : ''}</section>
@@ -1625,6 +1728,7 @@ function start() {
     <div class="menue-liste"><button id="regeln">📜 Spielregeln</button><button id="album">📖 Tier-Album · ${Object.keys(P.album).filter(n => ALBUM[n]).length}/${Object.keys(ALBUM).length}</button><button id="tafel">🏆 Ehrentafel</button><a id="ecke" href="../../spiele/">🎲 Spielecke · ⭐ ${eckeSumme()}/9</a></div>
     ${lehrerKasten()}
     <footer class="fuss"><div>Fragen aus den Fauna-Pässen von Bio Mibaso (Stand ${esc(D.stand.split('-').reverse().join('.'))}) · Bilder: Michael Baur</div><div>${speicherOk ? 'Spielstand, Tier-Album, Ehrentafel und Sterne bleiben nur auf diesem Gerät. Keine Anmeldung, keine Datensammlung.' : 'Hier kann nichts gespeichert werden.'}</div><div><a href="../../index.html">⌂ Bio Mibaso</a> · <a href="../../ueber/">Über mich</a> · <a href="../../impressum/">Impressum &amp; Datenschutz</a></div><div>© 2026 Michael Baur · Die Fauna-Rallye</div></footer></div>`;
+    szeneAn(w);
     $$('[data-f]').forEach(b => b.onclick = () => { if (b.dataset.s) w.teil[b.dataset.f] = b.dataset.s; else delete w.teil[b.dataset.f]; sichern(); male(); });
     $$('[data-name]').forEach(i => i.oninput = () => { w.namen[i.dataset.name] = i.value.trim(); sichern(); });
     $$('[data-z]').forEach(b => b.onclick = () => { const z = b.dataset.z; w.zonen = w.zonen.includes(z) ? w.zonen.filter(x => x !== z) : ZONEN_REIHE.filter(x => x === z || w.zonen.includes(x)); sichern(); male(); });
