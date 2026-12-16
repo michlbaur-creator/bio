@@ -46,8 +46,9 @@ REPOS = [
                "sub": "Acht Stationen vom Kronendach bis in den Boden. Spiel dich zum Wald-Meister."}},
     {"key": "fauna", "label": "Fauna Mibaso", "emoji": "🦋", "akzent": "#233D5C",
      # Reihenfolge der Kacheln = Jahreslauf: Wiese → Vögel → Zugvögel → Winter → Futterhaus,
-     # danach Wild & zahm, „Durchs Jahr!“ als Klammer und die Spielecke. Ganz oben der Naturgarten.
-     "reihenfolge": ["garten", "pass", "pass4", "pass6", "pass2", "pass5", "pass3", "pass7", "spiele"],
+     # danach Wild & zahm, „Durchs Jahr!“ als Klammer, die Fauna-Rallye (Würfelspiel zu allen sechs Pässen)
+     # und die Spielecke. Ganz oben der Naturgarten.
+     "reihenfolge": ["garten", "pass", "pass4", "pass6", "pass2", "pass5", "pass3", "pass7", "pass8", "spiele"],
      "pass": {"href": "interaktiv/wiesenpass.html", "img": "images/banner/wiese.jpg",
               "eyebrow": "Dein Wiesenpass · Klasse 5–8", "titel": "Expedition Wiese",
               "sub": "Die Tiere der Wiese in 7 Stationen, zusammen ca. 70 Min. Sammle Blätter und lass deine Wiese wachsen."},
@@ -69,12 +70,15 @@ REPOS = [
      "pass7": {"href": "interaktiv/durchs-jahr.html", "img": "images/durchsjahr/banner.jpg",
                "eyebrow": "Lernspiel · Klasse 5/6", "titel": "Durchs Jahr! – Das Überlebensspiel",
                "sub": "Als Kohlmeise, Rauchschwalbe oder Igel zwölf Monate überstehen — Nest und Junge, Feinde, Vogelzug und Winterschlaf."},
+     "pass8": {"href": "interaktiv/rallye.html", "img": "images/banner/rallye.jpg",
+               "eyebrow": "Würfelspiel · Klasse 5/6", "titel": "Die Fauna-Rallye",
+               "sub": "Würfeln, raten, Streiche spielen: das große Rennen durch alle sechs Fauna-Pässe, für zwei bis vier Spieler an einem Gerät."},
      "garten": {"href": "../garten/", "emoji": "🏡",
                 "eyebrow": "Dein Garten · für Flora und Fauna", "titel": "Mein Naturgarten",
                 "sub": "Ein Garten für alle acht Pässe. Die Tier-Pässe holen Tiere hinein, Pflanzenpass und Waldpass lassen Beet und Waldrand wachsen."},
      "spiele": {"href": "../spiele/", "emoji": "🎲",
                 "eyebrow": "Spielecke · Klasse 5/6", "titel": "Alle Lernspiele und dein Diplom",
-                "sub": "Elf Lernspiele auf einen Blick: Sterne sammeln, Rang verbessern und das Naturforscher-Diplom holen."}},
+                "sub": "Zwölf Lernspiele auf einen Blick: Sterne sammeln, Rang verbessern und das Naturforscher-Diplom holen."}},
 ]
 
 # Thematische Gruppen je Repo: (Überschrift, Farbe, [Dateien]). Seit dem Fauna-Stil-
@@ -181,7 +185,7 @@ def _icon(fn):
 # Kopiert, aber nicht auf der Startseite gelistet (z.B. der Pass als Footer-Ziel)
 # kopiert, aber nicht als eigene Kachel gelistet (bestaeubung-animiert wird als iframe
 # in „Bestäubung" eingebunden – Datei muss vorhanden sein, Kachel entfällt).
-SKIP_LISTING = {"tafel.html", "garten.html", "wiesenpass.html", "winterpass.html", "haustierpass.html", "vogelpass.html", "futterhauspass.html", "zugvogelpass.html", "durchs-jahr.html", "faehrtenleser.html", "zuchtspiel.html", "sammelflug.html", "kalte-kost.html", "nestwerk.html", "pollenpost.html", "haehersaat.html", "lichtrennen.html", "falterspiel.html", "libellenspiel.html", "sammelpass.html", "bestaeubung-animiert.html"}
+SKIP_LISTING = {"tafel.html", "garten.html", "wiesenpass.html", "winterpass.html", "haustierpass.html", "vogelpass.html", "futterhauspass.html", "zugvogelpass.html", "durchs-jahr.html", "faehrtenleser.html", "zuchtspiel.html", "sammelflug.html", "kalte-kost.html", "nestwerk.html", "pollenpost.html", "haehersaat.html", "lichtrennen.html", "falterspiel.html", "libellenspiel.html", "sammelpass.html", "bestaeubung-animiert.html", "rallye.html"}
 # Ganz aus bio ausschließen (nicht kopieren, nicht listen): Staunen-Häppchen,
 # Quizze/Tests und Ordnen-/Zuordnungs-Spiele — bio zeigt nur die echten Lernpfade.
 # Einträge ohne Repo-Präfix gelten für beide; mit Präfix nur für ein Repo.
@@ -230,7 +234,7 @@ NATIVE_LIST = {
 # beim Kopieren zu überspringen: die Expeditions-Pfade + der Forscherpass selbst
 NATIVE_SKIP = {
     "flora": set(NATIVE_LIST["flora"]) | {"pollenpost.html", "haehersaat.html", "lichtrennen.html"},
-    "fauna": set(NATIVE_LIST["fauna"]) | {"garten.html", "wiesenpass.html", "winterpass.html", "haustierpass.html", "vogelpass.html", "futterhauspass.html", "zugvogelpass.html", "durchs-jahr.html", "faehrtenleser.html", "zuchtspiel.html", "sammelflug.html", "kalte-kost.html", "nestwerk.html", "falterspiel.html", "libellenspiel.html"},
+    "fauna": set(NATIVE_LIST["fauna"]) | {"garten.html", "wiesenpass.html", "winterpass.html", "haustierpass.html", "vogelpass.html", "futterhauspass.html", "zugvogelpass.html", "durchs-jahr.html", "faehrtenleser.html", "zuchtspiel.html", "sammelflug.html", "kalte-kost.html", "nestwerk.html", "falterspiel.html", "libellenspiel.html", "rallye.html"},
 }
 
 # Stimmige Reihenfolge je Repo (nicht gelistete kommen alphabetisch danach).
@@ -801,7 +805,7 @@ def write_hub(listing):
         '<a class="kachel k-fauna" href="fauna/"><span class="ke">🦋</span>'
         '<span class="kt">Fauna verstehen</span><span class="kb">Sechs Pässe von der Wiese bis zum Winter · Bestimmen &amp; Verwandtschaft</span></a>'
         '<a class="kachel k-garten" href="garten/"><span class="ke">🏡</span><span class="kt">Mein Naturgarten</span><span class="kb">Wächst mit jedem der acht Forscherpässe · Tiere ziehen ein, Blumen und Bäume wachsen</span></a>'
-        '<a class="kachel k-spiel" href="spiele/"><span class="ke">🎲</span><span class="kt">Spielecke</span><span class="kb">Elf Lernspiele · Sterne sammeln · Naturforscher-Diplom</span></a>'
+        '<a class="kachel k-spiel" href="spiele/"><span class="ke">🎲</span><span class="kt">Spielecke</span><span class="kb">Zwölf Lernspiele · Sterne sammeln · Naturforscher-Diplom</span></a>'
         '<a class="kachel k-schule" href="https://mibaso.de/schule/#unterrichtsmaterial"><span class="ke">🏫</span><span class="kt">Für die Schule</span><span class="kb">Vertretungsstunde, ausgearbeitete Einheiten und Handreichungen für Lehrkräfte</span></a>'
         '<a class="kachel k-tafel" href="tafel/"><span class="ke">🖼️</span><span class="kt">Bildtafel für die Schule</span><span class="kb">Über 110 gemalte Bilder groß für Beamer/Smartboard · Vergleichen, Rätseln, Zuordnen</span></a>'
         '</div>' + _footer("") +

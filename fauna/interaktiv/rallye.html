@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Die Fauna-Rallye · Bio Mibaso</title>
+<meta name="description" content="Das Würfelrennen durch alle sechs Fauna-Pässe für Klasse 5/6: zwei bis vier Spieler an einem Gerät, über 500 Fragen und Tierrätsel, Ereigniskarten, Fallen und kleine Streiche. Ohne Anmeldung, auf Handy, Tablet und am Beamer.">
+<meta name="theme-color" content="#233D5C">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{
+  --blau:#233D5C;--blau-tief:#1a2f47;--blau-hell:#bcd0e2;
+  --creme:#F7F3E8;--creme-tief:#EEE7D5;--papier:#FFFDF8;
+  --honig:#C28A3A;--honig-tief:#a9762c;--honig-hell:#f3e2c2;
+  --ok:#2f6a45;--ok-hell:#e2efe5;--bad:#B23B2E;--bad-hell:#f6e0dd;
+  --text:#22303f;--leise:#5d6b78;--linie:#d9cfb8;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --pult:150px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--text);font:17px/1.5 var(--serif);min-height:100vh;overflow-x:hidden}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--honig);outline-offset:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:normal;color:var(--blau);margin:0}
+.huelle{max-width:720px;margin:0 auto;padding:0 16px}
+.klein{font:14px/1.45 var(--sans);color:var(--leise)}
+.btn{border:0;border-radius:14px;padding:13px 22px;font:600 17px var(--sans);background:var(--blau);color:#fff;box-shadow:0 3px 0 var(--blau-tief);transition:transform .1s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--blau-tief)}
+.btn.honig{background:var(--honig);box-shadow:0 3px 0 var(--honig-tief)}
+.btn.hell{background:#fff;color:var(--blau);box-shadow:0 0 0 2px var(--blau) inset}
+.btn.gross{font-size:20px;padding:16px 30px}
+.btn:disabled{opacity:.45}
+.knopfreihe{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;justify-content:center}
+
+/* Kopf */
+.kopf{background:linear-gradient(160deg,var(--blau-tief),#2e5277);color:#fff}
+.kopf .in{max-width:720px;margin:0 auto;padding:18px 16px 20px;display:flex;align-items:center;gap:14px}
+.kopf h1{color:#fff;font-size:clamp(28px,7vw,42px);line-height:1.1}
+.kopf .unter{margin:4px 0 0;font-style:italic;color:var(--blau-hell)}
+.kopf svg{width:58px;flex:none}
+
+/* Startseite */
+.titelbild{position:relative;margin:16px 0 0;border-radius:20px;overflow:hidden;background:#cfe3b8;min-height:210px}
+.titelbild>img{width:100%;height:240px;object-fit:cover;filter:saturate(1.05)}
+.titelbild .figurenreihe{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;align-items:flex-end;gap:2%}
+.titelbild .figurenreihe img{width:15%;max-width:92px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));animation:wipp 3s ease-in-out infinite}
+.titelbild .figurenreihe img:nth-child(2n){animation-delay:-1.5s}
+@keyframes wipp{50%{transform:translateY(-6px) rotate(-2deg)}}
+.abschnitt{margin-top:24px}
+.abschnitt h2{font-size:24px;margin-bottom:4px}
+.figuren{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}
+.fwahl{background:#fff;border:2px solid var(--linie);border-radius:16px;padding:12px;display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center}
+.fwahl.an{border-color:var(--fc,var(--honig));box-shadow:0 0 0 3px color-mix(in srgb,var(--fc,var(--honig)) 25%,transparent)}
+.fwahl .portrait{width:64px;height:64px}
+.fwahl b{font:600 17px var(--sans);display:block}
+.fwahl small{font:13px/1.35 var(--sans);color:var(--leise);display:block}
+.fwahl .kraft{color:var(--fc);font-weight:600}
+.fwahl .wahl3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fwahl .wahl3 button{border:2px solid var(--linie);background:var(--creme);border-radius:10px;padding:8px 4px;font:600 14px var(--sans)}
+.fwahl .wahl3 button[aria-pressed="true"]{background:var(--blau);border-color:var(--blau);color:#fff}
+.fwahl input{grid-column:1/-1;font:16px var(--sans);padding:9px 12px;border:2px solid var(--linie);border-radius:10px;width:100%}
+.portrait{border-radius:50%;background:#fff radial-gradient(circle at 50% 35%,#fff,#f1ead9);border:3px solid var(--fc,var(--linie));display:grid;place-items:center;overflow:hidden;flex:none}
+.portrait img{width:82%;height:82%;object-fit:contain}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{border:2px solid var(--linie);background:#fff;border-radius:999px;padding:8px 14px;font:600 15px var(--sans)}
+.chips button[aria-pressed="true"]{background:var(--blau);color:#fff;border-color:var(--blau)}
+.einstellung{display:grid;gap:4px;margin-top:14px}
+.einstellung b{font:600 16px var(--sans)}
+.startknopf{position:sticky;bottom:0;padding:14px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--creme) 30%);text-align:center;margin-top:10px}
+.hinweis-box{background:var(--honig-hell);border-radius:14px;padding:12px 14px;margin-top:14px;font:15px/1.45 var(--sans)}
+.fortsetzen{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--honig);border-radius:16px;padding:12px 14px;margin-top:16px}
+.fortsetzen{flex-wrap:wrap}
+.fortsetzen .portrait{width:56px;height:56px}
+.fortsetzen .fort-text{flex:1;min-width:140px}
+.fortsetzen .fort-knoepfe{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.fort-knoepfe .btn{padding:10px 14px;font-size:16px}
+.menue-liste{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px}
+.menue-liste button{background:#fff;border:2px solid var(--linie);border-radius:14px;padding:12px;font:600 15px var(--sans);display:flex;align-items:center;gap:8px;justify-content:center}
+.fuss{font:13px/1.5 var(--sans);color:var(--leise);text-align:center;margin:26px 0 30px}
+
+/* Spielansicht */
+.spielkopf{position:sticky;top:0;z-index:20;background:rgba(247,243,232,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+.spielkopf .in{max-width:720px;margin:0 auto;padding:8px 10px;display:flex;align-items:center;gap:8px}
+.spielkopf .menuknopf{border:0;background:#fff;border-radius:12px;width:44px;height:44px;font-size:22px;box-shadow:0 1px 4px rgba(0,0,0,.12);flex:none}
+.spielerleiste{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+.spielerleiste::-webkit-scrollbar{display:none}
+.schip{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid transparent;border-radius:999px;padding:3px 10px 3px 3px;font:600 13px/1.15 var(--sans);white-space:nowrap;flex:none}
+.schip.dran{border-color:var(--fc);box-shadow:0 0 0 3px color-mix(in srgb,var(--fc) 22%,transparent)}
+.schip .portrait{width:34px;height:34px;border-width:2px}
+.schip small{display:block;font-weight:400;color:var(--leise)}
+.schip .knapp{display:none}
+@media(max-width:560px){.spielerleiste[data-n="3"] .schip,.spielerleiste[data-n="4"] .schip{padding:2px 8px 2px 2px;gap:5px}
+.spielerleiste[data-n="3"] .voll,.spielerleiste[data-n="4"] .voll{display:none}
+.spielerleiste[data-n="3"] .knapp,.spielerleiste[data-n="4"] .knapp{display:block;font-size:15px;line-height:1.05}
+.spielerleiste[data-n="3"] .knapp small,.spielerleiste[data-n="4"] .knapp small{font-size:11px}}
+.brett-huelle{max-width:640px;margin:0 auto;padding:10px 8px calc(var(--pult) + 30px)}
+.brett{position:relative;width:100%;border-radius:22px;overflow:hidden;background:#efe6d0;box-shadow:inset 0 0 0 3px #d8c9a6,0 6px 20px rgba(60,45,20,.15)}
+.zelle{position:absolute}
+.brett .zname{position:absolute;z-index:1;font:700 11px/14px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:rgba(0,0,0,.5);white-space:nowrap;pointer-events:none}
+.brett svg.wege{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.feld{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font:700 22px/1 var(--sans);color:#fff;border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.15);user-select:none}
+.feld .nr{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font:600 10px var(--sans);color:rgba(0,0,0,.45)}
+.feld.frage{background:#3f8a55}
+.feld.ereignis{background:#8a4fb0}
+.feld.spiel{background:#e0a320}
+.feld.nuss{background:#a8743f}
+.feld.abk{background:#1f8f8a}
+.feld.falle{background:#c0392b}
+.feld.tor{background:#fff;color:var(--blau);border-color:var(--zc);border-width:4px;font-size:24px}
+.feld.ziel{background:radial-gradient(circle at 40% 35%,#ffe9a6,#e2a72e);border-color:#fff8dc;box-shadow:0 0 0 4px #e2a72e,0 6px 18px rgba(160,110,20,.5)}
+.feld.ziel img{width:115%;max-width:none;margin-top:-18%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.feld.blink{animation:blink .9s ease 2}
+@keyframes blink{50%{transform:translate(-50%,-50%) scale(1.25)}}
+.figur{position:absolute;left:0;top:0;width:var(--fs,42px);height:var(--fs,42px);margin:calc(var(--fs,42px)/-2) 0 0 calc(var(--fs,42px)/-2);border-radius:50%;background:#fff;border:3px solid var(--fc);box-shadow:0 3px 8px rgba(0,0,0,.35);display:grid;place-items:center;transition:transform .26s ease;z-index:5}
+.figur img{width:86%;height:86%;object-fit:contain}
+.figur.dran{z-index:7;box-shadow:0 0 0 4px color-mix(in srgb,var(--fc) 45%,transparent),0 4px 12px rgba(0,0,0,.4)}
+.figur.hupf{animation:hupf .3s ease}
+@keyframes hupf{50%{margin-top:calc(var(--fs,42px)/-2 - 10px)}}
+
+/* Pult unten */
+.pult{position:fixed;left:0;right:0;bottom:0;z-index:30;pointer-events:none}
+.pult .in{max-width:640px;margin:0 auto;padding:0 8px calc(8px + env(safe-area-inset-bottom));pointer-events:auto}
+.rudi-zeile{display:flex;align-items:flex-end;gap:4px;margin-bottom:-6px;position:relative;z-index:1}
+.rudi-zeile svg{width:66px;flex:none;margin-bottom:6px}
+.rudi-zeile p{margin:0;background:var(--papier);border:1px solid var(--linie);border-radius:16px 16px 16px 4px;padding:8px 12px;font:15px/1.35 var(--serif);box-shadow:0 2px 8px rgba(0,0,0,.1);flex:1;min-height:42px;transition:opacity .2s}
+.rudi-zeile p.neu{animation:rein .3s ease}
+.pult-unten{background:var(--blau);color:#fff;border-radius:20px;padding:10px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 -2px 16px rgba(0,0,0,.2)}
+.pult-unten .wer{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.pult-unten .wer .portrait{width:52px;height:52px}
+.pult-unten .wer b{font:600 17px/1.2 var(--sans);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pult-unten .wer small{font:14px var(--sans);color:var(--blau-hell)}
+.wuerfel{width:74px;height:74px;border-radius:16px;border:0;background:#fff;box-shadow:0 4px 0 #b8c6d6;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:11px;gap:2px;flex:none;position:relative}
+.wuerfel i{width:13px;height:13px;border-radius:50%;background:var(--blau);place-self:center;visibility:hidden}
+.wuerfel i.an{visibility:visible}
+.wuerfel.bereit{animation:lock 1.4s ease-in-out infinite;background:#fff8e6;box-shadow:0 4px 0 var(--honig-tief),0 0 0 4px var(--honig)}
+@keyframes lock{50%{transform:rotate(-8deg) scale(1.06)}}
+.wuerfel.rollt{animation:roll .12s linear infinite}
+@keyframes roll{25%{transform:rotate(14deg) translateY(-4px)}75%{transform:rotate(-14deg) translateY(2px)}}
+.wuerfel:disabled{opacity:1}
+.wuerfel-text{font:600 12px var(--sans);color:var(--blau-hell);text-align:center;margin-top:4px}
+.pult-unten .rechts{display:flex;flex-direction:column;align-items:center}
+
+/* Karten-Ebene */
+#menue{z-index:55}
+.ebene{position:fixed;inset:0;z-index:50;background:rgba(20,30,45,.55);display:flex;align-items:flex-end;justify-content:center;padding:10px;overflow-y:auto;animation:dunkel .2s ease}
+@media(min-width:640px){.ebene .karte{margin:auto}}
+@keyframes dunkel{from{background:rgba(20,30,45,0)}}
+.karte{width:100%;max-width:560px;background:var(--papier);border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.4);overflow:hidden;animation:hoch .28s ease;margin:auto 0 0}
+@media(min-width:640px){.karte{margin:auto}}
+@keyframes hoch{from{transform:translateY(40px);opacity:0}}
+.karte-kopf{background:var(--kc,var(--blau));color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.karte-kopf .portrait{width:58px;height:58px;border-color:#fff}
+.karte-kopf b{font:600 17px/1.2 var(--sans);display:block}
+.karte-kopf small{font:14px/1.3 var(--sans);opacity:.9}
+.karte-kopf .marke{margin-left:auto;font:700 13px var(--sans);background:rgba(255,255,255,.22);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.karte-inhalt{padding:16px 16px 18px}
+.karte-inhalt h2{font-size:24px;line-height:1.2;margin-bottom:6px}
+.frage{font-size:20px;line-height:1.35;margin:4px 0 12px;color:var(--blau)}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:2px solid var(--linie);border-radius:14px;padding:11px 12px;font:17px/1.3 var(--serif);min-height:52px;transition:background .15s,border-color .15s}
+.opt .bu{width:30px;height:30px;border-radius:50%;background:var(--creme-tief);display:grid;place-items:center;font:700 14px var(--sans);flex:none}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.ok .bu{background:rgba(255,255,255,.25)}
+.opt.nein{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.weg{opacity:.28;text-decoration:line-through;pointer-events:none}
+.opt.gewaehlt{box-shadow:0 0 0 4px var(--honig)}
+.opt:disabled{cursor:default}
+.opts.bilder{grid-template-columns:1fr 1fr}
+.opts.bilder .opt{flex-direction:column;padding:6px;gap:4px;text-align:center;font:600 15px var(--sans)}
+.opts.bilder .opt img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#fff}
+.opts.bilder .opt.frei img{object-fit:contain}
+.foto{margin:0 0 12px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--linie)}
+.foto img{width:100%;max-height:min(300px,34vh);object-fit:contain}
+.zukarte{background:#fff;border:2px solid var(--linie);border-radius:16px;padding:14px;text-align:center;margin-bottom:12px;box-shadow:0 4px 0 var(--creme-tief)}
+.zukarte img{max-height:110px;width:auto;margin:0 auto 6px}
+.zukarte .em{font-size:52px;line-height:1.1}
+.zukarte b{font-size:21px;color:var(--blau);display:block;line-height:1.3}
+.quad{position:relative;border-radius:14px;overflow:hidden;margin-bottom:8px}
+.quad img{width:100%}
+.quad .qf{position:absolute;width:50%;height:50%;border:0;background:transparent}
+.quad .qf:nth-of-type(1){left:0;top:0}.quad .qf:nth-of-type(2){right:0;top:0}.quad .qf:nth-of-type(3){left:0;bottom:0}.quad .qf:nth-of-type(4){right:0;bottom:0}
+.quad .qf:hover{background:rgba(255,255,255,.15)}
+.quad .qf.ok{box-shadow:inset 0 0 0 6px var(--ok);background:rgba(47,106,69,.25)}
+.quad .qf.nein{box-shadow:inset 0 0 0 6px var(--bad);background:rgba(178,59,46,.25)}
+.joker{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.joker button{border:2px solid var(--honig);background:#fff8ea;color:var(--honig-tief);border-radius:999px;padding:7px 12px;font:600 14px var(--sans)}
+.joker button:disabled{opacity:.4}
+.rueck{margin-top:14px;border-radius:16px;padding:12px 14px;animation:rein .25s ease}
+.rueck.ok{background:var(--ok-hell);border:2px solid var(--ok)}
+.rueck.nein{background:var(--bad-hell);border:2px solid var(--bad)}
+.rueck .kopfz{font:700 18px var(--sans);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.rueck.ok .kopfz{color:var(--ok)}.rueck.nein .kopfz{color:var(--bad)}
+.rueck p{margin:6px 0 0;font-size:16px}
+@keyframes rein{from{opacity:0;transform:translateY(6px)}}
+.modus{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.modus button{background:#fff;border:2px solid var(--linie);border-radius:16px;padding:14px 10px;text-align:center;font:600 16px var(--sans)}
+.modus button .gr{font-size:34px;display:block;margin-bottom:2px}
+.modus button small{display:block;font-weight:400;color:var(--leise);margin-top:4px;font-size:13px}
+.modus button.profi{border-color:#e07b39;background:#fff6ee}
+.ki-zeile{display:flex;align-items:center;gap:8px;font:600 15px var(--sans);color:var(--leise);margin-top:10px}
+.ki-zeile .punkte i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--leise);margin:0 2px;animation:pkt 1s infinite}
+.ki-zeile .punkte i:nth-child(2){animation-delay:.2s}.ki-zeile .punkte i:nth-child(3){animation-delay:.4s}
+@keyframes pkt{50%{opacity:.2}}
+.weiterleiste{display:flex;justify-content:flex-end;margin-top:14px}
+.ereigniskarte{perspective:900px;margin:4px auto 0;max-width:420px}
+.ekarte{position:relative;transform-style:preserve-3d;transition:transform .6s ease;min-height:330px}
+.ekarte.offen{transform:rotateY(180deg)}
+.ekarte .seite{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;overflow:hidden}
+.ekarte .rueckseite{background:repeating-linear-gradient(45deg,#7c46a0 0 14px,#8a4fb0 14px 28px);display:grid;place-items:center;color:#fff;font:700 70px var(--sans);border:6px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.ekarte .vorderseite{transform:rotateY(180deg);background:#fff;border:6px solid #8a4fb0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 14px 16px;position:relative}
+.ekarte .vorderseite .bildchen{height:110px;display:grid;place-items:center;margin-bottom:4px}
+.ekarte .vorderseite .bildchen img{max-height:110px;width:auto;max-width:200px}
+.ekarte .vorderseite .bildchen .em{font-size:76px;line-height:1}
+.ekarte .vorderseite .bildchen svg{width:150px}
+.ekarte .vorderseite small{font:700 12px var(--sans);letter-spacing:.06em;color:#8a4fb0;text-transform:uppercase}
+.ekarte .vorderseite h3{font-size:24px;margin:2px 0 6px}
+.ekarte .vorderseite p{margin:0;font-size:15.5px;line-height:1.42}
+.wirkung{margin-top:12px;background:#f2eaf7;border-radius:12px;padding:10px 12px;font:600 15px/1.4 var(--sans);color:#5d2f7a;text-align:center}
+.timer{height:10px;border-radius:999px;background:var(--creme-tief);overflow:hidden;margin:8px 0 12px}
+.timer div{height:100%;background:var(--honig);width:100%;transition:width .2s linear}
+.zaehler{display:flex;justify-content:space-between;font:600 15px var(--sans);color:var(--leise)}
+.hinweise{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px}
+.hinweise li{background:#fff;border:1px solid var(--linie);border-radius:12px;padding:8px 12px;font-size:16px;animation:rein .3s ease}
+.hinweise li b{font:700 13px var(--sans);color:var(--honig-tief);margin-right:6px}
+.slots,.pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.slots{margin-bottom:10px}
+.slot,.rk{border:2px dashed var(--linie);border-radius:12px;background:#fff;min-height:96px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 12px/1.2 var(--sans);text-align:center;gap:4px}
+.slot.voll,.rk{border-style:solid}
+.slot img,.rk img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.slot.ok{border-color:var(--ok);background:var(--ok-hell)}.slot.nein{border-color:var(--bad);background:var(--bad-hell)}
+.slot.fest{border-color:var(--honig)}
+
+/* Toast */
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(92vw,420px);pointer-events:none}
+.toast{background:var(--blau);color:var(--creme);border-radius:14px;padding:10px 14px;font:15px var(--sans);box-shadow:0 8px 24px rgba(0,0,0,.3);animation:rein .3s ease}
+.toast b{color:#ffd36b}
+
+/* Ende */
+.podest{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:22px 0 8px}
+.podest .platz{display:flex;flex-direction:column;align-items:center;width:30%;max-width:150px}
+.podest .portrait{width:82px;height:82px;margin-bottom:6px}
+.podest .platz:nth-child(2) .portrait{width:104px;height:104px}
+.podest .block{width:100%;border-radius:12px 12px 0 0;display:grid;place-items:center;color:#fff;font:700 28px var(--sans)}
+.podest b{font:600 15px var(--sans);text-align:center}
+.preise{display:grid;gap:10px;margin-top:16px}
+.preis{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--linie);border-radius:16px;padding:10px 12px}
+.preis .portrait{width:52px;height:52px}
+.preis b{font:600 16px var(--sans);display:block}
+.preis small{font:14px var(--sans);color:var(--leise)}
+.preis .orden{font-size:32px;margin-left:auto}
+.konfetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.konfetti i{position:absolute;top:-12px;width:10px;height:14px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+
+/* Album, Regeln, Tafel */
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:14px}
+.album div{background:#fff;border:2px solid var(--linie);border-radius:14px;padding:6px;text-align:center;font:600 13px/1.2 var(--sans)}
+.album img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:4px}
+.album .fehlt img{filter:grayscale(1) brightness(1.6) blur(3px);opacity:.45}
+.album .fehlt{color:var(--leise)}
+.regeln{display:grid;gap:10px;margin-top:12px}
+.regel{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:10px 12px;border:1px solid var(--linie)}
+.regel .feld{position:static;transform:none;width:46px;height:46px;flex:none;font-size:20px}
+.regel>.portrait{width:46px;height:46px;flex:none}
+.regel b{font:600 16px var(--sans)}
+.regel p{margin:2px 0 0;font:15px/1.4 var(--sans);color:var(--leise)}
+.subkopf{position:sticky;top:0;z-index:20;background:rgba(247,243,232,.96);border-bottom:1px solid var(--linie)}
+.subkopf .in{max-width:720px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.zurueck{border:0;background:none;font:600 16px var(--sans);color:var(--blau);padding:8px 0}
+.ehrentafel{width:100%;border-collapse:collapse;margin-top:12px;font:15px var(--sans);background:#fff;border-radius:14px;overflow:hidden}
+.ehrentafel th,.ehrentafel td{padding:10px;text-align:left;border-bottom:1px solid var(--creme-tief)}
+.ehrentafel th{background:var(--creme-tief);font-weight:600}
+.menue-ebene .karte-inhalt button.zeile{display:flex;width:100%;align-items:center;gap:12px;background:#fff;border:2px solid var(--linie);border-radius:14px;padding:12px 14px;font:600 16px var(--sans);margin-top:8px;text-align:left}
+.verlauf{max-height:50vh;overflow:auto;font:14px/1.45 var(--sans);margin:0;padding-left:18px}
+/* Streiche, Steine, Zielvorschau, Zwischenfälle */
+.spielkopf .menuknopf{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;width:52px;height:46px;padding:0;color:var(--blau)}
+.spielkopf .menuknopf small{font:700 10px var(--sans);margin-top:3px}
+.streich{border:0;border-radius:14px;background:#fff8e6;box-shadow:0 3px 0 var(--honig-tief),0 0 0 3px var(--honig);width:60px;height:60px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;line-height:1;padding:0}
+.streich span{font:700 11px var(--sans);color:var(--honig-tief);margin-top:3px}
+@media(max-width:380px){.spielkopf .menuknopf{width:44px}.spielerleiste[data-n="4"] .schip .portrait{width:30px;height:30px}.spielerleiste[data-n="4"] .schip{padding:2px 6px 2px 2px;gap:4px}}
+.streich[hidden]{display:none}
+.stein{position:absolute;z-index:4;width:var(--ss,28px);height:var(--ss,28px);margin:calc(var(--ss,28px)/-2) 0 0 calc(var(--ss,28px)/-2);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.stein svg{width:100%;height:100%;display:block}
+.stein.neu{animation:plumps .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes plumps{from{transform:translateY(-70px) scale(.5);opacity:0}}
+.eichelflug{position:absolute;z-index:8;font-size:30px;line-height:30px;width:30px;height:30px;text-align:center;margin:-15px 0 0 -15px;pointer-events:none;animation:eichelfall .75s ease-in forwards}
+@keyframes eichelfall{from{transform:translateY(-150px) rotate(0);opacity:0}25%{opacity:1}to{transform:translateY(0) rotate(540deg)}}
+.feld.vorschau{box-shadow:0 0 0 5px var(--vc,#fff),0 0 0 9px rgba(255,255,255,.9),0 6px 16px rgba(0,0,0,.3);z-index:3;animation:vorschau 1s ease-in-out infinite}
+@keyframes vorschau{50%{transform:translate(-50%,-50%) scale(1.13)}}
+.feld.gelandet{animation:gelandet .6s ease}
+@keyframes gelandet{40%{transform:translate(-50%,-50%) scale(1.28)}}
+.figur.springt{transition:transform .85s cubic-bezier(.45,0,.3,1)}
+.figur.wackel{animation:wackel .5s ease 2}
+@keyframes wackel{25%{rotate:-22deg}75%{rotate:22deg}}
+.modus .gr svg{width:44px;height:36px;display:block;margin:0 auto}
+.modus button:disabled{opacity:.45}
+.zielwahl{display:grid;gap:8px;margin-top:10px}
+.zielknopf{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--linie);border-radius:14px;padding:8px 12px;font:600 16px/1.25 var(--sans);text-align:left}
+.zielknopf .portrait{width:46px;height:46px}
+.zielknopf small{display:block;font-weight:400;color:var(--leise);font-size:13px}
+.zielknopf:disabled{opacity:.45}
+.ekarte.zw .rueckseite{background:repeating-linear-gradient(45deg,#c2702a 0 14px,#d4843a 14px 28px)}
+.ekarte.zw .vorderseite{border-color:#d4843a}
+.ekarte.zw .vorderseite small{color:#b0601c}
+.zw-marke{position:absolute;top:8px;right:8px;background:#d4843a;color:#fff;font:700 11px var(--sans);border-radius:999px;padding:3px 9px}
+.btn.hell.sicher{background:var(--bad);color:#fff;box-shadow:0 3px 0 #8a2c22}
+.regel .feld svg{width:72%;height:auto}
+.regel .feld.r-stein{background:#e4ded1}
+.regel .feld.r-eichel{background:#a8743f}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Bio-App: Rückweg, Spielecke, Kasten für Lehrkräfte, Fußzeile */
+.kopf.mit-zurueck .in{position:relative;padding-top:38px}
+.kopf-zurueck{position:absolute;left:12px;top:9px;color:#dce8f3;font:15px var(--sans);text-decoration:none;padding:4px 6px}
+.kopf-zurueck:hover{color:#fff;text-decoration:underline}
+.menue-liste a{background:#fff;border:2px solid var(--linie);border-radius:14px;padding:12px;font:600 15px var(--sans);display:flex;align-items:center;gap:8px;justify-content:center;color:var(--text);text-decoration:none;text-align:center}
+.lehrer{margin-top:22px;background:#fff;border:2px solid var(--linie);border-radius:14px;font:15px/1.5 var(--sans)}
+.lehrer summary{cursor:pointer;padding:12px 14px;font-weight:600;color:var(--blau)}
+.lehrer-inhalt{padding:0 14px 14px}
+.lehrer-inhalt p{margin:8px 0}
+.lehrer-inhalt ul{padding-left:20px;margin:8px 0}
+.lehrer-inhalt li{margin:6px 0}
+.lehrer a,.fuss a{color:var(--blau)}
+.schul-links{background:var(--creme);border-radius:10px;padding:8px 10px}
+.lehrer .knopfreihe{margin-top:12px}
+#loeschen{font-size:14px;padding:9px 14px}
+#loeschen.sicher{background:var(--bad);color:#fff;box-shadow:none}
+footer.fuss div{margin:3px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" aria-live="polite"></div>
+<script src="daten-rallye.js?v=1"></script>
+<script>
+{
+'use strict';
+const D = window.RALLYE;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const misch = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const bild = n => '../images/rallye/' + n + '.webp';
+const app = $('#app');
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SCHNELL = location.hash === '#schnell';
+
+/* ---------- Speicher ---------- */
+const KEY = 'mibaso.fauna.rallye';
+let speicherOk = true;
+function laden() { try { const t = localStorage.getItem(KEY); if (t) return JSON.parse(t); } catch (e) { speicherOk = false; } return null; }
+const P = Object.assign({ v: 1, einst: { ton: true, ki: 'normal', tempo: 'ruhig' }, album: {}, tafel: {}, spiele: 0, spiel: null, wahl: null }, laden() || {});
+function sichern() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { speicherOk = false; } }
+
+/* ---------- Töne (nur erzeugt, keine Dateien) ---------- */
+let ac = null;
+function ton(art) {
+  if (!P.einst.ton || SCHNELL) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    const t = ac.currentTime;
+    const blip = (f, d, s = 0, typ = 'sine', vol = .1) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = typ; o.frequency.setValueAtTime(f, t + s); g.gain.setValueAtTime(vol, t + s); g.gain.exponentialRampToValueAtTime(.0001, t + s + d); o.connect(g); g.connect(ac.destination); o.start(t + s); o.stop(t + s + d + .02); };
+    ({
+      hop: () => blip(500 + Math.random() * 90, .07, 0, 'triangle', .07),
+      wurf: () => { for (let i = 0; i < 7; i++) blip(150 + Math.random() * 200, .035, i * .07, 'square', .03); },
+      gut: () => { blip(660, .12); blip(880, .2, .1); },
+      schlecht: () => { blip(320, .14, 0, 'sawtooth', .05); blip(230, .26, .12, 'sawtooth', .05); },
+      karte: () => { blip(620, .08, 0, 'triangle', .07); blip(830, .1, .07, 'triangle', .07); },
+      sieg: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => blip(f, .22, i * .13, 'triangle', .09)),
+      falle: () => [420, 320, 220].forEach((f, i) => blip(f, .16, i * .1, 'sawtooth', .05)),
+      abk: () => [440, 554, 659, 880].forEach((f, i) => blip(f, .1, i * .06, 'triangle', .07)),
+      nuss: () => { blip(900, .06, 0, 'square', .04); blip(1200, .08, .06, 'square', .04); },
+      plumps: () => { blip(190, .16, 0, 'sine', .14); blip(120, .22, .07, 'sine', .12); },
+      zisch: () => [1300, 1000, 760, 560].forEach((f, i) => blip(f, .07, i * .06, 'sine', .05)),
+      treffer: () => { blip(260, .1, 0, 'square', .06); blip(170, .18, .08, 'square', .05); }
+    })[art]();
+  } catch (e) { /* ohne Ton weiter */ }
+}
+
+/* ---------- Figuren und Charaktere ---------- */
+const FIG = {
+  emil: { n: 'Eichhörnchen Emil', kurz: 'Emil', farbe: '#c0612b', kraft: 'Vorratskammer', kraftText: 'Startet mit 3 Nüssen statt mit einer.', acc: .64, profi: .3,
+    sprueche: ['Wo hab ich bloß meine Nüsse vergraben?', 'Schnell, schnell, schnell!', 'Ich hüpf da mal eben rüber.', 'Nüsse! Hat hier jemand Nüsse gesagt?'] },
+  elsa: { n: 'Elster Elsa', kurz: 'Elsa', farbe: '#2b4a73', vogel: true, kraft: 'Langfinger', kraftText: 'Überholt sie jemanden, stibitzt sie ihm eine Nuss.', acc: .58, profi: .8,
+    sprueche: ['Schack-schack! Platz da!', 'Das weiß ich natürlich. Hoffentlich.', 'Was glänzt denn da? Ach, nur eine Frage.', 'Ich klaue nicht, ich leihe mir nur Nüsse aus.'] },
+  hilde: { n: 'Hummel Hilde', kurz: 'Hilde', farbe: '#c99a12', kraft: 'Brumm-Bonus', kraftText: 'Würfelt sie eine 1, darf sie gleich noch einmal würfeln.', acc: .72, profi: .2,
+    sprueche: ['Brumm. Ganz gemütlich.', 'Erst mal einen Schluck Nektar.', 'Ich bin pelzig, nicht langsam.', 'Summ, summ, gleich hab ich’s.'] },
+  willi: { n: 'Wildschwein Willi', kurz: 'Willi', farbe: '#6b4a2e', kraft: 'Dickkopf', kraftText: 'Lässt sich nicht schubsen, schubst selbst 3 Felder weit und rollt Steine einfach weg.', acc: .56, profi: .55,
+    sprueche: ['Grunz! Aus dem Weg!', 'Mit dem Kopf durch die Hecke.', 'Wo ist die nächste Suhle?', 'Ich wühl mich da schon durch.'] },
+  fiete: { n: 'Fledermaus Fiete', kurz: 'Fiete', farbe: '#5b3f74', kraft: 'Kopfüber', kraftText: 'Muss er zurück, geht es nur halb so weit.', acc: .68, profi: .5,
+    sprueche: ['Von hier oben sieht alles verkehrt herum aus.', 'Ich hör schon das Echo der Antwort.', 'Ist es schon Nacht? Dann leg ich los.', 'Kopfüber denkt es sich besser.'] },
+  schorsch: { n: 'Schwalbe Schorsch', kurz: 'Schorsch', farbe: '#1f6f8b', vogel: true, kraft: 'Langstreckenflieger', kraftText: 'Auf Abkürzungen fliegt er 2 Felder weiter.', acc: .66, profi: .6,
+    sprueche: ['Ich war schon in Afrika!', 'Zack, zack, Abflug!', 'Tief fliegen heißt Regen. Hoch fliegen heißt: Ich gewinne.', 'Einmal um die Scheune und zurück.'] }
+};
+const FIGLISTE = Object.keys(FIG);
+const RUDI = `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M10 74C26 44 46 88 66 62S96 34 100 30" fill="none" stroke="#c97b80" stroke-width="17" stroke-linecap="round"/><path d="M10 74C26 44 46 88 66 62S96 34 100 30" fill="none" stroke="#a9585f" stroke-width="17" stroke-linecap="butt" stroke-dasharray="1.6 7" opacity=".55"/><path d="M58 70 66 62 74 54" fill="none" stroke="#e7a2a6" stroke-width="18" stroke-linecap="round" opacity=".7"/><path d="M95 36q6 5 11-1" fill="none" stroke="#5b2a2e" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="101" cy="22" rx="17" ry="4.5" fill="#6e4520"/><path d="M88 22Q90 6 101 5Q113 6 114 22Z" fill="#9a6a35"/><path d="M90 16h22M93 10h16" stroke="#6e4520" stroke-width="1.6"/><path d="M101 5v17" stroke="#6e4520" stroke-width="1.4"/><circle cx="101" cy="5" r="2.2" fill="#6e4520"/></svg>`;
+const LUPE = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="26" cy="26" r="17" fill="rgba(255,255,255,.25)" stroke="#e8b04f" stroke-width="6"/><circle cx="26" cy="26" r="17" fill="none" stroke="#ffd36b" stroke-width="2"/><path d="M38 38l17 17" stroke="#e8b04f" stroke-width="8" stroke-linecap="round"/><path d="M18 19a10 10 0 0 1 9-5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>`;
+const portrait = (img, farbe, extra = '') => `<span class="portrait" style="--fc:${farbe}"${extra}>${img === 'rudi' ? RUDI : `<img src="${bild(img)}" alt="">`}</span>`;
+const figPortrait = sp => portrait(D.figuren[sp.fig], FIG[sp.fig].farbe);
+const ZONE_GRUSS = {
+  vogel: 'Willkommen im Frühling! Ich bin Buchfink Benno. Hier wird gebaut, gebrütet und gefüttert. Wer Federn, Schnäbel und Nester kennt, kommt schnell voran.',
+  wiese: 'Psst, hier ist Karla, die Krabbenspinne. Willkommen auf der Sommerwiese! Ich sitze gut getarnt in einer Margerite und stelle die Fragen. Achtung, der Rasenmäher!',
+  haustier: 'Wuff! Hütehündin Bella hier. Willkommen auf dem Hof! Hier geht es um Wolf und Hund, Wildschwein und Hausschwein. Bleibt schön zusammen, ich hüte euch.',
+  zug: 'Klapper, klapper! Storch Adebar begrüßt euch im Herbst. Ich packe gleich für Afrika. Vorher will ich wissen, was ihr über Zugvögel wisst.',
+  winter: 'Gääähn … Igel Ignaz. Eigentlich halte ich Winterschlaf. Willkommen im Winter! Rutscht nicht aus, und weckt mich bitte nicht zu oft.',
+  futterhaus: 'Zi-zi-bäh! Kohlmeise Konrad am Futterhaus. Im Winter ist hier Hochbetrieb. Haltet euch von der Katze fern, dann geht es zum Versteck des Eichelhähers!'
+};
+const ZONEN_REIHE = ['vogel', 'wiese', 'haustier', 'zug', 'winter', 'futterhaus'];
+const LOB = ['Volltreffer! Das spür ich bis in den letzten Ring.', 'Richtig! Du hast eine Spürnase. Ich hab ja nicht mal eine Nase.', 'Stimmt! Ich wackle vor Begeisterung.', 'Bravo! So kommt man voran.', 'Genau! Das merk ich mir, falls ich mal Augen bekomme.'];
+const TROST = ['Kopf hoch. Ich weiß bei mir auch nie, wo vorne ist.', 'Knapp daneben. Beim nächsten Mal sitzt es.', 'Macht nix, aus Fehlern lernt sogar ein Regenwurm.', 'Nicht schlimm. Jetzt weißt du es.'];
+
+/* ---------- Rudis Scherzfragen: klingen komisch, stimmen aber ---------- */
+const SPASS = [
+  ['Wie viele Zähne hat eine Weinbergschnecke?', ['Tausende, auf ihrer Raspelzunge', 'Gar keine', 'Zwei Schneidezähne', 'Zweiunddreißig, wie wir'], 'Schnecken haben eine Raspelzunge mit tausenden winzigen Zähnchen. Damit raspeln sie Blätter ab wie mit einer Feile.'],
+  ['Was ist besonders am Magen einer Kuh?', ['Er hat vier Kammern, und sie kaut ihr Futter zweimal', 'Er sitzt im Hals', 'Sie hat gar keinen Magen', 'Er ist so klein wie ein Fingerhut'], 'Die Kuh schluckt das Gras erst in den riesigen Pansen. Später würgt sie es wieder hoch und kaut es in Ruhe ein zweites Mal: Sie käut wieder.'],
+  ['Warum hängen Fledermäuse beim Schlafen kopfüber?', ['Sie lassen sich einfach fallen und fliegen sofort los', 'Damit ihnen das Blut in den Kopf steigt', 'Weil ihnen sonst schwindelig wird', 'Sie wissen nicht, wo oben ist'], 'Vom Boden aus können Fledermäuse schlecht starten. Kopfüber lassen sie sich einfach fallen und sind gleich in der Luft. Ihre Krallen halten dabei ganz ohne Kraft fest.'],
+  ['Tragen Igel Äpfel auf ihren Stacheln nach Hause?', ['Nein, das ist ein altes Märchen', 'Ja, jeden Herbst', 'Nur Birnen', 'Nur am Sonntag'], 'Das Bild vom Igel mit Äpfeln auf dem Rücken ist ein Märchen. Igel fressen vor allem Käfer, Raupen, Schnecken und Regenwürmer. Rudi hält deshalb lieber Abstand.'],
+  ['Womit können Schmetterlinge schmecken?', ['Auch mit den Füßen', 'Mit den Flügelschuppen', 'Mit dem Bauchnabel', 'Mit den Augen'], 'Landet ein Schmetterlingsweibchen auf einem Blatt, prüft es mit Sinneszellen an den Füßen, ob das Blatt das richtige Futter für seine Raupen ist.'],
+  ['Wo hat eine Laubheuschrecke ihre Ohren?', ['An den Vorderbeinen', 'Auf dem Rücken', 'In den Fühlerspitzen', 'Sie hat keine, sie liest von den Lippen ab'], 'Laubheuschrecken hören mit kleinen Hörorganen an den Vorderbeinen. Feldheuschrecken haben ihre Ohren dagegen seitlich am Hinterleib.'],
+  ['Welche Farbe hat das Blut eines Regenwurms?', ['Rot, wie unseres', 'Grün', 'Blau', 'Regenwürmer haben gar kein Blut'], 'Rudi ist mächtig stolz darauf: Regenwurmblut ist rot. Gepumpt wird es von fünf Paar kräftigen Adern, die wie kleine Herzen arbeiten.'],
+  ['Wie lange kann ein Mauersegler ohne Landung in der Luft bleiben?', ['Bis zu zehn Monate', 'Zehn Minuten', 'Einen Tag', 'Gar nicht, er kann nicht fliegen'], 'Forscher haben gemessen: Außerhalb der Brutzeit landen manche Mauersegler zehn Monate lang nicht. Sie fressen, trinken und schlafen im Flug.'],
+  ['Warum stehen Störche oft auf einem Bein?', ['So verlieren sie weniger Wärme', 'Das andere Bein schläft gerade', 'Sie üben für den Zirkus', 'Weil sie nur ein Bein haben'], 'Über die nackten Beine geht viel Wärme verloren. Ein Bein im warmen Gefieder zu verstecken, spart Energie.'],
+  ['Wie viele Beine hat ein Tausendfüßer?', ['Meist viel weniger als tausend', 'Genau tausend', 'Tausend auf jeder Seite', 'Zwölf'], 'Bei uns haben Tausendfüßer einige Dutzend bis wenige hundert Beine. Erst 2021 wurde in Australien eine Art mit über 1300 Beinen beschrieben, die erste mit mehr als tausend.'],
+  ['Wie viele Augen hat eine Kreuzspinne?', ['Acht', 'Zwei', 'Eins, mitten auf der Stirn', 'Hundert'], 'Die meisten Spinnen haben acht Augen. Trotzdem sieht die Kreuzspinne schlecht. Ihre Beute spürt sie an den Schwingungen im Netz.'],
+  ['Was bedeutet es, wenn ein Hund mit dem Schwanz wedelt?', ['Er ist aufgeregt, aber nicht unbedingt fröhlich', 'Er macht sich Wind', 'Er ist immer fröhlich', 'Er zählt bis zehn'], 'Schwanzwedeln heißt vor allem: Ich bin aufgeregt. Das kann Freude sein, aber auch Unsicherheit oder Ärger. Darum immer auf den ganzen Hund achten!'],
+  ['Wer gehört zu einem Wolfsrudel?', ['Meist Eltern mit ihren Jungen, also eine Familie', 'Die stärksten Wölfe aus dem ganzen Wald', 'Nur Männchen', 'Alle Hunde aus der Nachbarschaft'], 'Ein Wolfsrudel ist eine Familie: die Eltern und ihr Nachwuchs aus den letzten ein bis zwei Jahren. Einen Leitwolf, der alle herumkommandiert, gibt es so nicht.'],
+  ['Verraten die Punkte eines Marienkäfers sein Alter?', ['Nein, die Punktzahl hängt von der Art ab', 'Ja, ein Punkt pro Jahr', 'Ja, ein Punkt pro Geburtstag', 'Nur bei Marienkäfern über hundert'], 'Ein Siebenpunkt hat sieben Punkte, ob jung oder alt. Die Zahl der Punkte hängt von der Art ab, nicht vom Alter.'],
+  ['Wo verbringt der Zitronenfalter den Winter?', ['Draußen im Gebüsch, er hält sogar Frost aus', 'In Afrika, wie der Storch', 'In einer Zitrone', 'Im Keller bei den Kartoffeln'], 'Der Zitronenfalter überwintert als fertiger Schmetterling frei an Zweigen oder im Laub. Eine Art Frostschutzmittel im Körper schützt ihn. Darum ist er im Frühling einer der ersten Falter.'],
+  ['Wer singt im Winter, obwohl gar keine Brutzeit ist?', ['Das Rotkehlchen, sogar die Weibchen', 'Der Schneemann', 'Niemand, alle Vögel schweigen', 'Nur der Kuckuck'], 'Rotkehlchen verteidigen auch im Winter ein eigenes Futterrevier. Deshalb singen dann Männchen und Weibchen, etwas leiser und wehmütiger als im Frühling.'],
+  ['Wie schwer ist eine Zwergfledermaus?', ['Etwa so schwer wie zwei Stück Würfelzucker', 'So schwer wie ein Apfel', 'So schwer wie eine Katze', 'Sie wiegt nichts, sie schwebt'], 'Mit rund fünf Gramm gehört sie zu unseren kleinsten Fledermäusen. In einer Nacht fängt sie trotzdem hunderte Mücken und andere kleine Insekten.'],
+  ['Was machen Honigbienen, wenn es im Stock zu heiß wird?', ['Sie fächeln mit den Flügeln und verteilen Wassertropfen', 'Sie machen den Kühlschrank auf', 'Sie ziehen in den Keller', 'Sie essen Eis'], 'Viele Bienen fächeln gleichzeitig Luft durch den Stock. Andere bringen Wasser, das verdunstet und kühlt. So bleibt es bei der Brut gleichmäßig warm, um die 35 Grad.'],
+  ['Warum fliegen Schwalben vor Regen oft tief?', ['Weil ihre Beute, kleine Insekten, dann tief fliegt', 'Damit sie nicht nass werden', 'Sie wollen den Regen nicht verpassen', 'Sie suchen ihren Regenschirm'], 'Bei feuchter Luft fliegen kleine Insekten tiefer, und die Schwalben jagen hinterher. Schorsch weiß das natürlich, er tut nur gern geheimnisvoll.'],
+  ['Wird ein Regenwurm, den man durchschneidet, zu zwei Würmern?', ['Nein, meist stirbt er', 'Ja, zu zwei fröhlichen Würmern', 'Ja, und beide heißen Rudi', 'Nur bei Vollmond'], 'Ein altes Märchen. Manchmal überlebt das vordere Ende und wächst ein Stück nach, das hintere stirbt. Rudi bittet: bitte nicht ausprobieren!'],
+  ['Wie weit kann eine Eule ihren Kopf drehen?', ['Um etwa drei Viertel einer ganzen Drehung', 'Gar nicht, sie dreht den ganzen Körper', 'Zehnmal im Kreis', 'Sie kann nur nicken'], 'Eulen drehen ihren Kopf um rund 270 Grad. Das müssen sie auch: Ihre großen Augen sitzen fest und können sich kaum bewegen.'],
+  ['Welches Tier kann höher springen als ein Kirchturm?', ['Jedes, denn ein Kirchturm springt gar nicht', 'Nur der Floh', 'Nur das Känguru', 'Nur die Heuschrecke'], 'Reingelegt! Ein Kirchturm springt nämlich überhaupt nicht. Rekordverdächtig ist trotzdem der Floh: Er springt etwa hundertmal so weit, wie er lang ist.'],
+  ['Was sitzt im Baum und ruft „Aha“?', ['Ein Uhu mit Sprachfehler', 'Ein Specht mit Kopfweh', 'Eine Amsel mit Schluckauf', 'Ein Eichhörnchen beim Nüsseknacken'], 'Spaß beiseite: Der Uhu ist unsere größte Eule. Seinen Namen hat er von seinem tiefen Ruf, der wie „uhu“ klingt und in Winternächten weit zu hören ist.'],
+  ['Welcher Hahn kräht nie?', ['Der Wasserhahn', 'Der Gockel', 'Der Zwerghahn', 'Der Hahn vom Nachbarn'], 'Reingelegt! Echte Hähne krähen übrigens nicht nur morgens, sondern den ganzen Tag. Sie sagen damit: Das ist mein Hof!'],
+  ['Welche Ente kann nicht schwimmen?', ['Die Zeitungsente', 'Die Stockente', 'Die Krickente', 'Die Reiherente'], 'Eine Zeitungsente ist eine erfundene Meldung. Echte Enten schwimmen prima: Sie fetten ihr Gefieder mit dem Öl aus einer Drüse am Schwanz ein, dann bleibt es wasserdicht.'],
+  ['Welche Maus ist gar keine Maus?', ['Die Fledermaus', 'Die Hausmaus', 'Die Waldmaus', 'Die Zwergmaus'], 'Fledermäuse sind keine Mäuse, sondern eine eigene Tiergruppe. Mit Igel und Maulwurf ist Fiete sogar näher verwandt als mit der Hausmaus.']
+].map(([f, a, fb], i) => ({ id: 'spass-' + i, typ: 'mc', r: 0, f, a, fb }));
+
+/* ---------- Zwischenfälle: passieren ab und zu ganz unerwartet ---------- */
+const ZWISCHENFAELLE = [
+  { id: 'zw-schluckauf', wer: 'Rudi Regenwurm', bild: 'rudi', titel: 'Schluckauf!', text: '„Geh ein Feld … hicks … vor!“ Rudi hat Schluckauf. Ob Regenwürmer das wirklich bekommen? Eher nicht: Sie haben gar keine Lunge und atmen durch die feuchte Haut.', e: { vor: 1 } },
+  { id: 'zw-niesen', wer: 'Rudi Regenwurm', bild: 'rudi', titel: 'Hatschi!', text: 'Rudi muss niesen und pustet allen eine Nuss vor die Füße. Seltsam, denn Regenwürmer haben gar keine Nase. Sie riechen und schmecken mit Sinneszellen in der Haut.', e: { nussAlle: 1 } },
+  { id: 'zw-knoten', wer: 'Rudi Regenwurm', bild: 'rudi', titel: 'Knoten im Wurm', text: 'Rudi wollte sich am Rücken kratzen und hat sich verknotet. Kein Wunder: Ein Regenwurm hat keine Knochen, nur Muskeln. Als Dank fürs Entwirren gibt es eine Freikarte.', e: { frei: 1 } },
+  { id: 'zw-bussard', wer: 'Eichelhäher Ede', bild: 'haeher', titel: 'Falscher Alarm', text: 'Ede ahmt den Ruf des Mäusebussards täuschend echt nach. Eichelhäher sind Meister im Nachmachen. Alle anderen erschrecken und hüpfen 1 Feld zurück.', e: { andereZurueck: 1 } },
+  { id: 'zw-emil', fig: 'emil', wer: 'Eichhörnchen Emil', bild: 'fig-emil', titel: 'Emil buddelt', text: 'Emil sucht seinen Wintervorrat und findet zwei Nüsse vom letzten Jahr! Eichhörnchen finden ihre Verstecke mit gutem Gedächtnis und feiner Nase wieder. Längst nicht alle.', e: { nuss: 2 } },
+  { id: 'zw-fiete', fig: 'fiete', wer: 'Fledermaus Fiete', bild: 'fig-fiete', titel: 'Alles verkehrt herum', text: 'Fiete hängt kopfüber und liest den Würfel falsch herum. Sein nächster Wurf wird umgedreht: Aus einer 1 wird eine 6, aus einer 2 eine 5 … Zum Glück orientiert er sich sonst mit den Ohren.', e: { verkehrt: 1 } },
+  { id: 'zw-willi', fig: 'willi', wer: 'Wildschwein Willi', bild: 'fig-willi', titel: 'Trüffelfund!', text: 'Willi hat etwas Leckeres erschnüffelt und wühlt begeistert den Boden um. Wildschweine riechen Trüffel sogar unter der Erde. Willi setzt einmal aus, findet dabei aber eine Nuss.', e: { nuss: 1, aus: 1 } },
+  { id: 'zw-hilde', fig: 'hilde', wer: 'Hummel Hilde', bild: 'fig-hilde', titel: 'Warmlaufen', text: 'Am kühlen Morgen zittert Hilde mit ihren Flugmuskeln, bis sie warm ist. So fliegen Hummeln schon bei Kälte, wenn Honigbienen noch im Stock bleiben. Brumm: 2 Felder vor!', e: { vor: 2 }, ueber: true },
+  { id: 'zw-elsa', fig: 'elsa', wer: 'Elster Elsa', bild: 'fig-elsa', titel: 'Dachschaden', text: 'Elsa baut ihr Nest um. Elsternnester haben ein Dach aus dornigen Zweigen, damit Krähen nicht an die Eier kommen. Das dauert: Elsa setzt einmal aus.', e: { aus: 1 } },
+  { id: 'zw-schorsch', fig: 'schorsch', wer: 'Schwalbe Schorsch', bild: 'fig-schorsch', titel: 'Mückenjagd', text: 'Schorsch saust einer Mückenwolke hinterher. Schwalben fangen ihr Futter im Flug, mit weit offenem Schnabel. Zack, 2 Felder vor!', e: { vor: 2 }, ueber: true }
+];
+/* Was die Figuren rufen, wenn es sie erwischt */
+const AUA = {
+  emil: ['Autsch, mein Schwanz!', 'He, ich hab hier zuerst gesessen!', 'Meine Nüsse! Alle durcheinander!'],
+  elsa: ['Schack! Unverschämtheit!', 'Meine schönen Federn!', 'Das merk ich mir. Elstern vergessen nichts.'],
+  hilde: ['Brumm! Nicht drängeln!', 'Hey, ich bin doch kein Fußball!', 'Mein Pelz ist ganz zerzaust.'],
+  willi: ['Grunz! Wer war das?', 'Das gibt Rache. Mit Schlamm.', 'Pff, hat kaum gekitzelt.'],
+  fiete: ['Wer hat das Licht ausgemacht? Ach nein, es ist ja Nacht.', 'Mein Echo! Wo ist mein Echo?', 'Huch, jetzt häng ich ja richtig herum!'],
+  schorsch: ['Zack, Bruchlandung!', 'Meine Schwanzspieße! Ganz verbogen!', 'Ich war doch im Tiefflug!']
+};
+const MEHR_SPRUECHE = {
+  emil: ['Ich hab im Herbst hunderte Nüsse versteckt. Wo, weiß ich nicht mehr.', 'Mein buschiger Schwanz ist Steuerruder und Bettdecke zugleich.', 'Winterschlaf? Nix da, ich bin auch im Winter unterwegs.', 'Rote Haare, flinke Pfoten, großer Plan!'],
+  elsa: ['Wir Elstern sind Rabenvögel, also ziemlich schlau.', 'Schack-schack-schack heißt: Achtung, ich komme!', 'Glitzer? Mich interessieren nur Nüsse und richtige Antworten.', 'Mein Schwanz ist fast so lang wie der Rest von mir.'],
+  hilde: ['Ich hab einen Pelz, ich friere nie.', 'Brumm, heute schon hundert Blüten besucht.', 'Wer brummt, gewinnt.', 'Ich bin nicht dick, ich bin flauschig.'],
+  willi: ['Ich rieche eine Nuss drei Felder gegen den Wind.', 'Ein Schlammbad am Tag hält die Plagegeister fern.', 'Dickes Fell, dicker Kopf, dicker Vorsprung.', 'Grunz! Wer zuletzt wühlt, wühlt am besten.'],
+  fiete: ['Wir Fledermäuse sind mit dem Igel näher verwandt als mit der Maus.', 'Ich frühstücke abends. Mücken, lecker!', 'Psst, ich höre sogar, was du denkst. Na ja, fast.', 'Tagsüber schlafen, nachts gewinnen.'],
+  schorsch: ['Ich war schon in Afrika, da schaffe ich auch dieses Brett.', 'Mein Nest ist aus Lehm. Selbst gemauert!', 'Wer bis nach Afrika fliegt, hat keine Angst vor ein paar Fragen.', 'Zwitscher! Da bin ich wieder.']
+};
+Object.entries(MEHR_SPRUECHE).forEach(([f, l]) => FIG[f].sprueche.push(...l));
+const STEIN = `<svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 25C1 19 4 10 11 6s20-5 25 2 4 16-1 20-26 3-31-3z" fill="#8e8a82"/><path d="M9 12c4-5 12-7 18-4" stroke="#c4bfb5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M8 25c8 3 18 3 25-1" stroke="#66625b" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="25" cy="16" r="1.6" fill="#6f6b64"/><circle cx="15" cy="19" r="1.2" fill="#6f6b64"/></svg>`;
+const wurfSpruch = (sp, w) => w === 6 ? pick(['Eine Sechs! Da wackelt der Boden.', 'Sechs! So schnell war ich noch nie.', 'Sechs! Ich komme kaum hinterher.', 'Eine Sechs! Volle Kraft voraus!'])
+  : w === 1 ? pick(['Eine Eins. Schneckentempo, aber immerhin.', 'Eins. Ich kenn das, ich bin ein Wurm.', 'Eine Eins. Gemütlich wie ein Siebenschläfer.'])
+  : pick([`${esc(sp.name)} würfelt eine ${w}.`, `${esc(sp.name)} würfelt eine ${w}.`, `Eine ${w}! Mal sehen, wo ${esc(sp.name)} landet.`, `Eine ${w}. Auf geht's, ${esc(sp.name)}!`]);
+
+/* ---------- Ereigniskarten ---------- */
+const KARTEN = [
+  { id: 'rueckenwind', wer: 'Storch Adebar', bild: 'zug-weissstorch', titel: 'Rückenwind!', text: 'Wir Störche segeln auf warmer Luft, die vom Boden aufsteigt. So sparen wir auf dem langen Weg nach Afrika viel Kraft. Komm, ich nehm dich ein Stück mit!', e: { vor: 3 }, wind: true },
+  { id: 'regen', wer: 'Rudi Regenwurm', bild: 'rudi', titel: 'Platzregen!', text: 'Bei Regen kommen viele Regenwürmer an die Oberfläche. Ich tanze im Regen, du suchst lieber Schutz.', e: { zurueck: 2 } },
+  { id: 'elster', wer: 'Elster Elsa', bild: 'fig-elsa', titel: 'Langfinger!', text: 'Elstern klauen glitzernden Schmuck? Ein Märchen! Forscher haben es getestet: Glänzendes macht Elstern eher misstrauisch. Bei Nüssen sieht das anders aus …', e: { klau: 1 } },
+  { id: 'vorrat', wer: 'Eichhörnchen Emil', bild: 'fig-emil', titel: 'Vergessener Vorrat', text: 'Eichhörnchen vergraben im Herbst viele Nüsse einzeln und finden längst nicht alle wieder. Aus den vergessenen wachsen neue Bäume. Du findest gleich zwei!', e: { nuss: 2 } },
+  { id: 'fuchs', wer: 'Fuchs Ferdinand', bild: 'fuchs', titel: 'Der Fuchs schleicht herum', text: 'Füchse hören eine Maus sogar unter dem Schnee und springen dann im hohen Bogen darauf. Alle anderen ducken sich vor Schreck, nur du bleibst cool.', e: { andereZurueck: 1 } },
+  { id: 'igel', wer: 'Igel Ignaz', bild: 'wirt-igel', titel: 'Einrollen!', text: 'Bei Gefahr rollt sich der Igel zu einer Stachelkugel zusammen. Ich zeig dir den Trick: Der nächste Rückschritt kann dir nichts anhaben.', e: { schild: 1 } },
+  { id: 'kuckuck', wer: 'Kuckuck Kurt', bild: 'zug-kuckuck', titel: 'Kuckucksei!', text: 'Der Kuckuck brütet nie selbst. Er legt sein Ei in fremde Nester, und die Zieheltern füttern das Küken groß. Du tauschst den Platz mit dem Spieler direkt vor dir.', e: { tauschVorne: 1 } },
+  { id: 'siebenschlaefer', wer: 'Siebenschläfer Siggi', em: '😴', titel: 'Ansteckendes Gähnen', text: 'Siebenschläfer halten etwa sieben Monate Winterschlaf, daher ihr Name. Siggi gähnt, und du schläfst gleich mit ein: einmal aussetzen.', e: { aus: 1 } },
+  { id: 'bienentanz', wer: 'Honigbiene Henni', bild: 'honigbiene', titel: 'Der Schwänzeltanz', text: 'Mit ihrem Tanz zeigen Honigbienen den anderen, in welcher Richtung und wie weit das Futter liegt. Henni tanzt dir den Weg vor.', e: { vor: 2 }, ueber: true },
+  { id: 'sperber', wer: 'Der Sperber', bild: 'sperber', titel: 'Sperber-Alarm!', text: 'Der Sperber jagt kleine Vögel im Überraschungsangriff, oft dicht an der Hecke entlang. Alle Vögel im Spiel ducken sich ins Gebüsch: 2 Felder zurück.', e: { voegelZurueck: 2 } },
+  { id: 'fledermaus', wer: 'Fledermaus Fiete', bild: 'fig-fiete', titel: 'Nachtflug', text: 'Fledermäuse rufen im Flug und hören am Echo, wo eine Mücke fliegt, sogar in stockdunkler Nacht. Du findest den Weg auch: Würfle gleich noch einmal!', e: { nochmal: 1 } },
+  { id: 'eule', wer: 'Waldkauz Walburga', em: '🦉', titel: 'Vier Freikarten', text: 'Eulen gelten als weise, doch das stammt aus alten Geschichten. Ihr Gehör ist dafür spitze. Walburga schenkt dir 4 Freikarten: Damit darfst du 4 Fragen ohne Strafe überspringen.', e: { frei: 4 }, gewicht: 1 },
+  { id: 'winter', wer: 'Väterchen Frost', em: '🌨️', titel: 'Wintereinbruch!', text: 'Schnee bedeckt das Futter. Viele Vögel plustern sich jetzt auf: Die Luft zwischen den Federn hält warm wie eine Daunenjacke. Alle Spieler 1 Feld zurück.', e: { alleZurueck: 1 } },
+  { id: 'eidechse', wer: 'Zauneidechse Zora', em: '🦎', titel: 'Sonnenbad', text: 'Eidechsen sind wechselwarm. Morgens tanken sie Sonne, erst dann können sie flink jagen. Du döst mit und verbummelst die Zeit: 1 Feld zurück.', e: { zurueck: 1 } },
+  { id: 'ameisen', wer: 'Ameise Amalie', em: '🐜', titel: 'Ameisenstraße', text: 'Ameisen legen Duftspuren, denen die anderen folgen. Du läufst einfach mit: 2 Felder vor.', e: { vor: 2 } },
+  { id: 'hummel', wer: 'Hummel Hilde', bild: 'fig-hilde', titel: 'Brumm!', text: '„Hummeln können gar nicht fliegen, haben Physiker ausgerechnet.“ Ein Märchen! Hummeln fliegen prima, ihre Flügel schlagen bis zu 200-mal in der Sekunde. Flieg mit: 2 Felder vor.', e: { vor: 2 }, ueber: true },
+  { id: 'maulwurf', wer: 'Maulwurf Moritz', em: '🕳️', titel: 'Maulwurf-Express', text: 'Maulwürfe fressen keine Wurzeln, sondern Regenwürmer und Insektenlarven. Rudi bleibt deshalb lieber auf Abstand. Du nimmst den Tunnel: 3 Felder vor.', e: { vor: 3 }, ueber: true },
+  { id: 'specht', wer: 'Buntspecht Bodo', em: '🥁', titel: 'Trommelwirbel', text: 'Spechte trommeln im Frühling, um zu zeigen: Das ist mein Revier! Alle erschrecken. Alle anderen 1 Feld zurück, du 1 Feld vor.', e: { andereZurueck: 1, vor: 1 } },
+  { id: 'tauschtag', wer: 'Kohlmeise Konrad', bild: 'wirt-meise', titel: 'Tauschtag am Futterhaus', text: 'Am Futterhaus gilt heute: Wer viel hat, gibt ab. Jeder mit mehr als 2 Nüssen schenkt dir eine.', e: { tauschtag: 1 } },
+  { id: 'kroeten', wer: 'Erdkröte Erna', em: '🐸', titel: 'Krötenwanderung', text: 'Im Frühling wandern Erdkröten zu dem Gewässer, in dem sie selbst geschlüpft sind. Du hilfst ihnen über die Straße. Das kostet Zeit, aber Erna schenkt dir eine Nuss.', e: { zurueck: 1, nuss: 1 } },
+  { id: 'libelle', wer: 'Libelle Lilli', bild: 'libelle', titel: 'Turbo-Flügel', text: 'Libellen gehören zu den schnellsten Insekten. Sie können sogar rückwärts fliegen. Dein nächster Wurf zählt doppelt!', e: { doppelt: 1 } },
+  { id: 'marienkaefer', wer: 'Marienkäfer Mia', bild: 'tier-marienkaefer', titel: 'Glückskäfer', text: 'Ein Marienkäfer soll Glück bringen. Wirklich nützlich ist er, weil seine Larven viele Blattläuse fressen. Würfle gleich noch einmal!', e: { nochmal: 1 } },
+  { id: 'ohrwurm', wer: 'Ohrwurm Otto', bild: 'tier-ohrwurm', titel: 'Alles Märchen!', text: 'Ohrwürmer kriechen nachts in Ohren? Ein Märchen! Ich verstecke mich nur gern in engen Spalten. Zur Entschuldigung gibt es eine Freikarte.', e: { frei: 1 } },
+  { id: 'netz', wer: 'Krabbenspinne Karla', bild: 'karla', titel: 'Verheddert!', text: 'Du läufst in ein Spinnennetz. Karla war es nicht: Krabbenspinnen bauen keine Fangnetze, sie lauern in Blüten. Das Netz gehört einer Kreuzspinne. Du zappelst: 1 Feld zurück.', e: { zurueck: 1 } },
+  { id: 'rudi', wer: 'Rudi Regenwurm', bild: 'rudi', titel: 'Rudi verwechselt was', text: '„Geh zwei Felder … zurück! Nein, vor!“ Ich verwechsle immer vorne und hinten. Dabei haben Regenwürmer wirklich ein Vorne: Dort sitzt der Mund. Also: 2 Felder vor!', e: { vor: 2 } },
+  { id: 'hase', wer: 'Feldhase Hans', bild: 'hase', titel: 'Wettrennen!', text: 'Feldhasen schlagen auf der Flucht blitzschnelle Haken und erreichen bis zu 70 km/h. Hans nimmt dich mit: 4 Felder vor!', e: { vor: 4 }, gewicht: 1 },
+  { id: 'habicht', wer: 'Der Habicht', bild: 'habicht', titel: 'Schatten am Himmel', text: 'Ein Habicht kreist über dem Hof. Wer ganz vorne läuft, fällt am meisten auf: Wer in Führung liegt, muss 2 Felder zurück.', e: { fuehrerZurueck: 2 } },
+  { id: 'trupp', wer: 'Der Meisentrupp', bild: 'trupp', titel: 'Gemeinsam unterwegs', text: 'Im Winter ziehen Meisen oft in gemischten Trupps umher. Viele Augen entdecken Futter und Feinde schneller. Der Trupp nimmt dich mit bis zum Spieler vor dir.', e: { zuVorne: 1 } },
+  { id: 'stare', wer: 'Der Starenschwarm', em: '🐦‍⬛', titel: 'Schwarm-Hilfe', text: 'Stare fliegen im Herbst in riesigen Schwärmen. Im Schwarm ist jeder Einzelne sicherer. Wer gerade ganz hinten liegt, darf 3 Felder vor.', e: { letzterVor: 3 } },
+  { id: 'eicheln', wer: 'Eichelhäher Ede', bild: 'haeher', titel: 'Eichelregen', text: 'Ein Eichelhäher versteckt im Herbst einige tausend Eicheln. Aus den vergessenen wachsen neue Eichen. Ede hat ein paar fallen lassen: Alle Spieler bekommen eine Nuss.', e: { nussAlle: 1 } },
+  { id: 'nachtfalter', wer: 'Nachtfalter Norbert', bild: 'nachtfalter', titel: 'Lichtverwirrung', text: 'Helles Licht lockt nachts viele Insekten an. Sie umkreisen die Lampe, bis sie erschöpft sind. Du verlierst auch die Orientierung: 1 Feld zurück.', e: { zurueck: 1 } },
+  { id: 'suhle', wer: 'Wildschwein Willi', bild: 'fig-willi', titel: 'Schlammbad', text: 'Wildschweine suhlen sich gern im Schlamm. Das kühlt und hilft gegen lästige Plagegeister. Du badest mit und verlierst Zeit, aber Willi teilt eine Nuss mit dir.', e: { zurueck: 1, nuss: 1 } },
+  { id: 'steinschlag', wer: 'Wildschwein Willi', bild: 'fig-willi', titel: 'Steinschlag', text: 'Beim Wühlen nach Wurzeln und Würmern dreht Willi jeden Stein um. Einen davon darfst du jemandem in den Weg legen. Wer darüber läuft, stolpert und bleibt liegen.', e: { freiStein: 1 } },
+  { id: 'eichelbombe', wer: 'Eichelhäher Ede', bild: 'haeher', titel: 'Eichel von oben', text: 'Eichelhäher tragen mehrere Eicheln auf einmal, im dehnbaren Schlund und im Schnabel. Da fällt schon mal eine herunter. Ede lässt dich zielen: Wer getroffen wird, muss 2 Felder zurück.', e: { freiTreffer: 2 } },
+  { id: 'bonus', wer: 'Rudi Regenwurm', bild: 'rudi', titel: 'Rudis Scherzfrage', text: 'Ich hab da eine komische Frage für dich. Klingt verrückt, stimmt aber! Richtig: 3 Felder vor. Falsch: Macht nix, dann bleibst du einfach stehen.', e: { bonus: 3 }, gewicht: 3 }
+];
+
+/* ---------- Aufgaben-Pools ---------- */
+const VOEGEL_RAETSEL = () => [...D.raetsel.futterhaus, ...D.raetsel.zug];
+const pools = {
+  normal: z => [...D.fragen[z].map(x => Object.assign({ typ: 'mc' }, x)), ...D.sortier[z].flatMap(s => s.karten.map(k => ({ typ: 'zu', id: k.id, set: s, k })))],
+  profi: z => { const p = [...D.profi[z].map(x => Object.assign({ typ: 'mc' }, x)), ...D.bildfragen[z], ...profiRaetsel(z)]; return p.length ? p : pools.normal(z); },
+  bild: z => D.bildfragen[z].length ? D.bildfragen[z] : D.bildfragen.futterhaus.filter(x => x.typ === 'bildwahl'),
+  raetsel: z => D.raetsel[z].length ? D.raetsel[z] : (z === 'wiese' ? [] : VOEGEL_RAETSEL()),
+  sort: z => D.sortier[z].filter(s => s.bins.length <= 4 && s.karten.length >= 6),
+  reihe: z => D.reihen[z]
+};
+// Schwere Rätselfragen für Profi, Falle und Ziel: „Wer bin ich?“ mit nur den zwei schwersten Hinweisen
+const RF_MAX = { vogel: 10, winter: 8, haustier: 16, zug: 20, futterhaus: 21 };
+function profiRaetsel(z) {
+  const pool = pools.raetsel(z); if (!pool.length || !RF_MAX[z] || !G) return [];
+  G.rf = G.rf || {};
+  if (!G.rf[z]) G.rf[z] = misch(pool.map(r => r.id)).slice(0, RF_MAX[z]);
+  const ids = new Set(G.rf[z]);
+  return pool.filter(r => ids.has(r.id) && r.hinweise && r.hinweise.length >= 3).map(r => ({ typ: 'rf', id: 'rf-' + r.id, x: r, alle: pool, tipps: [`Ein Kind flüstert: „${r.hinweise[2]}“`] }));
+}
+function ziehe(liste) {
+  if (!liste.length) return null;
+  const frei = liste.filter(x => !G.benutzt[x.id]);
+  const aus = frei.length ? frei : liste;
+  if (!frei.length) liste.forEach(x => delete G.benutzt[x.id]);
+  const x = pick(aus); G.benutzt[x.id] = 1; return x;
+}
+// Album: alle Tiere aus Rätseln und Bilderfragen
+const ALBUM = {};
+[...D.raetsel.futterhaus, ...D.raetsel.zug, ...D.raetsel.haustier].forEach(r => { if (!ALBUM[r.name]) ALBUM[r.name] = r.bild; });
+Object.values(D.bildfragen).flat().filter(x => x.typ === 'bildwahl').forEach(q => q.opts.forEach(o => { if (!ALBUM[o.name]) ALBUM[o.name] = o.bild; }));
+/* ---------- Sterne für die Spielecke (bio.mibaso.de/spiele) ----------
+   Die Spielecke liest aus localStorage 'mibaso.fauna.rallye' die Stufen
+   rennen, tiere und profi, jeweils { sterne: 0 bis 3, n }. */
+const ECKE_TIERE = [20, 40], ECKE_PROFI = [3, 10, 25];
+function eckeAktualisieren() {
+  const tiere = Object.keys(P.album).filter(n => ALBUM[n]).length, profi = P.profiRichtig || 0;
+  P.rennen = Object.assign({ sterne: 0, n: 0 }, P.rennen);
+  P.tiere = { sterne: [...ECKE_TIERE, Object.keys(ALBUM).length].filter(g => tiere >= g).length, n: tiere };
+  P.profi = { sterne: ECKE_PROFI.filter(g => profi >= g).length, n: profi };
+}
+const eckeSumme = () => [P.rennen, P.tiere, P.profi].reduce((a, x) => a + ((x && x.sterne) || 0), 0);
+function sammle(name) { if (!name || !ALBUM[name] || P.album[name]) return; P.album[name] = 1; eckeAktualisieren(); sichern(); toast(`Neu im Tier-Album: <b>${esc(name)}</b> 📖`); }
+
+/* ---------- Kleine Helfer für den Ablauf ---------- */
+const STOP = { stop: true };
+let L = { an: true };
+// Pause, solange das Menü offen ist: Computerzüge warten so lange
+let PAUSE = null;
+function pausiere() { if (!PAUSE) { let r; const p = new Promise(x => { r = x; }); PAUSE = { p, r }; } }
+function pauseEnde() { if (PAUSE) { const r = PAUSE.r; PAUSE = null; r(); } }
+function neuerLauf() { L.an = false; pauseEnde(); offeneKarten.forEach(r => r()); offeneKarten.length = 0; L = { an: true }; }
+const tempo = ms => SCHNELL ? Math.min(ms, 15) : Math.round(ms * (P.einst.tempo === 'flott' ? .55 : 1));
+async function warte(ms) { const l = L; await new Promise(r => setTimeout(r, ms)); while (PAUSE && l.an) await PAUSE.p; if (!l.an) throw STOP; }
+function toast(html) { const box = $('#toast'), t = document.createElement('div'); t.className = 'toast'; t.innerHTML = html; box.appendChild(t); while (box.children.length > 2) box.firstChild.remove(); setTimeout(() => t.remove(), 3200); }
+function sag(text) { const p = $('#rudi-text'); if (!p) return; p.innerHTML = text; p.classList.remove('neu'); void p.offsetWidth; p.classList.add('neu'); }
+function log(text) { G.log.push(text.replace(/<[^>]+>/g, '')); if (G.log.length > 80) G.log.shift(); }
+function konfetti() {
+  if (ruhig || SCHNELL) return;
+  const k = document.createElement('div'); k.className = 'konfetti';
+  const farben = ['#C28A3A', '#2f6a45', '#233D5C', '#e8b04f', '#B23B2E', '#8a4fb0'];
+  for (let i = 0; i < 70; i++) { const s = document.createElement('i'); s.style.left = Math.random() * 100 + '%'; s.style.background = pick(farben); s.style.animationDuration = 1.6 + Math.random() * 1.8 + 's'; s.style.animationDelay = Math.random() * .5 + 's'; k.appendChild(s); }
+  document.body.appendChild(k); setTimeout(() => k.remove(), 4200);
+}
+
+/* ---------- Karten-Ebene (Fenster über dem Brett) ---------- */
+const offeneKarten = [];
+function toastsWeg() { const box = $('#toast'); if (box) box.innerHTML = ''; }
+function ebene(html, opts = {}) {
+  schliesseEbene(); toastsWeg();
+  const e = document.createElement('div'); e.className = 'ebene' + (opts.klasse ? ' ' + opts.klasse : ''); e.id = 'ebene';
+  e.innerHTML = `<div class="karte" role="dialog" aria-modal="true" style="${opts.farbe ? '--kc:' + opts.farbe : ''}">${html}</div>`;
+  document.body.appendChild(e);
+  return e;
+}
+function schliesseEbene() { const e = $('#ebene'); if (e) e.remove(); }
+// Wartet auf einen Klick auf einen Knopf (oder auf die Zeit bei Computerzügen)
+function warteAuf(sel, auto) {
+  const l = L;
+  return new Promise((res, rej) => {
+    let fertig = false;
+    const ende = v => { if (fertig) return; fertig = true; const i = offeneKarten.indexOf(abbruch); if (i >= 0) offeneKarten.splice(i, 1); if (!l.an) rej(STOP); else res(v); };
+    const abbruch = () => ende(null);
+    offeneKarten.push(abbruch);
+    $$(sel).forEach(b => b.addEventListener('click', () => ende(b.dataset.w || b.id || true), { once: true }));
+    if (auto) setTimeout(async () => { while (PAUSE && l.an) await PAUSE.p; ende('auto'); }, auto);
+  });
+}
+const kopfKarte = (img, farbe, titel, unter, marke) => `<div class="karte-kopf">${portrait(img, farbe)}<div><b>${esc(titel)}</b>${unter ? `<small>${unter}</small>` : ''}</div>${marke ? `<span class="marke">${marke}</span>` : ''}</div>`;
+const weiterKnopf = (text = 'Weiter') => `<div class="weiterleiste"><button class="btn" id="weiter">${text} ›</button></div>`;
+
+/* ---------- Spielbrett ---------- */
+const PRO_ZONE = 10, SPALTEN = 5;
+function baueStrecke(zonen) {
+  const f = [];
+  zonen.forEach(z => {
+    let typen;
+    for (let v = 0; v < 300; v++) {
+      typen = misch(['frage', 'frage', 'frage', 'ereignis', 'ereignis', 'spiel', 'nuss', 'abk', 'falle']);
+      const a = typen.indexOf('abk') + 1, fa = typen.indexOf('falle') + 1;
+      if (a <= 6 && fa >= 4 && Math.abs(a - fa) > 1) break;
+    }
+    f.push({ typ: 'tor', zone: z });
+    typen.forEach(t => f.push({ typ: t, zone: z }));
+  });
+  f.push({ typ: 'ziel', zone: zonen[zonen.length - 1] });
+  const schlicht = t => ['frage', 'ereignis', 'nuss', 'spiel', 'tor'].includes(t);
+  f.forEach((x, i) => {
+    if (x.typ === 'abk') { let z = Math.min(i + 3 + Math.floor(Math.random() * 3), f.length - 2); while (z > i + 2 && !schlicht(f[z].typ)) z--; x.ziel = z; }
+    if (x.typ === 'falle') { const tor = i - (i % PRO_ZONE); let z = Math.max(tor, i - 3 - Math.floor(Math.random() * 2)); while (z < i - 2 && !schlicht(f[z].typ)) z++; x.ziel = z; }
+  });
+  return f;
+}
+const ICON = { frage: '?', ereignis: '!', spiel: '★', nuss: '🌰', abk: '⤴', falle: '⚠' };
+let LAY = null;
+function brettLayout() {
+  const b = $('#brett'); if (!b) return null;
+  const W = b.clientWidth, cw = W / SPALTEN, rh = Math.round(Math.max(80, Math.min(104, cw * .9)));
+  const rand = 10, n = G.felder.length, reihen = Math.ceil(n / SPALTEN);
+  const fd = Math.round(Math.min(cw * .66, 60));
+  // Jeder Abschnitt (zwei Reihen) bekommt oben einen schmalen Streifen für seinen Namen
+  const KOPF = 20, oben = r => rand + r * rh + (Math.floor(r / 2) + 1) * KOPF;
+  const pos = G.felder.map((f, i) => { const r = Math.floor(i / SPALTEN), c = r % 2 === 0 ? i % SPALTEN : SPALTEN - 1 - (i % SPALTEN); return { x: (c + .5) * cw, y: oben(r) + rh / 2, r, c }; });
+  return { W, cw, rh, rand, reihen, fd, pos, KOPF, oben, H: oben(reihen - 1) + rh + rand };
+}
+function zeichneBrett() {
+  const b = $('#brett'); LAY = brettLayout(); if (!LAY) return;
+  const { cw, rh, rand, fd, pos, H, W, KOPF, oben, reihen } = LAY;
+  const zellTop = r => oben(r) - (r % 2 === 0 ? KOPF : 0) - (r === 0 ? rand : 0);
+  const zellHoehe = r => rh + (r % 2 === 0 ? KOPF : 0) + (r === 0 ? rand : 0) + (r === reihen - 1 ? rand : 0);
+  b.style.height = H + 'px';
+  let html = '';
+  // Gelände: jede Zelle in der Farbe ihres Abschnitts
+  G.felder.forEach((f, i) => {
+    const z = D.zonen[f.zone], p = pos[i];
+    const farbe = f.typ === 'ziel' ? '#fbefc8' : z.hell;
+    html += `<div class="zelle" style="left:${p.c * cw - .5}px;top:${zellTop(p.r)}px;width:${cw + 1}px;height:${zellHoehe(p.r)}px;background:${farbe}"></div>`;
+  });
+  const namen = G.felder.map((f, i) => f.typ === 'tor' || f.typ === 'ziel' ? `<span class="zname" style="left:${Math.round(cw / 2 + fd * .25 + 6)}px;top:${oben(pos[i].r) - KOPF + 3}px">${f.typ === 'ziel' ? '🏆 Ziel' : esc(D.zonen[f.zone].em + ' ' + D.zonen[f.zone].name)}</span>` : '').join('');
+  // Restzellen der letzten Reihe
+  for (let i = G.felder.length; i < LAY.reihen * SPALTEN; i++) { const r = Math.floor(i / SPALTEN), c = r % 2 === 0 ? i % SPALTEN : SPALTEN - 1 - (i % SPALTEN); html += `<div class="zelle" style="left:${c * cw - .5}px;top:${zellTop(r)}px;width:${cw + 1}px;height:${zellHoehe(r)}px;background:#fbefc8"></div>`; }
+  // Weg und Pfeile
+  let weg = `M${pos[0].x} ${pos[0].y}`;
+  for (let i = 1; i < pos.length; i++) weg += ` L${pos[i].x} ${pos[i].y}`;
+  let pfeile = '';
+  G.felder.forEach((f, i) => {
+    if (f.ziel == null) return;
+    const a = pos[i], z = pos[f.ziel], mx = (a.x + z.x) / 2, my = (a.y + z.y) / 2;
+    const dx = z.x - a.x, dy = z.y - a.y, len = Math.hypot(dx, dy) || 1, bog = Math.min(60, len * .35);
+    const cx = mx - dy / len * bog, cy = my + dx / len * bog;
+    const farbe = f.typ === 'abk' ? '#1f8f8a' : '#c0392b';
+    // Pfeil endet am Rand des Zielfelds
+    const ex = z.x - (z.x - cx) / Math.hypot(z.x - cx, z.y - cy) * (fd / 2 + 4), ey = z.y - (z.y - cy) / Math.hypot(z.x - cx, z.y - cy) * (fd / 2 + 4);
+    pfeile += `<path d="M${a.x} ${a.y} Q${cx} ${cy} ${ex} ${ey}" stroke="${farbe}" stroke-width="5" fill="none" stroke-dasharray="2 9" stroke-linecap="round" opacity=".85" marker-end="url(#spitze-${f.typ})"/>`;
+  });
+  html += `<svg class="wege" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>
+    <marker id="spitze-abk" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f8f8a"/></marker>
+    <marker id="spitze-falle" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs>
+    <path d="${weg}" stroke="#cdb88e" stroke-width="${Math.round(fd * .42)}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="${weg}" stroke="#f6edd8" stroke-width="3" fill="none" stroke-dasharray="1 10" stroke-linecap="round" stroke-linejoin="round"/>${pfeile}</svg>${namen}`;
+  // Felder
+  G.felder.forEach((f, i) => {
+    const p = pos[i], z = D.zonen[f.zone];
+    const gr = f.typ === 'ziel' ? fd * 1.3 : f.typ === 'tor' ? fd * 1.05 : fd;
+    const inhalt = f.typ === 'tor' ? (i === 0 ? '🚩' : z.em) : f.typ === 'ziel' ? `<img src="${bild('haeher')}" alt="">` : f.typ === 'falle' ? (z.falle.em || '⚠') : f.typ === 'abk' ? (z.abk.em || '⤴') : ICON[f.typ];
+    const titel = { frage: 'Fragefeld', ereignis: 'Ereigniskarte', spiel: 'Minispiel', nuss: 'Nussfeld', abk: z.abk.n + ' (Abkürzung)', falle: z.falle.n + ' (Falle)', tor: i === 0 ? 'Start' : 'Rastplatz: ' + z.name, ziel: 'Ziel: Versteck des Eichelhähers' }[f.typ];
+    html += `<div class="feld ${f.typ}" id="f${i}" title="${esc(titel)}" style="left:${p.x}px;top:${p.y}px;width:${gr}px;height:${gr}px;--zc:${z.farbe};font-size:${Math.round(fd * .4)}px">${inhalt}${f.typ !== 'ziel' && i ? `<span class="nr">${i}</span>` : ''}</div>`;
+  });
+  html += steineHTML();
+  // Spielfiguren
+  G.spieler.forEach((sp, k) => { html += `<div class="figur" id="fig${k}" style="--fc:${FIG[sp.fig].farbe};--fs:${Math.round(fd * .72)}px"><img src="${bild(D.figuren[sp.fig])}" alt="${esc(sp.name)}"></div>`; });
+  b.innerHTML = html;
+  setzeFiguren(false);
+}
+function setzeFiguren() {
+  if (!LAY) return;
+  const gruppen = {};
+  G.spieler.forEach((sp, k) => { (gruppen[sp.pos] = gruppen[sp.pos] || []).push(k); });
+  const off = LAY.fd * .26;
+  const muster = { 1: [[0, 0]], 2: [[-1, 0], [1, 0]], 3: [[-1, .6], [1, .6], [0, -.8]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]] };
+  Object.entries(gruppen).forEach(([p, ks]) => {
+    const m = muster[Math.min(ks.length, 4)], base = LAY.pos[+p];
+    ks.forEach((k, j) => { const el = $('#fig' + k); if (!el) return; const [mx, my] = m[j % m.length]; el.style.transform = `translate(${base.x + mx * off}px,${base.y + my * off}px)`; el.classList.toggle('dran', k === G.dran); });
+  });
+}
+function folge(k, sanft = true) {
+  const el = $('#fig' + k); if (!el || SCHNELL) return;
+  const r = el.getBoundingClientRect(), pult = $('.pult') ? $('.pult').offsetHeight : 0;
+  const frei = innerHeight - pult - 60;
+  if (r.top < 70 || r.bottom > frei) scrollBy({ top: r.top - (70 + frei) / 2, behavior: sanft && !ruhig ? 'smooth' : 'auto' });
+}
+
+/* ---------- Spielzustand ---------- */
+let G = null;
+function neuesSpiel(teilnehmer, zonen) {
+  G = { v: 1, zonen, felder: baueStrecke(zonen), spieler: teilnehmer.map(t => ({ fig: t.fig, name: t.name || FIG[t.fig].kurz, mensch: t.mensch, pos: 0, nuesse: t.fig === 'emil' ? 3 : 1, frei: 0, aus: 0, ausGrund: '', schild: 0, doppelt: 0, nochmal: 0, verkehrt: 0,
+    st: { r: 0, f: 0, profi: 0, falle: 0, flucht: 0, abk: 0, zurueck: 0, schubs: 0, nuesse: 0, ereignis: 0, streich: 0, treffer: 0, gestolpert: 0 } })),
+    dran: 0, runde: 1, stapel: [], benutzt: {}, gesehen: {}, log: [], fertig: false, fuehrer: null, ki: P.einst.ki, steine: {}, zw: [], zwRunde: 0, rf: {} };
+  spielSichern();
+}
+const ZIEL = () => G.felder.length - 1;
+const torVon = p => p >= ZIEL() ? ZIEL() - PRO_ZONE : p - (p % PRO_ZONE);
+const zoneVon = p => G.felder[Math.min(p, ZIEL())].zone;
+function spielSichern() { P.spiel = JSON.parse(JSON.stringify(G)); sichern(); }
+// Ältere Spielstände um neue Felder ergänzen
+function normalisiere() {
+  G.steine = G.steine || {}; G.zw = G.zw || []; G.rf = G.rf || {};
+  G.spieler.forEach(s => { s.st = Object.assign({ streich: 0, treffer: 0, gestolpert: 0 }, s.st); s.verkehrt = s.verkehrt || 0; s.ausGrund = s.ausGrund || ''; });
+}
+
+/* ---------- Spiel-Ansicht ---------- */
+function spielAnsicht() {
+  neuerLauf(); normalisiere();
+  app.innerHTML = `<div class="spielkopf"><div class="in"><button class="menuknopf" id="menu" aria-label="Menü">☰<small>Menü</small></button><div class="spielerleiste" id="leiste"></div></div></div>
+  <div class="brett-huelle"><div class="brett" id="brett"></div><p class="fuss">Die Fauna-Rallye · Fragen aus den Fauna-Pässen von bio.mibaso.de · Bilder: Michael Baur<br>${speicherOk ? 'Das Spiel wird nach jedem Zug auf diesem Gerät gesichert.' : 'Hier kann der Spielstand nicht gesichert werden.'}</p></div>
+  <div class="pult"><div class="in"><div class="rudi-zeile">${RUDI}<p id="rudi-text"></p></div>
+    <div class="pult-unten"><div class="wer" id="wer"></div><button class="streich" id="st" data-w="streich" hidden title="Einen Streich spielen">😜<span>Streich</span></button><div class="rechts"><button class="wuerfel" id="wuerfel" aria-label="Würfeln" disabled>${'<i></i>'.repeat(9)}</button><span class="wuerfel-text" id="wtext">&nbsp;</span></div></div></div></div>`;
+  zeichneBrett(); zeigeWuerfel(1); status();
+  $('#menu').onclick = spielMenue;
+  requestAnimationFrame(() => folge(G.dran, false));
+  spielSchleife();
+}
+function status() {
+  if (!G) return;
+  const lz = $('#leiste'); lz.dataset.n = G.spieler.length;
+  lz.innerHTML = G.spieler.map((sp, k) => `<div class="schip${k === G.dran ? ' dran' : ''}" style="--fc:${FIG[sp.fig].farbe}" title="${esc(sp.name)}: Feld ${sp.pos}, ${sp.nuesse} ${sp.nuesse === 1 ? 'Nuss' : 'Nüsse'}">${figPortrait(sp)}<span class="voll">${esc(sp.name)}<small>Feld ${sp.pos} · 🌰 ${sp.nuesse}${sp.frei ? ' · 🎟️ ' + sp.frei : ''}</small></span><span class="knapp" aria-hidden="true"><b>${sp.pos}</b><small>🌰${sp.nuesse}${sp.frei ? ' 🎟️' + sp.frei : ''}</small></span></div>`).join('');
+  const sp = G.spieler[G.dran];
+  $('#wer').innerHTML = `${figPortrait(sp)}<div style="min-width:0"><b>${esc(sp.name)}${sp.mensch ? '' : ' 🤖'}</b><small>🌰 ${sp.nuesse} Nüsse${sp.frei ? ` · 🎟️ ${sp.frei} Freikarten` : ''}${sp.schild ? ' · 🦔 Schutz' : ''}${sp.doppelt ? ' · ×2' : ''}${sp.verkehrt ? ' · 🙃' : ''}</small></div>`;
+  setzeFiguren();
+}
+const AUGEN = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+function zeigeWuerfel(n) { $$('#wuerfel i').forEach((p, i) => p.classList.toggle('an', AUGEN[n].includes(i))); }
+
+/* ---------- Ablauf eines Zuges ---------- */
+async function spielSchleife() {
+  try {
+    if (!G.gesehen._start) { G.gesehen._start = 1; await zonenGruss(G.zonen[0], G.spieler[0]); }
+    let pannen = 0;
+    while (!G.fertig) {
+      try { await zug(); }
+      catch (e) {
+        if (e === STOP || ++pannen > 5) throw e;
+        console.error(e); schliesseEbene();
+        sag('Hoppla, da hat sich etwas verheddert. Es geht mit dem nächsten Tier weiter.');
+        await warte(1600); weiter();
+      }
+    }
+  } catch (e) { if (e !== STOP) { console.error(e); sag('Hoppla, da ist etwas schiefgelaufen. Tippe auf ☰, unterbrich das Spiel und setze es fort.'); } }
+}
+async function zug() {
+  const sp = G.spieler[G.dran];
+  spielSichern(); status(); folge(G.dran);
+  await zwischenfall(sp);
+  if (G.fertig) return;
+  if (sp.aus > 0) {
+    sp.aus--; sag(`${esc(sp.name)} setzt diesmal aus${sp.ausGrund ? ` (${esc(sp.ausGrund)})` : ''}. ${pick(['Bis gleich!', 'Die anderen ziehen weiter.', 'Kurze Pause.'])}`); log(`${sp.name} setzt aus.`);
+    if (!sp.aus) sp.ausGrund = '';
+    await warte(tempo(1500)); return weiter();
+  }
+  if (sp.pos >= ZIEL()) {
+    sag(`${esc(sp.name)} steht schon vor dem Versteck. Jetzt gilt es!`); await warte(tempo(900));
+    await zielFrage(sp); if (G.fertig) return; return weiter();
+  }
+  if (!sp.mensch) { await kiStreich(sp); if (G.fertig) return; }
+  let w = await wuerfle(sp);
+  if (sp.verkehrt) { sp.verkehrt = 0; const v = 7 - w; sag(`Kopfüber gelesen: Aus der ${w} wird eine ${v}!${v > w ? ' Glück gehabt.' : ' Pech gehabt.'}`); zeigeWuerfel(v); $('#wtext').textContent = 'Eine ' + v; w = v; await warte(tempo(1300)); }
+  if (sp.fig === 'hilde' && w === 1) { sag('Brumm-Bonus! Hilde hat eine 1 und darf gleich noch einmal würfeln.'); await warte(tempo(900)); w = await wuerfle(sp, true); }
+  let n = w;
+  if (sp.doppelt) { sp.doppelt = 0; n = w * 2; sag(`Turbo-Flügel! Die ${w} zählt doppelt: ${n} Felder.`); await warte(tempo(700)); }
+  else sag(wurfSpruch(sp, w));
+  log(`${sp.name} würfelt ${w}.`);
+  await gehe(sp, n);
+  await feldWirkt(sp);
+  if (G.fertig) return;
+  await schubsen(sp);
+  fuehrungPruefen();
+  if (sp.nochmal) { sp.nochmal = 0; sag(`${esc(sp.name)} darf noch einmal würfeln!`); await warte(tempo(700)); return; }
+  weiter();
+}
+function weiter() { G.dran = (G.dran + 1) % G.spieler.length; if (G.dran === 0) G.runde++; }
+async function wuerfle(sp, nochmal) {
+  const knopf = $('#wuerfel'), txt = $('#wtext'), st = $('#st');
+  if (sp.mensch) {
+    if (!nochmal) sag(pick([`${esc(sp.name)}, du bist dran! Tippe auf den Würfel.`, `Auf geht's, ${esc(sp.name)}! Würfeln, bitte.`, `${esc(sp.name)} ist dran. Ich bin gespannt!`]));
+    let streichFrei = !nochmal;
+    while (true) {
+      const zeig = streichFrei && streichMoeglich(sp);
+      if (st) st.hidden = !zeig;
+      if (zeig && !G.streichTipp) { G.streichTipp = 1; sag(`${esc(sp.name)}, du hast Nüsse! Damit kannst du vor dem Würfeln einen Streich spielen: Tippe auf 😜. Oder würfle einfach.`); }
+      knopf.disabled = false; knopf.classList.add('bereit'); txt.textContent = 'Tippe!'; knopf.focus({ preventScroll: true });
+      const w = await warteAuf('#wuerfel, #st');
+      knopf.disabled = true; knopf.classList.remove('bereit'); if (st) st.hidden = true;
+      if (w !== 'streich') break;
+      if (await menschStreich(sp)) streichFrei = false;
+      status(); folge(G.dran);
+      sag(streichFrei ? `Na gut, kein Streich. Würfle, ${esc(sp.name)}!` : `So, ${esc(sp.name)}, jetzt aber würfeln!`);
+    }
+  } else {
+    if (!nochmal) sag(`<b>${esc(sp.name)}:</b> „${esc(pick(FIG[sp.fig].sprueche))}“`);
+    txt.textContent = sp.name;
+    await warte(tempo(900));
+  }
+  ton('wurf');
+  const w = 1 + Math.floor(Math.random() * 6);
+  knopf.classList.add('rollt');
+  const t0 = Date.now();
+  while (Date.now() - t0 < (SCHNELL ? 0 : 650)) { zeigeWuerfel(1 + Math.floor(Math.random() * 6)); await warte(70); }
+  knopf.classList.remove('rollt'); zeigeWuerfel(w); txt.textContent = 'Eine ' + w;
+  await warte(tempo(500));
+  return w;
+}
+// Schritt für Schritt vor; Elsa stibitzt beim Überholen
+async function gehe(sp, n, opt = {}) {
+  const k = G.spieler.indexOf(sp), start = sp.pos, ziel = Math.min(sp.pos + n, ZIEL());
+  if (ziel <= sp.pos) return;
+  // Erst das Zielfeld zeigen, dann Feld für Feld ziehen
+  zeigeZiel(ziel, sp); folge(k);
+  await warte(tempo(750));
+  for (let i = 0; i < n && sp.pos < ZIEL(); i++) {
+    sp.pos++; setzeFiguren(); hupf(k); ton('hop'); folge(k);
+    const neueZone = sp.pos % PRO_ZONE === 0 && sp.pos < ZIEL() ? zoneVon(sp.pos) : null;
+    await warte(schritt());
+    if (neueZone && !G.gesehen[neueZone]) { G.gesehen[neueZone] = 1; zielWeg(); await zonenGruss(neueZone, sp); if (sp.pos < ziel) zeigeZiel(ziel, sp); }
+    if (G.steine[sp.pos] != null && !opt.fliegt) {
+      const wer = G.steine[sp.pos]; delete G.steine[sp.pos]; zeichneSteine();
+      if (sp.fig === 'willi') { toast('Willi rollt den Stein einfach beiseite. Grunz! 🐗'); log('Willi rollt einen Stein weg.'); continue; }
+      zielWeg(); await stolpert(sp, wer); break;
+    }
+  }
+  zielWeg(); landung(sp);
+  if (sp.fig === 'elsa') {
+    const opfer = G.spieler.filter(o => o !== sp && o.pos > start && o.pos < sp.pos && o.nuesse > 0).slice(0, 2);
+    for (const o of opfer) { o.nuesse--; sp.nuesse++; sp.st.nuesse++; toast(`Elsa überholt ${esc(o.name)} und stibitzt eine Nuss! 🌰`); log(`Elsa stibitzt ${o.name} eine Nuss.`); }
+    if (opfer.length) { ton('nuss'); sag(`Schack-schack! Elsa hat im Vorbeifliegen ${opfer.length === 1 ? 'eine Nuss' : 'zwei Nüsse'} stibitzt.`); await warte(tempo(900)); }
+  }
+  status();
+  await warte(tempo(450));
+}
+function hupf(k) { const el = $('#fig' + k); if (!el) return; el.classList.remove('hupf'); void el.offsetWidth; el.classList.add('hupf'); }
+async function vor(sp, n, grund, opt) {
+  if (n <= 0) return;
+  if (grund) log(`${sp.name}: ${grund}, ${n} vor.`);
+  await gehe(sp, n, opt);
+}
+async function zurueck(sp, n, grund) {
+  if (n <= 0) return 0;
+  if (sp.schild) { sp.schild = 0; toast(`${esc(sp.name)} rollt sich ein wie ein Igel. Kein Rückschritt! 🦔`); log(`${sp.name} schützt sich mit dem Igel-Trick.`); status(); return 0; }
+  if (sp.fig === 'fiete') n = Math.ceil(n / 2);
+  const k = G.spieler.indexOf(sp), boden = torVon(sp.pos), ziel = Math.max(boden, sp.pos - n);
+  let weg = 0;
+  if (ziel < sp.pos) { zeigeZiel(ziel, sp); folge(k); await warte(tempo(450)); }
+  for (let i = 0; i < n && sp.pos > boden; i++) { sp.pos--; weg++; setzeFiguren(); hupf(k); ton('hop'); folge(k); await warte(rueckSchritt()); }
+  zielWeg();
+  if (weg) { sp.st.zurueck += weg; landung(sp); log(`${sp.name}${grund ? ': ' + grund + ',' : ''} ${weg} zurück.`); }
+  else if (sp.pos === boden && n) toast(`${esc(sp.name)} steht auf dem Rastplatz. Weiter zurück geht es nicht.`);
+  status();
+  return weg;
+}
+// Großer Sprung (Platztausch, Zielfrage verpasst): die Figur gleitet sichtbar hinüber
+async function springe(sp, ziel) {
+  const k = G.spieler.indexOf(sp), el = $('#fig' + k);
+  zeigeZiel(ziel, sp);
+  if (el && !SCHNELL && !ruhig) el.classList.add('springt');
+  sp.pos = ziel; setzeFiguren(); folge(k);
+  await warte(SCHNELL ? 10 : 950);
+  if (el) el.classList.remove('springt');
+  zielWeg(); hupf(k); landung(sp); status();
+}
+async function schubsen(sp) {
+  if (G.fertig) return;
+  const f = G.felder[sp.pos]; if (['tor', 'ziel'].includes(f.typ)) return;
+  const andere = G.spieler.filter(o => o !== sp && o.pos === sp.pos);
+  for (const o of andere) {
+    if (o.fig === 'willi') { sag(`${esc(sp.name)} will Willi schubsen. Keine Chance, Willi ist ein Dickkopf! 🐗 <b>Willi:</b> „${esc(pick(['Pff, hat kaum gekitzelt.', 'Grunz! Netter Versuch.', 'Ich steh hier gut.']))}“`); await warte(tempo(1400)); continue; }
+    const n = sp.fig === 'willi' ? 3 : 2;
+    sag(pick([`Gedrängel! ${esc(sp.name)} schubst ${esc(o.name)} ${n} Felder zurück.`, `Huch! Für zwei ist das Feld zu eng. ${esc(o.name)} muss ${n} zurück.`, `${esc(sp.name)} drängelt. ${esc(o.name)} purzelt ${n} Felder zurück.`]) + ` <b>${esc(o.name)}:</b> „${esc(pick(AUA[o.fig]))}“`);
+    sp.st.schubs++; await warte(tempo(1200)); await zurueck(o, n, 'geschubst');
+  }
+}
+function fuehrungPruefen() {
+  const max = Math.max(...G.spieler.map(s => s.pos)); const vorn = G.spieler.filter(s => s.pos === max);
+  if (vorn.length === 1 && G.fuehrer !== vorn[0].fig && G.runde > 1) { G.fuehrer = vorn[0].fig; toast(`<b>${esc(vorn[0].name)}</b> übernimmt die Führung!`); log(`${vorn[0].name} führt.`); }
+  else if (vorn.length === 1) G.fuehrer = vorn[0].fig;
+}
+
+/* ---------- Bewegung sichtbar machen ---------- */
+const schritt = () => SCHNELL ? 10 : P.einst.tempo === 'flott' ? 260 : 380;
+const rueckSchritt = () => SCHNELL ? 10 : P.einst.tempo === 'flott' ? 220 : 320;
+function zeigeZiel(i, sp) { zielWeg(); const f = $('#f' + i); if (!f) return; f.style.setProperty('--vc', FIG[sp.fig].farbe); f.classList.add('vorschau'); }
+function zielWeg() { $$('#brett .feld.vorschau').forEach(f => f.classList.remove('vorschau')); }
+function landung(sp) { const f = $('#f' + Math.min(sp.pos, ZIEL())); if (!f || SCHNELL) return; f.classList.remove('gelandet'); void f.offsetWidth; f.classList.add('gelandet'); setTimeout(() => f.classList.remove('gelandet'), 700); }
+
+/* ---------- Streiche: Steine in den Weg legen, Eicheln werfen ---------- */
+function steinFeld(o) {
+  for (const d of [2, 3, 1]) { const f = o.pos + d; if (f >= ZIEL() || G.felder[f].typ === 'tor' || G.steine[f] != null) continue; return f; }
+  return null;
+}
+const kannZurueck = o => o.pos < ZIEL() && o.pos > torVon(o.pos);
+const steinOk = o => o.fig !== 'willi' && steinFeld(o) != null;
+const steinZiele = sp => G.spieler.filter(o => o !== sp && steinOk(o));
+const eichelZiele = sp => G.spieler.filter(o => o !== sp && kannZurueck(o));
+const streichMoeglich = sp => (sp.nuesse >= 1 && steinZiele(sp).length > 0) || (sp.nuesse >= 2 && eichelZiele(sp).length > 0);
+function steineHTML(neu) {
+  if (!LAY || !G || !G.steine) return '';
+  const s = Math.round(LAY.fd * .6);
+  return Object.keys(G.steine).map(f => { const p = LAY.pos[+f]; if (!p) return ''; return `<div class="stein${+f === neu ? ' neu' : ''}" data-stein="${f}" title="Stein auf Feld ${f}" style="left:${Math.round(p.x + LAY.fd * .36)}px;top:${Math.round(p.y - LAY.fd * .3)}px;--ss:${s}px">${STEIN}</div>`; }).join('');
+}
+function zeichneSteine(neu) { const b = $('#brett'); if (!b) return; $$('.stein', b).forEach(x => x.remove()); b.insertAdjacentHTML('beforeend', steineHTML(neu)); }
+// Ein Mensch spielt einen Streich: Rückgabe true, wenn wirklich einer gespielt wurde
+async function menschStreich(sp) {
+  const F = FIG[sp.fig], kannStein = sp.nuesse >= 1 && steinZiele(sp).length > 0, kannEichel = sp.nuesse >= 2 && eichelZiele(sp).length > 0;
+  ebene(`${kopfKarte(D.figuren[sp.fig], F.farbe, 'Zeit für einen Streich!', `${esc(sp.name)} hat ${sp.nuesse} ${sp.nuesse === 1 ? 'Nuss' : 'Nüsse'}`, '😜 Streich')}<div class="karte-inhalt">
+    <p style="margin:0 0 4px">Halte jemanden auf! Ein Streich pro Zug, danach würfelst du ganz normal.</p>
+    <div class="modus"><button data-w="stein" ${kannStein ? '' : 'disabled'}><span class="gr">${STEIN}</span>Stein in den Weg<small>kostet 1 🌰<br>Wer drüberläuft, stolpert und bleibt liegen.</small></button>
+    <button data-w="eichel" ${kannEichel ? '' : 'disabled'}><span class="gr">🌰</span>Eichel werfen<small>kostet 2 🌰 und eine Frage<br>Treffer: 3 Felder zurück</small></button></div>
+    <div class="weiterleiste"><button class="btn hell" id="lieber" data-w="x">Lieber nicht</button></div></div>`, { farbe: F.farbe });
+  const art = await warteAuf('#ebene .modus button:not(:disabled), #lieber');
+  schliesseEbene();
+  if (art !== 'stein' && art !== 'eichel') return false;
+  const o = await waehleZiel(sp, art);
+  if (!o) return false;
+  if (art === 'stein') await legeStein(sp, o); else await wirfEichel(sp, o);
+  return true;
+}
+async function waehleZiel(sp, art, gratis, weit = 3) {
+  const ok = o => art === 'stein' ? steinOk(o) : kannZurueck(o);
+  const andere = G.spieler.filter(o => o !== sp);
+  if (!andere.some(ok)) return null;
+  const grund = o => art === 'stein'
+    ? (o.fig === 'willi' ? 'Willi rollt Steine einfach weg' : steinFeld(o) == null ? 'kein Platz für einen Stein' : `Stein kommt auf Feld ${steinFeld(o)}`)
+    : (!kannZurueck(o) ? 'sitzt sicher auf dem Rastplatz' : o.schild ? 'hat den Igel-Schutz 🦔' : o.fig === 'fiete' ? 'muss nur halb so weit zurück' : '');
+  ebene(`${kopfKarte(D.figuren[sp.fig], FIG[sp.fig].farbe, art === 'stein' ? 'Stein in den Weg' : 'Eichelwurf', gratis ? 'geschenkt!' : esc(sp.name) + ' zielt', '😜 Streich')}<div class="karte-inhalt">
+    <h2>${art === 'stein' ? 'Wem legst du den Stein in den Weg?' : `Wen soll die Eichel treffen? (${weit} Felder zurück)`}</h2>
+    <div class="zielwahl">${andere.map(o => `<button class="zielknopf" data-w="${G.spieler.indexOf(o)}" ${ok(o) ? '' : 'disabled'}>${figPortrait(o)}<span><b>${esc(o.name)}</b><small>Feld ${o.pos}${grund(o) ? ' · ' + grund(o) : ''}</small></span></button>`).join('')}</div>
+    <div class="weiterleiste"><button class="btn hell" id="abbrechen" data-w="x">${gratis ? 'Niemanden' : 'Abbrechen'}</button></div></div>`, { farbe: FIG[sp.fig].farbe });
+  const w = await warteAuf('#ebene .zielknopf:not(:disabled), #abbrechen');
+  schliesseEbene();
+  return w === 'x' || w == null ? null : G.spieler[+w] || null;
+}
+async function legeStein(sp, o, gratis) {
+  const f = steinFeld(o); if (f == null) return;
+  if (!gratis) sp.nuesse--;
+  G.steine[f] = sp.fig; sp.st.streich++;
+  folge(G.spieler.indexOf(o));
+  zeichneSteine(f); ton('plumps'); status();
+  sag(pick([`Plumps! ${esc(sp.name)} legt ${esc(o.name)} einen Stein auf Feld ${f}.`, `Hehe! Auf Feld ${f} liegt jetzt ein Stein. Pass bloß auf, ${esc(o.name)}!`, `${esc(sp.name)} rollt einen Stein auf Feld ${f}. Wer da drüberläuft, stolpert!`]));
+  log(`${sp.name} legt ${o.name} einen Stein auf Feld ${f}.`);
+  await warte(tempo(1700));
+}
+async function wirfEichel(sp, o, gratis, weit = 3) {
+  if (!gratis) { sp.nuesse -= 2; status(); }
+  sp.st.streich++;
+  let trifft = true;
+  if (!gratis) {
+    const erg = await stelleFrage(sp, ziehe(pools.normal(zoneVon(sp.pos))), { kopf: [D.figuren[sp.fig], FIG[sp.fig].farbe, 'Eichelwurf auf ' + o.name, 'Erst zielen, dann werfen', '🌰 Wurf'], plus: 0, minus: 0, info: `Richtig: Die Eichel trifft${o.schild ? `, aber ${o.name} hat den Igel-Schutz` : `, ${o.name} muss ${o.fig === 'fiete' ? Math.ceil(weit / 2) : weit} Felder zurück`}. Falsch: daneben.` });
+    trifft = !!erg.ok; if (trifft) sp.st.r++; else sp.st.f++;
+  }
+  folge(G.spieler.indexOf(o));
+  ton('zisch'); await eichelFliegt(o, !trifft);
+  if (!trifft) { sag(pick([`Daneben! Die Eichel kullert ins Gras. ${esc(o.name)} pfeift fröhlich.`, `Knapp vorbei! ${esc(o.name)} hat nichts gemerkt.`])); log(`${sp.name} wirft daneben.`); await warte(tempo(1500)); return; }
+  sp.st.treffer++; ton('treffer');
+  sag(`Treffer! Die Eichel erwischt ${esc(o.name)}. <b>${esc(o.name)}:</b> „${esc(pick(AUA[o.fig]))}“`);
+  log(`${sp.name} trifft ${o.name} mit einer Eichel.`);
+  await warte(tempo(1300));
+  await zurueck(o, weit, 'von einer Eichel getroffen');
+}
+function eichelFliegt(o, daneben) {
+  const b = $('#brett'), p = LAY && LAY.pos[Math.min(o.pos, ZIEL())];
+  if (!b || !p || SCHNELL) return warte(10);
+  const e = document.createElement('div'); e.className = 'eichelflug'; e.textContent = '🌰';
+  e.style.left = Math.round(p.x + (daneben ? LAY.fd * .8 : 0)) + 'px'; e.style.top = Math.round(p.y - LAY.fd * (daneben ? 0 : .25)) + 'px';
+  b.appendChild(e); setTimeout(() => e.remove(), 1500);
+  return warte(800);
+}
+async function stolpert(sp, werFig) {
+  const k = G.spieler.indexOf(sp), el = $('#fig' + k);
+  if (el && !SCHNELL) { el.classList.remove('wackel'); void el.offsetWidth; el.classList.add('wackel'); setTimeout(() => el.classList.remove('wackel'), 1100); }
+  ton('schlecht'); sp.st.gestolpert++;
+  const leger = G.spieler.find(s => s.fig === werFig);
+  sag(werFig === sp.fig
+    ? `Hoppla! ${esc(sp.name)} stolpert über den eigenen Stein. Wer anderen Steine in den Weg legt, fällt selbst darüber! 🤕`
+    : `Stolper! ${esc(sp.name)} fällt über den Stein${leger ? ' von ' + esc(leger.name) : ''} und bleibt auf Feld ${sp.pos} liegen. <b>${esc(sp.name)}:</b> „${esc(pick(AUA[sp.fig]))}“`);
+  log(`${sp.name} stolpert über einen Stein.`);
+  await warte(tempo(1700));
+}
+// Computer-Tiere spielen manchmal Streiche, am liebsten gegen den, der vorne liegt
+async function kiStreich(sp) {
+  const lust = { gemuetlich: .1, normal: .2, pfiffig: .3 }[G.ki] || .2;
+  if (Math.random() >= lust) return;
+  const vorn = G.spieler.filter(o => o !== sp && o.pos > sp.pos).sort((a, b) => b.pos - a.pos)[0];
+  if (!vorn) return;
+  if (sp.nuesse >= 3 && kannZurueck(vorn) && !vorn.schild && Math.random() < .5) {
+    sag(`<b>${esc(sp.name)}:</b> „${esc(pick(['Achtung, Eichel im Anflug!', 'Ich hab da noch eine Eichel übrig …', 'Mal sehen, ob ich treffe!']))}“`);
+    await warte(tempo(1100)); return wirfEichel(sp, vorn);
+  }
+  if (sp.nuesse >= 2 && steinOk(vorn)) {
+    sag(`<b>${esc(sp.name)}:</b> „${esc(pick(['Hihi, ein kleiner Stolperstein gefällig?', 'Nicht so schnell, ' + vorn.name + '!', 'Da lege ich mal was in den Weg …']))}“`);
+    await warte(tempo(1100)); return legeStein(sp, vorn);
+  }
+}
+function kiZiel(sp, art) {
+  const l = G.spieler.filter(o => o !== sp && (art === 'stein' ? steinOk(o) : kannZurueck(o)));
+  return l.sort((a, b) => (b.schild ? -1 : 0) - (a.schild ? -1 : 0) || b.pos - a.pos)[0] || null;
+}
+
+/* ---------- Felder ---------- */
+async function feldWirkt(sp) {
+  const f = G.felder[sp.pos];
+  if (f.typ === 'ziel') return zielFrage(sp);
+  if (f.typ === 'frage') return frageFeld(sp, f);
+  if (f.typ === 'ereignis') return ereignis(sp);
+  if (f.typ === 'spiel') return minispiel(sp, f.zone);
+  if (f.typ === 'abk') return abkuerzung(sp, f);
+  if (f.typ === 'falle') return falle(sp, f);
+  if (f.typ === 'nuss') { sp.nuesse++; sp.st.nuesse++; ton('nuss'); sag(pick([`Ein Nussfeld! ${esc(sp.name)} sammelt eine Nuss ein. 🌰`, `Nuss gefunden! Mit Nüssen kannst du bei schweren Fragen Joker kaufen.`])); log(`${sp.name} findet eine Nuss.`); status(); return warte(tempo(900)); }
+  if (f.typ === 'tor' && sp.pos > 0) { sp.nuesse++; sp.st.nuesse++; ton('nuss'); sag(`Rastplatz! Hier ist ${esc(sp.name)} sicher und bekommt eine Nuss als Wegzehrung.`); status(); return warte(tempo(900)); }
+}
+async function zonenGruss(z, sp) {
+  const Z = D.zonen[z];
+  ebene(`${kopfKarte(Z.wirt.bild, Z.farbe, Z.wirt.n, esc(Z.wirt.s), esc(Z.pass))}<div class="karte-inhalt"><figure class="foto" style="margin-top:0"><img src="${bild(Z.bild)}" alt=""></figure>
+    <h2>${esc(Z.em + ' ' + Z.name + ': ' + Z.titel)}</h2><p style="margin:4px 0 0">„${esc(ZONE_GRUSS[z])}“</p>
+    <p class="klein" style="margin-top:8px">Fallen hier: ${esc(Z.falle.em + ' ' + Z.falle.n)} · Abkürzung: ${esc(Z.abk.em + ' ' + Z.abk.n)}</p>${weiterKnopf("Los geht's")}</div>`, { farbe: Z.farbe });
+  ton('karte');
+  await warteAuf('#weiter', alleComputer() ? tempo(2600) : 0);
+  schliesseEbene();
+}
+const alleComputer = () => G.spieler.every(s => !s.mensch);
+
+/* Fragefeld: Mutprobe wählen, dann die Frage */
+async function frageFeld(sp, f) {
+  const z = f.zone, Z = D.zonen[z];
+  let modus = 'normal';
+  if (sp.mensch) {
+    ebene(`${kopfKarte(Z.wirt.bild, Z.farbe, Z.wirt.n + ' fragt', esc(Z.pass), 'Fragefeld')}<div class="karte-inhalt"><h2>Wie mutig bist du, ${esc(sp.name)}?</h2>
+      <div class="modus"><button data-w="normal"><span class="gr">🌼</span>Normale Frage<small>richtig: 2 Felder vor<br>falsch: 1 Feld zurück</small></button>
+      <button data-w="profi" class="profi"><span class="gr">🔥</span>Profi-Frage<small><b style="color:#c4561c">Achtung, schwer!</b><br>richtig: 4 Felder vor<br>falsch: 2 Felder zurück</small></button></div></div>`, { farbe: Z.farbe });
+    modus = await warteAuf('.modus button');
+  } else modus = Math.random() < FIG[sp.fig].profi ? 'profi' : 'normal';
+  const profi = modus === 'profi', scherz = !profi && Math.random() < .14;
+  if (scherz) { sag(pick(['Moment! Rudi funkt dazwischen: Er hat eine Scherzfrage.', 'Rudi kann nicht anders: Statt der normalen Frage kommt eine Scherzfrage!'])); await warte(tempo(900)); }
+  const item = scherz ? ziehe(SPASS) : ziehe(profi ? pools.profi(z) : pools.normal(z));
+  if (profi) sp.st.profi++;
+  const kopf = scherz ? ['rudi', '#a9585f', 'Rudi funkt dazwischen', 'Scherzfrage, aber sie stimmt!', '😄 Scherzfrage'] : [Z.wirt.bild, Z.farbe, Z.wirt.n + ' fragt', esc(Z.pass), profi ? '🔥 Profi' : '🌼 Normal'];
+  const erg = await stelleFrage(sp, item, { kopf, plus: profi ? 4 : 2, minus: profi ? 2 : 1, joker: true });
+  if (erg.frei) return;
+  if (erg.ok) { sp.st.r++; if (profi && sp.mensch) { P.profiRichtig = (P.profiRichtig || 0) + 1; eckeAktualisieren(); sichern(); } await vor(sp, profi ? 4 : 2, 'richtig geantwortet'); }
+  else { sp.st.f++; await zurueck(sp, profi ? 2 : 1, 'falsch geantwortet'); }
+}
+
+/* Eine Frage stellen: alle Arten. Rückgabe {ok, frei} */
+function bereite(item) {
+  const q = { item, opts: [], html: '', bilder: false, richtig: '', fb: item.fb || '' };
+  if (item.typ === 'mc') {
+    const andere = misch(item.a.map((t, i) => i).filter(i => i !== item.r)).slice(0, 3);
+    q.opts = misch([item.r, ...andere]).map(i => ({ k: 'o' + i, label: item.a[i], ok: i === item.r, fb: item.fbs ? item.fbs[i] : null }));
+    q.richtig = item.a[item.r];
+    q.html = `${item.bild && item.titel ? `<figure class="foto" style="margin-top:0"><img src="${bild(item.bild)}" alt=""></figure><span class="klein" style="font-weight:600">${esc(item.titel)}</span>` : ''}
+      <p class="frage">${esc(item.f)}</p>${item.bild && !item.titel ? `<figure class="foto"><img src="${bild(item.bild)}" alt="${esc(item.bildname || '')}"></figure>` : ''}${item.hinweis ? `<p class="klein">„${esc(item.hinweis)}“</p>` : ''}`;
+  } else if (item.typ === 'zu') {
+    const s = item.set, k = item.k, img = k.img;
+    let bins = s.bins.slice(); if (bins.length > 4) bins = misch([bins.find(b => b.k === k.w), ...misch(bins.filter(b => b.k !== k.w)).slice(0, 3)]);
+    q.opts = bins.map(b => ({ k: 'b' + b.k, label: (b.em ? b.em + ' ' : '') + b.l, ok: b.k === k.w }));
+    q.richtig = s.bins.find(b => b.k === k.w).l; q.fb = k.fb;
+    q.html = `<p class="frage">${esc(s.titel)}</p><div class="zukarte">${img ? `<img src="${bild(img)}" alt="">` : k.em ? `<div class="em">${k.em}</div>` : ''}<b>${esc(k.t)}</b></div>`;
+  } else if (item.typ === 'bild4') {
+    q.richtig = 'Feld ' + item.r; q.quad = true;
+    q.opts = ['A', 'B', 'C', 'D'].map(p => ({ k: 'q' + p, label: 'Feld ' + p, ok: p === item.r }));
+    q.html = `<p class="frage">${esc(item.f)}</p>`;
+  } else if (item.typ === 'bluete') {
+    const Z = D.zonen.wiese; q.bilder = true;
+    q.opts = misch(Object.keys(Z.typen)).map(t => ({ k: 't' + t, label: Z.typen[t], ok: t === item.wer, bild: Z.typBild[t] }));
+    q.richtig = Z.typen[item.wer];
+    q.html = `<figure class="foto" style="margin-top:0"><img src="${bild(item.bild)}" alt="${esc(item.name)}"></figure><p class="frage">${esc(item.f)}</p>`;
+  } else if (item.typ === 'bildwahl') {
+    q.bilder = true; q.album = item.opts[item.r].name;
+    q.opts = misch(item.opts.map((o, i) => ({ k: 'p' + i, label: o.name, ok: i === item.r, bild: o.bild })));
+    q.richtig = item.opts[item.r].name; q.namenVerdeckt = /Wer ist|Wer bin ich|Wer kommt|Wer fliegt|Wer findet|Wer segelt|Welcher Gast|Wer frisst/.test(item.f);
+    q.html = `<p class="frage">${esc(item.f)}</p>`;
+  } else if (item.typ === 'rf') {
+    const x = item.x; q.bilder = true; q.album = x.name;
+    const andere = misch(item.alle.filter(y => y.name !== x.name && y.gruppe === x.gruppe)).filter((y, i, a) => a.findIndex(v => v.name === y.name) === i).slice(0, 3);
+    q.opts = misch([x, ...andere]).map(o => ({ k: 'r' + o.id, label: o.name, ok: o.id === x.id, bild: o.bild }));
+    q.richtig = x.name;
+    q.fb = `Der leichteste Hinweis wäre gewesen: „${x.hinweise[x.hinweise.length - 1]}“${x.fb ? ' ' + x.fb : ''}`;
+    q.html = `<p class="frage">Wer bin ich? Nur zwei Hinweise, dann musst du dich entscheiden.</p><ol class="hinweise">${x.hinweise.slice(0, 2).map((h, i) => `<li><b>${i + 1}.</b>${esc(h)}</li>`).join('')}</ol>`;
+  }
+  return q;
+}
+function optsHTML(q) {
+  if (q.quad) return `<div class="quad"><img src="${bild(q.item.bild)}" alt="Vier Fotos A bis D">${q.opts.map(o => `<button class="qf opt" data-w="${o.k}" aria-label="${o.label}"></button>`).join('')}</div>`;
+  if (q.bilder) return `<div class="opts bilder">${q.opts.map((o, i) => `<button class="opt" data-w="${o.k}"><img src="${bild(o.bild)}" alt=""><span>${q.namenVerdeckt ? 'ABCDE'[i] : esc(o.label)}</span></button>`).join('')}</div>`;
+  return `<div class="opts">${q.opts.map((o, i) => `<button class="opt" data-w="${o.k}"><span class="bu">${'ABCDEF'[i]}</span><span>${esc(o.label)}</span></button>`).join('')}</div>`;
+}
+async function stelleFrage(sp, item, o) {
+  const q = bereite(item), mensch = sp.mensch;
+  const ki = !mensch;
+  const tipps = item.tipps && item.tipps.length;
+  const jokerHTML = mensch && o.joker ? `<div class="joker" id="joker">
+      ${q.opts.length >= 3 ? `<button id="j-halb" ${sp.nuesse < 1 ? 'disabled' : ''}>½ Hälfte weg · 1 🌰</button>` : ''}
+      ${tipps ? `<button id="j-tipp" ${sp.nuesse < 1 ? 'disabled' : ''}>💬 Frag die Kinder · 1 🌰</button>` : ''}
+      ${sp.frei && !o.ohneFrei ? `<button id="j-frei">🎟️ ${o.falle ? 'Freikarte: gerettet' : 'Überspringen'} (${sp.frei})</button>` : ''}</div>` : '';
+  const infoZeile = o.info ? esc(o.info) : o.plus ? `Richtig: ${o.plus} ${o.plus === 1 ? 'Feld' : 'Felder'} vor${o.minus ? ` · falsch: ${o.minus} zurück` : ''}` : '';
+  ebene(`${kopfKarte(...o.kopf)}<div class="karte-inhalt">${ki ? `<p class="klein" style="margin:0 0 6px"><b>${esc(sp.name)}</b> ist dran${infoZeile ? ' · ' + infoZeile : ''}</p>` : infoZeile ? `<p class="klein" style="margin:0 0 6px">${infoZeile}</p>` : ''}
+    ${q.html}${optsHTML(q)}${jokerHTML}${ki ? `<div class="ki-zeile">${esc(sp.name)} überlegt <span class="punkte"><i></i><i></i><i></i></span></div>` : ''}<div id="rueck"></div></div>`, { farbe: o.kopf[1] });
+  const knoepfe = () => $$('#ebene .opt');
+  let wahl = null;
+  if (mensch) {
+    const l = L;
+    wahl = await new Promise((res, rej) => {
+      let fertig = false;
+      const ende = v => { if (fertig) return; fertig = true; const i = offeneKarten.indexOf(ab); if (i >= 0) offeneKarten.splice(i, 1); l.an ? res(v) : rej(STOP); };
+      const ab = () => ende(null); offeneKarten.push(ab);
+      knoepfe().forEach(b => b.onclick = () => ende(b.dataset.w));
+      const jh = $('#j-halb'), jt = $('#j-tipp'), jf = $('#j-frei');
+      if (jh) jh.onclick = () => { sp.nuesse--; status(); jh.disabled = true; misch(knoepfe().filter(b => !q.opts.find(x => x.k === b.dataset.w).ok)).slice(0, Math.max(1, q.opts.length - 2)).forEach(b => { b.classList.add('weg'); b.disabled = true; }); if (jt) jt.disabled = sp.nuesse < 1; };
+      if (jt) jt.onclick = () => { sp.nuesse--; status(); jt.disabled = true; if (jh) jh.disabled = sp.nuesse < 1 || jh.disabled; const t = pick(item.tipps.slice(0, 3)); const p = document.createElement('p'); p.className = 'hinweise'; p.innerHTML = `<li>💬 ${esc(t)}</li>`; $('#joker').after(p); };
+      if (jf) jf.onclick = () => ende('frei');
+    });
+  } else {
+    await warte(tempo(1500 + Math.random() * 900));
+    let acc = FIG[sp.fig].acc + (G.ki === 'pfiffig' ? .14 : G.ki === 'gemuetlich' ? -.12 : 0) - (o.minus >= 2 || o.ziel || o.falle ? .12 : 0);
+    const kz = $('.ki-zeile');
+    if (o.joker && o.falle && sp.frei > 0) {
+      wahl = 'frei';
+      if (kz) kz.textContent = `${sp.name} zückt eine Freikarte!`;
+      await warte(tempo(900));
+    } else {
+      const weg = new Set();
+      if (o.joker && q.opts.length >= 3 && sp.nuesse >= 2 && (o.minus >= 2 || o.falle || o.ziel) && Math.random() < .6) {
+        sp.nuesse--; status(); acc += .2;
+        misch(q.opts.filter(x => !x.ok)).slice(0, Math.max(1, q.opts.length - 2)).forEach(x => weg.add(x.k));
+        knoepfe().forEach(b => { if (weg.has(b.dataset.w)) { b.classList.add('weg'); b.disabled = true; } });
+        if (kz) kz.textContent = `${sp.name} kauft den Joker „Hälfte weg“ für eine Nuss.`;
+        await warte(tempo(1300));
+      }
+      const ok = Math.random() < acc;
+      const kand = q.opts.filter(x => x.ok === ok && !weg.has(x.k));
+      wahl = (kand.length ? pick(kand) : q.opts.find(x => x.ok)).k;
+      const b = knoepfe().find(x => x.dataset.w === wahl); if (b) b.classList.add('gewaehlt');
+      if (kz) kz.remove();
+      await warte(tempo(700));
+    }
+  }
+  $$('#joker button').forEach(b => b.disabled = true);
+  if (wahl === 'frei') {
+    sp.frei--; status();
+    knoepfe().forEach(b => { b.disabled = true; const x = q.opts.find(y => y.k === b.dataset.w); if (x && x.ok) b.classList.add('ok'); if (q.namenVerdeckt && x) b.querySelector('span').textContent = x.label; });
+    $('#rueck').innerHTML = `<div class="rueck ok"><div class="kopfz">🎟️ ${o.falle ? 'Gerettet!' : 'Übersprungen'}</div><p>${o.falle ? `Freikarte eingelöst: ${mensch ? 'Du entkommst' : esc(sp.name) + ' entkommt'} der Falle.` : 'Freikarte eingelöst. Keine Strafe, aber auch kein Schritt vor.'} Die richtige Antwort wäre: <b>${esc(q.richtig)}</b>.</p></div>${weiterKnopf()}`;
+    log(`${sp.name} ${o.falle ? 'rettet sich mit einer Freikarte' : 'überspringt eine Frage'}.`);
+    await warteAuf('#weiter', mensch ? 0 : tempo(2600)); schliesseEbene(); status(); return { frei: true };
+  }
+  const gew = q.opts.find(x => x.k === wahl), ok = !!(gew && gew.ok);
+  knoepfe().forEach(b => { b.disabled = true; const x = q.opts.find(y => y.k === b.dataset.w); if (x && x.ok) b.classList.add('ok'); else if (b.dataset.w === wahl) b.classList.add('nein'); });
+  if (q.bilder && q.namenVerdeckt) knoepfe().forEach(b => { const x = q.opts.find(y => y.k === b.dataset.w); b.querySelector('span').textContent = x.label; });
+  ton(ok ? 'gut' : 'schlecht');
+  if (ok && mensch && q.album) sammle(q.album);
+  let fb = q.fb;
+  if (gew && gew.fb) fb = ok ? gew.fb : gew.fb + ' ' + (q.opts.find(x => x.ok).fb || '');
+  const folgeText = o.plus ? (ok ? `+${o.plus} ${o.plus === 1 ? 'Feld' : 'Felder'}` : o.minus ? `−${o.minus} ${o.minus === 1 ? 'Feld' : 'Felder'}` : '') : '';
+  $('#rueck').innerHTML = `<div class="rueck ${ok ? 'ok' : 'nein'}"><div class="kopfz"><span>${ok ? '✓ Richtig!' : '✗ Leider falsch'}</span><span>${folgeText}</span></div>
+    ${!ok ? `<p><b>Richtig ist: ${esc(q.richtig)}.</b></p>` : ''}${fb ? `<p>${esc(fb)}</p>` : ''}
+    <p class="klein" style="margin-top:8px">${mensch ? '🪱 ' + esc(ok ? pick(LOB) : pick(TROST)) : `<b>${esc(sp.name)}:</b> „${esc(ok ? pick(['Hab ich doch gewusst!', 'Na bitte!', 'Klarer Fall.', 'Ha!']) : pick(['Mist!', 'Das war knapp daneben.', 'Na sowas.', 'Nächstes Mal!']))}“`}</p></div>${weiterKnopf()}`;
+  log(`${sp.name} antwortet ${ok ? 'richtig' : 'falsch'}.`);
+  setTimeout(() => { const w = $('#weiter'); if (w) w.scrollIntoView({ block: 'nearest', behavior: ruhig ? 'auto' : 'smooth' }); }, 60);
+  await warteAuf('#weiter', mensch ? 0 : tempo(2800 + (fb ? 1200 : 0)));
+  schliesseEbene();
+  return { ok };
+}
+
+/* Ereigniskarte ziehen */
+async function ereignis(sp) {
+  let k = null;
+  while (!k) {
+    if (!Array.isArray(G.stapel) || !G.stapel.length) G.stapel = misch(KARTEN.flatMap(x => Array(x.gewicht || 2).fill(x.id)));
+    const id = G.stapel.pop(); k = KARTEN.find(x => x.id === id) || null;
+  }
+  sp.st.ereignis++;
+  log(`${sp.name} zieht die Karte „${k.titel}“.`);
+  await zeigeKarte(k, sp.mensch);
+  await wirkung(sp, k);
+}
+// Karte umdrehen und zeigen: Ereigniskarte oder Zwischenfall
+async function zeigeKarte(k, mensch, zw) {
+  const bildchen = k.bild === 'rudi' ? RUDI : k.bild ? `<img src="${bild(k.bild)}" alt="">` : `<span class="em">${k.em}</span>`;
+  ebene(`<div class="karte-inhalt"><div class="ereigniskarte"><div class="ekarte${zw ? ' zw' : ''}" id="ekarte">
+      <div class="seite rueckseite">${zw ? '?!' : '!'}</div>
+      <div class="seite vorderseite">${zw ? '<span class="zw-marke">😄 Zwischenfall</span>' : ''}<div class="bildchen">${bildchen}</div><small>${esc(k.wer)}</small><h3>${esc(k.titel)}</h3><p>${esc(k.text)}</p></div></div></div>
+      ${weiterKnopf('Okay')}</div>`, {});
+  $('#weiter').disabled = true;
+  ton('karte');
+  await warte(tempo(500)); $('#ekarte').classList.add('offen');
+  await warte(SCHNELL ? 10 : 650);
+  $('#weiter').disabled = false;
+  await warteAuf('#weiter', mensch ? 0 : tempo(4200));
+  schliesseEbene();
+}
+// Zwischenfälle: ab der zweiten Runde ab und zu, höchstens einer pro Runde, keiner doppelt
+async function zwischenfall(sp) {
+  if (G.runde < 2 || G.zwRunde === G.runde || Math.random() >= .09) return;
+  const da = new Set(G.spieler.map(s => s.fig));
+  const moegl = ZWISCHENFAELLE.filter(z => !G.zw.includes(z.id) && (!z.fig || da.has(z.fig)));
+  if (!moegl.length) return;
+  const k = pick(moegl), wen = k.fig ? G.spieler.find(s => s.fig === k.fig) : sp;
+  G.zw.push(k.id); G.zwRunde = G.runde;
+  sag(pick(['Moment mal, was ist denn da los?', 'Huch! Ein Zwischenfall!', 'Halt, stopp! Da passiert etwas.']));
+  log(`Zwischenfall: ${k.titel}.`);
+  await warte(tempo(800));
+  await zeigeKarte(k, sp.mensch || wen.mensch, true);
+  await wirkung(wen, k);
+}
+async function wirkung(sp, k) {
+  const e = k.e, alle = G.spieler, andere = alle.filter(o => o !== sp);
+  if (e.zurueck) await zurueck(sp, e.zurueck, k.titel);
+  if (e.vor) await vor(sp, (k.wind && sp.fig === 'schorsch') ? e.vor * 2 : e.vor, k.titel, { fliegt: !!(k.wind || k.ueber) });
+  if (e.nuss) { sp.nuesse += e.nuss; sp.st.nuesse += e.nuss; ton('nuss'); toast(`${esc(sp.name)} bekommt ${e.nuss === 1 ? 'eine Nuss' : e.nuss + ' Nüsse'} 🌰`); }
+  if (e.klau) {
+    const elsa = alle.find(o => o.fig === 'elsa');
+    if (sp.fig === 'elsa') { sp.nuesse++; sag('Elsa will sich selbst beklauen? Sie findet stattdessen eine Nuss. Schack!'); }
+    else if (sp.nuesse > 0) { sp.nuesse--; if (elsa) { elsa.nuesse++; elsa.st.nuesse++; } sag(elsa ? `Zack, weg ist die Nuss! Elsa hat sie jetzt.` : `Zack, eine Elster schnappt sich eine Nuss und fliegt davon.`); }
+    else sag('Nichts zu holen! Die Elster zieht beleidigt ab.');
+  }
+  if (e.andereZurueck) for (const o of andere) await zurueck(o, e.andereZurueck, k.titel);
+  if (e.alleZurueck) for (const o of alle) await zurueck(o, e.alleZurueck, k.titel);
+  if (e.schild) { sp.schild = 1; sag(`${esc(sp.name)} hat jetzt den Igel-Schutz. Der nächste Rückschritt fällt aus.`); }
+  if (e.tauschVorne) {
+    const vorne = andere.filter(o => o.pos > sp.pos).sort((a, b) => a.pos - b.pos)[0];
+    if (vorne) { const p = sp.pos; sag(`Platztausch! ${esc(sp.name)} und ${esc(vorne.name)} wechseln die Felder.`); await springe(sp, vorne.pos); await springe(vorne, p); log(`${sp.name} tauscht mit ${vorne.name}.`); }
+    else { sag('Du liegst schon vorn, da gibt es kein fremdes Nest. 1 Feld vor als Trost.'); await vor(sp, 1); }
+  }
+  if (e.aus) { sp.aus += e.aus; sp.ausGrund = k.titel; sag(`${esc(sp.name)} setzt ${String(k.id).startsWith('zw-') && sp === G.spieler[G.dran] ? 'diesmal' : 'in der nächsten Runde'} aus.${k.id === 'siebenschlaefer' ? ' Gute Nacht! 😴' : ''}`); }
+  if (e.voegelZurueck) {
+    const voegel = alle.filter(o => FIG[o.fig].vogel);
+    if (voegel.length) { for (const o of voegel) await zurueck(o, e.voegelZurueck, 'Sperber-Alarm'); if (!FIG[sp.fig].vogel) { sag('Kein Vogel? Dann nutzt du die Aufregung: 1 Feld vor.'); await vor(sp, 1); } }
+    else { sag('Hier spielt gar kein Vogel mit. Du nutzt die Aufregung: 1 Feld vor.'); await vor(sp, 1); }
+  }
+  if (e.nochmal) sp.nochmal = 1;
+  if (e.frei) { sp.frei += e.frei; toast(`${esc(sp.name)} hat jetzt ${sp.frei} ${sp.frei === 1 ? 'Freikarte' : 'Freikarten'} 🎟️`); }
+  if (e.tauschtag) { let n = 0; for (const o of andere) if (o.nuesse > 2) { o.nuesse--; sp.nuesse++; n++; } sag(n ? `${n === 1 ? 'Eine Nuss wandert' : n + ' Nüsse wandern'} zu ${esc(sp.name)}.` : 'Niemand hat mehr als 2 Nüsse. Tauschtag fällt aus!'); }
+  if (e.doppelt) { sp.doppelt = 1; sag(`${esc(sp.name)}s nächster Wurf zählt doppelt!`); }
+  if (e.fuehrerZurueck) { const max = Math.max(...alle.map(o => o.pos)); for (const o of alle.filter(o => o.pos === max)) await zurueck(o, e.fuehrerZurueck, 'Habicht'); }
+  if (e.zuVorne) {
+    const vorne = andere.filter(o => o.pos > sp.pos).sort((a, b) => a.pos - b.pos)[0];
+    if (vorne) { sag(`Der Trupp nimmt ${esc(sp.name)} mit bis zu ${esc(vorne.name)}.`); await gehe(sp, vorne.pos - sp.pos, { fliegt: true }); }
+    else { sag('Vor dir ist niemand. Der Trupp schenkt dir eine Nuss.'); sp.nuesse++; }
+  }
+  if (e.letzterVor) { const min = Math.min(...alle.map(o => o.pos)); for (const o of alle.filter(o => o.pos === min)) { sag(`${esc(o.name)} liegt hinten und darf ${e.letzterVor} Felder vor.`); await vor(o, e.letzterVor, 'Schwarm-Hilfe', { fliegt: true }); } }
+  if (e.nussAlle) { alle.forEach(o => { o.nuesse += e.nussAlle; o.st.nuesse += e.nussAlle; }); ton('nuss'); sag(k.id === 'eicheln' ? 'Eichelregen! Alle bekommen eine Nuss.' : 'Alle bekommen eine Nuss. 🌰'); }
+  if (e.bonus) {
+    const erg = await stelleFrage(sp, ziehe(SPASS), { kopf: ['rudi', '#a9585f', 'Rudis Scherzfrage', 'klingt komisch, stimmt aber', '😄 Bonus'], plus: e.bonus, minus: 0 });
+    if (erg.ok) { sp.st.r++; await vor(sp, e.bonus, 'Scherzfrage'); } else sp.st.f++;
+  }
+  if (e.verkehrt) { sp.verkehrt = 1; sag(`${esc(sp.name)}s nächster Wurf wird umgedreht: Aus 1 wird 6, aus 2 wird 5 …`); }
+  if (e.freiStein) {
+    const o = sp.mensch ? await waehleZiel(sp, 'stein', true) : kiZiel(sp, 'stein');
+    if (o) await legeStein(sp, o, true); else sag('Gerade ist nirgends Platz für einen Stein. Er bleibt liegen, wo er ist.');
+  }
+  if (e.freiTreffer) {
+    const o = sp.mensch ? await waehleZiel(sp, 'eichel', true, e.freiTreffer) : kiZiel(sp, 'eichel');
+    if (o) await wirfEichel(sp, o, true, e.freiTreffer); else sag('Gerade ist niemand zu treffen. Ede steckt die Eichel wieder ein.');
+  }
+  status();
+  if (sp.pos >= ZIEL() && !G.fertig) await zielFrage(sp);
+  await warte(tempo(500));
+}
+
+/* Abkürzung: nur mit richtiger Antwort */
+async function abkuerzung(sp, f) {
+  const Z = D.zonen[f.zone], weit = f.ziel - sp.pos + (sp.fig === 'schorsch' ? 2 : 0);
+  $('#f' + f.ziel) && $('#f' + f.ziel).classList.add('blink');
+  sag(`${esc(Z.abk.em + ' ' + Z.abk.n)}! Eine Abkürzung, ${weit} Felder weit. Aber nur mit der richtigen Antwort.`);
+  ton('abk'); await warte(tempo(900));
+  const erg = await stelleFrage(sp, ziehe(pools.normal(f.zone)), { kopf: [Z.wirt.bild, '#1f8f8a', Z.abk.n, esc(Z.abk.t), 'Abkürzung'], plus: weit, minus: 0 });
+  if (erg.ok) { sp.st.r++; sp.st.abk++; ton('abk'); sag(`Ab durch die Abkürzung! ${sp.fig === 'schorsch' ? 'Schorsch fliegt sogar noch 2 Felder weiter.' : ''}`); await gehe(sp, weit, { fliegt: true }); }
+  else if (!erg.frei) { sp.st.f++; sag('Schade, die Abkürzung bleibt zu. Du bleibst stehen.'); }
+  if (sp.pos >= ZIEL() && !G.fertig) await zielFrage(sp);
+}
+/* Falle: Rettungsfrage */
+async function falle(sp, f) {
+  const Z = D.zonen[f.zone], weit = sp.pos - f.ziel;
+  $('#f' + f.ziel) && $('#f' + f.ziel).classList.add('blink');
+  ton('falle'); sag(`${esc(Z.falle.em + ' ' + Z.falle.n)}! Jetzt hilft nur noch die Rettungsfrage.`);
+  sp.st.falle++;
+  await warte(tempo(800));
+  const kopfBild = Z.falle.bild || Z.wirt.bild;
+  const echt = sp.fig === 'fiete' ? Math.ceil(weit / 2) : weit;
+  const erg = await stelleFrage(sp, ziehe(pools.profi(f.zone)), { kopf: [kopfBild, '#c0392b', Z.falle.n + '!', esc(Z.falle.t), '🆘 Rettungsfrage'], plus: 0, minus: 0, joker: true, falle: true, info: `Schwere Rettungsfrage! Richtig: gerettet. Falsch: ${sp.schild ? 'Der Igel-Schutz fängt den Rückschritt ab.' : echt + (echt === 1 ? ' Feld' : ' Felder') + ' zurück.'}` });
+  if (erg.ok || erg.frei) { sp.st.flucht++; if (erg.ok) sp.st.r++; sag(pick([`Entkommen! ${esc(sp.name)} ist einfach zu schlau.`, 'Puh, gerade noch mal gut gegangen!', 'Gerettet! Ich hab die ganze Zeit die Daumen gedrückt. Also, wenn ich welche hätte.'])); await warte(tempo(900)); }
+  else { sp.st.f++; sag(`Erwischt! ${esc(sp.name)} muss ${weit} Felder zurück.`); await zurueck(sp, weit, Z.falle.n); }
+}
+
+/* ---------- Minispiele ---------- */
+async function minispiel(sp, z) {
+  const arten = ['blitz', 'sort'];
+  if (pools.raetsel(z).length) arten.push('wer', 'wer');
+  if (pools.bild(z).length) arten.push('bild');
+  if (pools.reihe(z).length) arten.push('reihe');
+  const art = pick(arten);
+  sag(`Minispiel! ${esc({ blitz: 'Die Blitzrunde', sort: 'Der Sortier-Sprint', wer: 'Wer bin ich?', bild: 'Das Bilderrätsel', reihe: 'Die Reihenfolge' }[art])}.`);
+  await warte(tempo(600));
+  const n = await ({ blitz: blitzrunde, sort: sortiersprint, wer: werBinIch, bild: bilderraetsel, reihe: reihenfolge })[art](sp, z);
+  if (n > 0) await vor(sp, n, 'Minispiel');
+}
+const spielKopf = (sp, titel, unter) => kopfKarte(D.figuren[sp.fig], '#c98a0c', titel, unter, '★ Minispiel');
+
+async function blitzrunde(sp, z) {
+  const SEK = 30, MAX = 6;
+  ebene(`${spielKopf(sp, 'Blitzrunde', esc(sp.name) + ' ist dran')}<div class="karte-inhalt"><h2>⚡ 30 Sekunden!</h2><p>Beantworte so viele Fragen wie möglich. Jede richtige Antwort bringt 1 Feld, höchstens ${MAX}. Falsche Antworten kosten nichts.</p>${weiterKnopf(sp.mensch ? 'Start' : 'Zuschauen')}</div>`, { farbe: '#c98a0c' });
+  await warteAuf('#weiter', sp.mensch ? 0 : tempo(1800));
+  if (!sp.mensch) {
+    let r = 0; const vers = 5 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < vers; i++) if (Math.random() < FIG[sp.fig].acc) r++;
+    r = Math.min(r, MAX);
+    ebene(`${spielKopf(sp, 'Blitzrunde', '')}<div class="karte-inhalt"><h2>${esc(sp.name)}: ${r} richtig</h2><p>${r} von ${vers} Fragen in 30 Sekunden. Das gibt ${r} ${r === 1 ? 'Feld' : 'Felder'} vor.</p>${weiterKnopf()}</div>`, { farbe: '#c98a0c' });
+    sp.st.r += r; sp.st.f += vers - r;
+    await warteAuf('#weiter', tempo(2400)); schliesseEbene(); return r;
+  }
+  let richtig = 0, falsch = 0; const ende = Date.now() + (SCHNELL ? 400 : SEK * 1000);
+  while (Date.now() < ende && richtig < MAX) {
+    const item = ziehe(pools.normal(z)); const q = bereite(item);
+    ebene(`${spielKopf(sp, 'Blitzrunde', '')}<div class="karte-inhalt"><div class="zaehler"><span>✓ ${richtig}</span><span id="sek"></span></div><div class="timer"><div id="balken"></div></div>${q.html}${optsHTML(q)}</div>`, { farbe: '#c98a0c' });
+    const tick = setInterval(() => { const rest = Math.max(0, ende - Date.now()); const b = $('#balken'), s = $('#sek'); if (b) b.style.width = rest / (SEK * 10) + '%'; if (s) s.textContent = Math.ceil(rest / 1000) + ' s'; }, 200);
+    const l = L;
+    const wahl = await new Promise((res, rej) => {
+      let f = false; const fin = v => { if (f) return; f = true; clearTimeout(to); const i = offeneKarten.indexOf(ab); if (i >= 0) offeneKarten.splice(i, 1); l.an ? res(v) : rej(STOP); };
+      const ab = () => fin(null); offeneKarten.push(ab);
+      $$('#ebene .opt').forEach(b => b.onclick = () => fin(b.dataset.w));
+      const to = setTimeout(() => fin(null), Math.max(0, ende - Date.now()));
+    }).finally(() => clearInterval(tick));
+    if (wahl == null) break;
+    const ok = q.opts.find(x => x.k === wahl).ok;
+    $$('#ebene .opt').forEach(b => { b.disabled = true; const x = q.opts.find(y => y.k === b.dataset.w); if (x.ok) b.classList.add('ok'); else if (b.dataset.w === wahl) b.classList.add('nein'); });
+    ton(ok ? 'gut' : 'schlecht');
+    if (ok) richtig++; else falsch++;
+    await warte(ok ? 350 : 1100);
+  }
+  sp.st.r += richtig; sp.st.f += falsch;
+  ebene(`${spielKopf(sp, 'Blitzrunde', '')}<div class="karte-inhalt"><h2>${richtig ? '⚡ ' + richtig + ' richtig!' : 'Zeit um!'}</h2><p>${richtig ? `Das gibt ${richtig} ${richtig === 1 ? 'Feld' : 'Felder'} vor.` : 'Diesmal kein Feld. Beim nächsten Mal klappt es bestimmt.'}${falsch ? ` Daneben: ${falsch}.` : ''}</p>${weiterKnopf()}</div>`, { farbe: '#c98a0c' });
+  if (richtig >= 4) konfetti();
+  await warteAuf('#weiter'); schliesseEbene();
+  return richtig;
+}
+async function sortiersprint(sp, z) {
+  const sets = pools.sort(z).length ? pools.sort(z) : D.sortier[z];
+  const s = pick(sets), karten = misch(s.karten).slice(0, 6);
+  let r = 0;
+  for (let i = 0; i < karten.length; i++) {
+    const k = karten[i];
+    ebene(`${spielKopf(sp, 'Sortier-Sprint', esc(sp.name) + ' sortiert')}<div class="karte-inhalt"><div class="zaehler"><span>Karte ${i + 1} von ${karten.length}</span><span>✓ ${r}</span></div>
+      <p class="frage">${esc(s.titel)}</p><div class="zukarte">${k.img ? `<img src="${bild(k.img)}" alt="">` : k.em ? `<div class="em">${k.em}</div>` : ''}<b>${esc(k.t)}</b></div>
+      <div class="opts" style="grid-template-columns:repeat(${Math.min(s.bins.length, 2)},1fr)">${s.bins.map(b => `<button class="opt" data-w="${b.k}" style="justify-content:center;text-align:center;font-family:var(--sans);font-weight:600">${esc((b.em ? b.em + ' ' : '') + b.l)}</button>`).join('')}</div>
+      ${sp.mensch ? '' : `<div class="ki-zeile">${esc(sp.name)} sortiert <span class="punkte"><i></i><i></i><i></i></span></div>`}<div id="rueck"></div></div>`, { farbe: '#c98a0c' });
+    let wahl;
+    if (sp.mensch) wahl = await warteAuf('#ebene .opt');
+    else { await warte(tempo(900)); const ok = Math.random() < FIG[sp.fig].acc + .05; wahl = ok ? k.w : pick(s.bins.filter(b => b.k !== k.w)).k; }
+    const ok = wahl === k.w; if (ok) r++;
+    $$('#ebene .opt').forEach(b => { b.disabled = true; if (b.dataset.w === k.w) b.classList.add('ok'); else if (b.dataset.w === wahl) b.classList.add('nein'); });
+    ton(ok ? 'gut' : 'schlecht');
+    if (!ok && k.fb) { $('#rueck').innerHTML = `<div class="rueck nein"><p style="margin:0">${esc(k.fb)}</p></div>${weiterKnopf()}`; await warteAuf('#weiter', sp.mensch ? 0 : tempo(2600)); }
+    else await warte(sp.mensch ? 450 : tempo(700));
+  }
+  const n = Math.floor(r / 2) + (r === karten.length ? 1 : 0);
+  sp.st.r += r; sp.st.f += karten.length - r;
+  ebene(`${spielKopf(sp, 'Sortier-Sprint', '')}<div class="karte-inhalt"><h2>${r} von ${karten.length} richtig sortiert</h2><p>${n ? `Das gibt ${n} ${n === 1 ? 'Feld' : 'Felder'} vor.${r === karten.length ? ' Alles richtig, dafür gibt es ein Extrafeld!' : ''}` : 'Diesmal reicht es nicht für ein Feld.'}</p>${weiterKnopf()}</div>`, { farbe: '#c98a0c' });
+  if (r === karten.length && sp.mensch) konfetti();
+  await warteAuf('#weiter', sp.mensch ? 0 : tempo(2200)); schliesseEbene();
+  return n;
+}
+async function werBinIch(sp, z) {
+  const pool = pools.raetsel(z), x = ziehe(pool);
+  const andere = misch(pool.filter(y => y.name !== x.name && y.gruppe === x.gruppe)).filter((y, i, a) => a.findIndex(q => q.name === y.name) === i).slice(0, 3);
+  const opts = misch([x, ...andere]);
+  let gezeigt = 1, wahl = null;
+  const male = () => {
+    ebene(`${spielKopf(sp, 'Wer bin ich?', esc(sp.name) + ' rät')}<div class="karte-inhalt"><p class="klein" style="margin:0 0 8px">Je weniger Hinweise du brauchst, desto weiter geht es: jetzt <b>${6 - gezeigt} ${6 - gezeigt === 1 ? 'Feld' : 'Felder'}</b>. Falsch geraten heißt: kein Feld.</p>
+      <ol class="hinweise">${x.hinweise.slice(0, gezeigt).map((h, i) => `<li><b>${i + 1}.</b>${esc(h)}</li>`).join('')}</ol>
+      <div class="opts bilder">${opts.map(o => `<button class="opt" data-w="${esc(o.id)}"><img src="${bild(o.bild)}" alt=""><span>${esc(o.name)}</span></button>`).join('')}</div>
+      ${sp.mensch && gezeigt < x.hinweise.length ? `<div class="knopfreihe"><button class="btn hell" id="mehr" data-w="mehr">Noch ein Hinweis</button></div>` : ''}
+      ${sp.mensch ? '' : `<div class="ki-zeile">${esc(sp.name)} grübelt <span class="punkte"><i></i><i></i><i></i></span></div>`}<div id="rueck"></div></div>`, { farbe: '#c98a0c' });
+  };
+  while (true) {
+    male();
+    if (sp.mensch) { const w = await warteAuf('#ebene .opt, #mehr'); if (w === 'mehr') { gezeigt++; continue; } wahl = w; break; }
+    await warte(tempo(1300));
+    const sicher = Math.random() < FIG[sp.fig].acc - .35 + gezeigt * .13;
+    if (sicher || gezeigt >= x.hinweise.length) { wahl = Math.random() < FIG[sp.fig].acc - .1 + gezeigt * .1 ? x.id : pick(andere).id; break; }
+    gezeigt++;
+  }
+  const ok = wahl === x.id, n = ok ? 6 - gezeigt : 0;
+  $$('#ebene .opt').forEach(b => { b.disabled = true; if (b.dataset.w === x.id) b.classList.add('ok'); else if (b.dataset.w === wahl) b.classList.add('nein'); });
+  const m = $('#mehr'); if (m) m.remove(); const kz = $('.ki-zeile'); if (kz) kz.remove();
+  ton(ok ? 'gut' : 'schlecht');
+  if (ok) { sp.st.r++; if (sp.mensch) sammle(x.name); } else sp.st.f++;
+  $('#rueck').innerHTML = `<div class="rueck ${ok ? 'ok' : 'nein'}"><div class="kopfz"><span>${ok ? '✓ Richtig erkannt!' : '✗ Daneben'}</span><span>${ok ? '+' + n : ''}</span></div><p>${ok ? `${esc(sp.name)} brauchte ${gezeigt} ${gezeigt === 1 ? 'Hinweis' : 'Hinweise'}.` : `Gesucht war: <b>${esc(x.name)}</b>.`} ${x.fb ? esc(x.fb) : ''}</p></div>${weiterKnopf()}`;
+  await warteAuf('#weiter', sp.mensch ? 0 : tempo(3000)); schliesseEbene();
+  return n;
+}
+async function bilderraetsel(sp, z) {
+  const item = ziehe(pools.bild(z));
+  const erg = await stelleFrage(sp, item, { kopf: [D.figuren[sp.fig], '#c98a0c', 'Bilderrätsel', esc(sp.name) + ' ist dran', '★ Minispiel'], plus: 3, minus: 0 });
+  if (erg.ok) sp.st.r++; else sp.st.f++;
+  return erg.ok ? 3 : 0;
+}
+async function reihenfolge(sp, z) {
+  const it = ziehe(pools.reihe(z)), n = it.karten.length;
+  let lage = Array(n).fill(null);
+  const pool = misch(it.karten.map((k, i) => i));
+  if (!sp.mensch) {
+    ebene(`${spielKopf(sp, 'Reihenfolge', esc(sp.name) + ' legt')}<div class="karte-inhalt"><p class="frage">${esc(it.f)}</p><div class="ki-zeile">${esc(sp.name)} legt die Karten <span class="punkte"><i></i><i></i><i></i></span></div></div>`, { farbe: '#c98a0c' });
+    await warte(tempo(2000));
+    const ok = Math.random() < FIG[sp.fig].acc - .1;
+    ebene(`${spielKopf(sp, 'Reihenfolge', '')}<div class="karte-inhalt"><h2>${ok ? '✓ Alles richtig gelegt!' : '✗ Durcheinander geraten'}</h2><p>Richtig ist: ${esc(it.karten.map(k => k.lab).join(' → '))}.</p>${weiterKnopf()}</div>`, { farbe: '#c98a0c' });
+    if (ok) sp.st.r++; else sp.st.f++;
+    await warteAuf('#weiter', tempo(3000)); schliesseEbene(); return ok ? 3 : 0;
+  }
+  const l = L;
+  const ok = await new Promise((res, rej) => {
+    let f = false; const fin = v => { if (f) return; f = true; const i = offeneKarten.indexOf(ab); if (i >= 0) offeneKarten.splice(i, 1); l.an ? res(v) : rej(STOP); };
+    const ab = () => fin(false); offeneKarten.push(ab);
+    const male = () => {
+      ebene(`${spielKopf(sp, 'Reihenfolge', 'Tippe die Bilder der Reihe nach an')}<div class="karte-inhalt"><p class="frage">${esc(it.f)}</p>
+        <div class="slots">${lage.map((k, i) => k == null ? `<div class="slot">${i + 1}</div>` : `<button class="slot voll" data-s="${i}"><img src="${bild(it.karten[k].img)}" alt=""><span>${i + 1}. ${esc(it.karten[k].lab)}</span></button>`).join('')}</div>
+        <div class="pool">${pool.filter(k => !lage.includes(k)).map(k => `<button class="rk" data-k="${k}"><img src="${bild(it.karten[k].img)}" alt=""><span>${esc(it.karten[k].lab)}</span></button>`).join('')}</div>
+        <div class="knopfreihe"><button class="btn" id="pruefen" ${lage.includes(null) ? 'disabled' : ''}>Prüfen</button></div><div id="rueck"></div></div>`, { farbe: '#c98a0c' });
+      $$('#ebene .rk').forEach(b => b.onclick = () => { lage[lage.indexOf(null)] = +b.dataset.k; male(); });
+      $$('#ebene .slot.voll').forEach(b => b.onclick = () => { lage[+b.dataset.s] = null; male(); });
+      $('#pruefen').onclick = () => fin(lage.every((k, i) => k === i));
+    };
+    male();
+  });
+  $$('#ebene .slot').forEach((s, i) => { s.classList.add(lage[i] === i ? 'ok' : 'nein'); s.disabled = true; });
+  $$('#ebene .rk, #pruefen').forEach(b => b.disabled = true);
+  ton(ok ? 'gut' : 'schlecht');
+  if (ok) sp.st.r++; else sp.st.f++;
+  $('#rueck').innerHTML = `<div class="rueck ${ok ? 'ok' : 'nein'}"><div class="kopfz"><span>${ok ? '✓ Alles richtig!' : '✗ Nicht ganz'}</span><span>${ok ? '+3' : ''}</span></div>${ok ? '' : `<p><b>Richtig ist: ${esc(it.karten.map(k => k.lab).join(' → '))}.</b></p>`}${it.fb && it.fb.replace(/\.$/, '') !== it.karten.map(k => k.lab).join(' → ') ? `<p>${esc(it.fb)}</p>` : ''}</div>${weiterKnopf()}`;
+  await warteAuf('#weiter'); schliesseEbene();
+  return ok ? 3 : 0;
+}
+
+/* ---------- Ziel ---------- */
+async function zielFrage(sp) {
+  if (G.fertig) return;
+  sag(`${esc(sp.name)} erreicht das Versteck des Eichelhähers! Jetzt die Zielfrage …`);
+  ton('abk'); await warte(tempo(900));
+  const z = pick(G.zonen), Z = D.zonen[z];
+  const erg = await stelleFrage(sp, ziehe(pools.profi(z)), { kopf: ['haeher', '#b8860b', 'Eichelhäher Ede', 'hütet die Goldene Lupe', '🏆 Zielfrage'], plus: 0, minus: 0, joker: true, ohneFrei: true, ziel: true, info: 'Richtig: Die Goldene Lupe gehört dir! Falsch: 3 Felder zurück.' });
+  if (erg.ok || erg.frei) {
+    if (erg.ok) sp.st.r++;
+    G.fertig = true; G.sieger = G.spieler.indexOf(sp); spielSichern();
+    await siegerehrung();
+  } else {
+    sp.st.f++;
+    sag('Der Eichelhäher fliegt mit der Lupe auf einen Ast. Drei Felder zurück und nächste Runde noch einmal versuchen!');
+    sp.st.zurueck += 3; await warte(tempo(700));
+    await springe(sp, ZIEL() - 3);
+    await warte(tempo(700));
+  }
+}
+
+/* ---------- Siegerehrung ---------- */
+const PREISE = [
+  { k: 'r', n: 'Besserwisser des Jahres', m: '🎓', t: n => `${n} richtige Antworten` },
+  { k: 'flucht', n: 'Fuchs-Flüchtling', m: '🦊', t: n => `${n}-mal einer Falle entwischt` },
+  { k: 'nuesse', n: 'Goldene Nuss', m: '🌰', t: n => `${n} Nüsse gesammelt` },
+  { k: 'profi', n: 'Draufgänger-Preis', m: '🔥', t: n => `${n} Profi-Fragen gewagt` },
+  { k: 'treffer', n: 'Meisterschütze', m: '🎯', t: n => `${n}-mal mit einer Eichel getroffen` },
+  { k: 'abk', n: 'Abkürzungs-Ass', m: '⤴️', t: n => `${n} Abkürzungen genommen` },
+  { k: 'schubs', n: 'Drängel-Orden', m: '💪', t: n => `${n}-mal geschubst` },
+  { k: 'streich', n: 'Frechdachs-Orden', m: '😜', t: n => `${n} Streiche gespielt` },
+  { k: 'zurueck', n: 'Pechvogel mit Herz', m: '🍀', t: n => `${n} Felder zurück und nie aufgegeben` },
+  { k: 'gestolpert', n: 'Stolperkönig', m: '🤕', t: n => `${n}-mal über einen Stein gestolpert` },
+  { k: 'ereignis', n: 'Kartenkönig', m: '🃏', t: n => `${n} Ereigniskarten gezogen` }
+];
+async function siegerehrung() {
+  schliesseEbene(); neuerLauf(); toastsWeg();
+  const sieger = G.spieler[G.sieger];
+  const rang = [sieger, ...G.spieler.filter(s => s !== sieger).sort((a, b) => b.pos - a.pos || b.nuesse - a.nuesse)];
+  // Preise: jede Figur bekommt mindestens einen
+  const verteilt = new Map(), vergeben = new Set();
+  for (const p of PREISE) {
+    const best = G.spieler.filter(s => s.st[p.k] > 0).sort((a, b) => b.st[p.k] - a.st[p.k])[0];
+    if (best && !verteilt.has(best)) { verteilt.set(best, p); vergeben.add(p.k); }
+  }
+  // Wer noch leer ausging, bekommt den übrigen Preis, in dem er am stärksten war
+  for (const s of G.spieler) {
+    if (verteilt.has(s)) continue;
+    const p = PREISE.filter(x => !vergeben.has(x.k) && s.st[x.k] > 0).sort((a, b) => s.st[b.k] - s.st[a.k])[0];
+    if (p) { verteilt.set(s, p); vergeben.add(p.k); }
+  }
+  for (const s of G.spieler) if (!verteilt.has(s)) verteilt.set(s, { n: 'Gute-Laune-Preis', m: '🌈', t: () => 'Dabei sein ist alles, und Spaß hat es gemacht' , k: null });
+  // Ehrentafel und Sterne (nur Menschen)
+  const sterne = [3, 2, 1, 0];
+  P.spiele = (P.spiele || 0) + 1;
+  rang.forEach((s, i) => { if (!s.mensch) return; const t = P.tafel[s.name] = P.tafel[s.name] || { spiele: 0, siege: 0, sterne: 0, richtig: 0 }; t.spiele++; if (i === 0) t.siege++; t.sterne += sterne[i] || 0; t.richtig += s.st.r; });
+  const bester = rang.findIndex(s => s.mensch);
+  if (bester >= 0) { eckeAktualisieren(); P.rennen = { sterne: Math.max(P.rennen.sterne, sterne[bester] || 0), n: P.rennen.n + 1 }; }
+  P.spiel = null; sichern();
+  ton('sieg'); konfetti();
+  const platz = (s, i) => s ? `<div class="platz">${portrait(D.figuren[s.fig], FIG[s.fig].farbe)}<b>${esc(s.name)}</b><div class="block" style="height:${[110, 80, 56][i]}px;background:${['#d4a017', '#9aa5b1', '#b5734a'][i]}">${i + 1}</div></div>` : '<div class="platz"></div>';
+  app.innerHTML = `<header class="kopf"><div class="in">${LUPE}<div><h1>Die Fauna-Rallye</h1><p class="unter">Siegerehrung</p></div></div></header>
+  <div class="huelle"><h2 style="text-align:center;margin-top:20px;font-size:28px">🏆 ${esc(sieger.name)} findet die Goldene Lupe!</h2>
+  <div class="podest">${platz(rang[1], 1)}${platz(rang[0], 0)}${platz(rang[2], 2)}</div>
+  ${rang[3] ? `<p class="klein" style="text-align:center">4. Platz: ${esc(rang[3].name)}</p>` : ''}
+  <div class="hinweis-box">🪱 <b>Rudi:</b> ${esc(pick(['Was für ein Rennen! Ich bin ganz aus dem Häuschen. Ich hab gar kein Häuschen, ich bin ja keine Schnecke.', 'Großartig! So viel Wissen auf einem Haufen, da wird sogar der Eichelhäher neidisch.', 'Das war knapp! Ich zittere noch von der Schwanzspitze bis zum Kopf. Oder umgekehrt.']))}</div>
+  <h2 style="margin-top:22px">Ehrenpreise</h2>
+  <div class="preise">${rang.map((s, i) => { const p = verteilt.get(s); return `<div class="preis">${portrait(D.figuren[s.fig], FIG[s.fig].farbe)}<div><b>${esc(s.name)}: ${esc(p.n)}</b><small>${esc(p.t(p.k ? s.st[p.k] : 0))}${p.k === 'r' ? '' : ` · ${s.st.r} richtig`}${s.mensch && sterne[i] ? ` · <b style="color:var(--honig-tief)">+${sterne[i]} ★</b>` : ''}</small></div><span class="orden">${p.m}</span></div>`; }).join('')}</div>
+  <div class="knopfreihe"><button class="btn honig gross" id="nochmal">Noch eine Runde</button><button class="btn hell" id="start">Zum Start</button></div>
+  <p class="fuss">Sterne zählen für die Ehrentafel und für die <a href="../../spiele/">Spielecke</a>. Tiere, die ihr richtig erkannt habt, kommen ins Tier-Album.</p></div>`;
+  scrollTo(0, 0);
+  $('#nochmal').onclick = () => { neuesSpiel(G.spieler.map(s => ({ fig: s.fig, name: s.name, mensch: s.mensch })), G.zonen); spielAnsicht(); };
+  $('#start').onclick = start;
+}
+
+/* ---------- Spiel vorzeitig beenden: Zwischenstand ohne Sterne ---------- */
+function spielEnde() {
+  neuerLauf(); schliesseEbene(); toastsWeg();
+  const g = G; P.spiel = null; sichern();
+  const rang = g.spieler.slice().sort((a, b) => b.pos - a.pos || b.nuesse - a.nuesse);
+  app.innerHTML = `<header class="kopf"><div class="in">${LUPE}<div><h1>Die Fauna-Rallye</h1><p class="unter">Spiel beendet</p></div></div></header>
+  <div class="huelle"><h2 style="text-align:center;margin-top:20px;font-size:26px">So stand es nach Runde ${g.runde}</h2>
+  <p class="klein" style="text-align:center">Das Spiel wurde vorzeitig beendet. Ohne Sieger gibt es diesmal keine Sterne.</p>
+  <div class="preise">${rang.map((s, i) => `<div class="preis">${portrait(D.figuren[s.fig], FIG[s.fig].farbe)}<div><b>${i + 1}. ${esc(s.name)}</b><small>Feld ${s.pos} von ${g.felder.length - 1} · 🌰 ${s.nuesse} · ${s.st.r} richtig</small></div></div>`).join('')}</div>
+  <div class="hinweis-box">🪱 <b>Rudi:</b> ${esc(pick(['Schade, gerade wurde es spannend! Aber die Goldene Lupe läuft nicht weg. Sie hat ja keine Beine. Wie ich.', 'Pause ist auch schön. Ich leg mich so lange in die feuchte Erde.', 'Bis zum nächsten Mal! Ich halte die Lupe warm. Also, ich lege mich daneben.']))}</div>
+  <div class="knopfreihe"><button class="btn honig gross" id="nochmal">Gleiche Tiere, neues Spiel</button><button class="btn hell" id="start">Zum Start</button></div>
+  <p class="fuss">Die Fauna-Rallye · bio.mibaso.de</p></div>`;
+  scrollTo(0, 0);
+  $('#nochmal').onclick = () => { neuesSpiel(g.spieler.map(s => ({ fig: s.fig, name: s.name, mensch: s.mensch })), g.zonen); spielAnsicht(); };
+  $('#start').onclick = start;
+}
+
+/* ---------- Menü im Spiel: eigene Ebene, das Spiel pausiert ---------- */
+function spielMenue() {
+  if ($('#menue') || !G) return;
+  pausiere(); toastsWeg();
+  const m = document.createElement('div'); m.className = 'ebene menue-ebene'; m.id = 'menue';
+  document.body.appendChild(m);
+  const zu = () => { m.remove(); pauseEnde(); const k = $('#menu'); if (k) k.focus({ preventScroll: true }); };
+  const karte = inhalt => `<div class="karte" role="dialog" aria-modal="true" aria-label="Menü">${inhalt}</div>`;
+  // Sicherheitsfrage, bevor etwas Endgültiges passiert
+  const frage = (titel, text, knoepfe) => {
+    m.innerHTML = karte(`${kopfKarte('rudi', 'var(--blau)', titel, 'Bist du sicher?', '')}<div class="karte-inhalt"><p style="margin:0 0 6px">${text}</p>${knoepfe}<button class="zeile" id="m-nein">‹ Nein, zurück zum Menü</button></div>`);
+    m.scrollTop = 0; $('#m-nein').onclick = male; $('#m-nein').focus({ preventScroll: true });
+  };
+  const male = () => {
+    const verlauf = G.log.slice(-25).reverse();
+    m.innerHTML = karte(`${kopfKarte('rudi', 'var(--blau)', 'Menü', 'Runde ' + G.runde + ' · das Spiel wartet', '')}<div class="karte-inhalt">
+      <button class="zeile" id="m-weiter">▶️ Weiterspielen</button>
+      <button class="zeile" id="m-neu">🎲 Neues Spiel</button>
+      <button class="zeile" id="m-ende">🏁 Spiel beenden</button>
+      <button class="zeile" id="m-pause">⏸️ Später weiterspielen (Spiel wird gesichert)</button>
+      <button class="zeile" id="m-regeln">📜 Spielregeln</button>
+      <button class="zeile" id="m-ton">${P.einst.ton ? '🔊 Ton ist an' : '🔇 Ton ist aus'}</button>
+      <button class="zeile" id="m-tempo">${P.einst.tempo === 'flott' ? '🐇 Tempo: flott' : '🐢 Tempo: gemütlich'}</button>
+      <h3 style="margin-top:16px;font-size:18px">Was bisher geschah</h3><ul class="verlauf">${verlauf.map(t => `<li>${esc(t)}</li>`).join('') || '<li>Noch nichts.</li>'}</ul></div>`);
+    $('#m-weiter').onclick = zu;
+    $('#m-neu').onclick = () => {
+      frage('Neues Spiel?', 'Das laufende Spiel wird beendet und nicht gewertet.', `<button class="zeile" id="m-gleich">🔁 Gleiche Tiere, neues Brett</button><button class="zeile" id="m-wahl">🙂 Mitspieler neu wählen</button>`);
+      $('#m-gleich').onclick = () => { const g = G; m.remove(); neuerLauf(); neuesSpiel(g.spieler.map(s => ({ fig: s.fig, name: s.name, mensch: s.mensch })), g.zonen); spielAnsicht(); };
+      $('#m-wahl').onclick = () => { m.remove(); neuerLauf(); P.spiel = null; sichern(); start(); };
+    };
+    $('#m-ende').onclick = () => {
+      frage('Spiel beenden?', 'Das Spiel wird nicht gesichert, und es gibt keine Sterne. Du siehst danach noch den Zwischenstand.', `<button class="zeile" id="m-ja">🏁 Ja, Spiel beenden</button>`);
+      $('#m-ja').onclick = () => { m.remove(); spielEnde(); };
+    };
+    $('#m-pause').onclick = () => { m.remove(); neuerLauf(); start(); toast('Gesichert! Mit „Weiterspielen“ geht es später genau hier weiter.'); };
+    $('#m-regeln').onclick = () => {
+      m.innerHTML = karte(`<div class="karte-inhalt">${regelnHTML()}<div class="weiterleiste"><button class="btn" id="m-zurueck">‹ Zurück zum Menü</button></div></div>`);
+      m.scrollTop = 0; $('#m-zurueck').onclick = male;
+    };
+    $('#m-ton').onclick = () => { P.einst.ton = !P.einst.ton; sichern(); male(); };
+    $('#m-tempo').onclick = () => { P.einst.tempo = P.einst.tempo === 'flott' ? 'ruhig' : 'flott'; sichern(); male(); };
+    $('#m-weiter').focus({ preventScroll: true });
+  };
+  male();
+}
+
+/* ---------- Startseite ---------- */
+function start() {
+  neuerLauf(); schliesseEbene(); G = null;
+  const w = P.wahl || { teil: { emil: 'mensch', elsa: 'ki', hilde: 'ki' }, namen: {}, zonen: ZONEN_REIHE.slice() };
+  P.wahl = w;
+  let gesp = P.spiel && P.spiel.spieler && !P.spiel.fertig ? P.spiel : null, sicher = false;
+  const male = () => {
+    const teil = FIGLISTE.filter(f => w.teil[f]);
+    const ok = teil.length >= 2 && teil.length <= 4 && w.zonen.length >= 1;
+    const min = Math.round(w.zonen.length * (2 + teil.length * 1.1));
+    app.innerHTML = `<header class="kopf mit-zurueck"><div class="in"><a class="kopf-zurueck" href="../index.html">‹ Fauna</a>${LUPE}<div><h1>Die Fauna-Rallye</h1><p class="unter">Ein Würfelrennen durchs Naturjahr</p></div></div></header>
+    <div class="huelle">
+    ${gesp ? `<div class="fortsetzen">${portrait(D.figuren[gesp.spieler[gesp.dran].fig], FIG[gesp.spieler[gesp.dran].fig].farbe)}<div class="fort-text"><b style="font-family:var(--sans)">Angefangenes Spiel</b><br><span class="klein">${gesp.spieler.map(s => esc(s.name)).join(', ')} · Runde ${gesp.runde}</span></div><div class="fort-knoepfe"><button class="btn honig" id="weiterspielen">▶ Weiterspielen</button><button class="btn hell${sicher ? ' sicher' : ''}" id="beenden">${sicher ? 'Wirklich beenden?' : 'Spiel beenden'}</button></div></div>` : ''}
+    <div class="titelbild"><img src="${bild('wiese-sommer')}" alt="Sommerwiese"><div class="figurenreihe">${FIGLISTE.map(f => `<img src="${bild(D.figuren[f])}" alt="${esc(FIG[f].n)}">`).join('')}</div></div>
+    <div class="hinweis-box">🪱 <b>Rudi Regenwurm:</b> Die Goldene Lupe liegt im Versteck des Eichelhähers, am Ende des Jahres. Wer sie zuerst findet, gewinnt! Unterwegs warten Fragen aus den Fauna-Pässen, Ereigniskarten, Fallen, Abkürzungen und Minispiele.</div>
+    <section class="abschnitt"><h2>Wer spielt mit?</h2><p class="klein">Zwei bis vier Figuren. Jede kann von einem Menschen oder vom Computer gespielt werden. Mehrere Menschen spielen abwechselnd an diesem Gerät.</p>
+    <div class="figuren">${FIGLISTE.map(f => { const F = FIG[f], s = w.teil[f] || ''; return `<div class="fwahl${s ? ' an' : ''}" style="--fc:${F.farbe}">${portrait(D.figuren[f], F.farbe)}<div><b>${esc(F.n)}</b><small><span class="kraft">${esc(F.kraft)}:</span> ${esc(F.kraftText)}</small></div>
+      <div class="wahl3"><button data-f="${f}" data-s="" aria-pressed="${!s}">Pause</button><button data-f="${f}" data-s="mensch" aria-pressed="${s === 'mensch'}">🙂 Mensch</button><button data-f="${f}" data-s="ki" aria-pressed="${s === 'ki'}">🤖 Computer</button></div>
+      ${s === 'mensch' ? `<input type="text" maxlength="16" data-name="${f}" value="${esc(w.namen[f] || '')}" placeholder="Name, z. B. Oma Rita (sonst ${esc(F.kurz)})" aria-label="Name für ${esc(F.n)}">` : ''}</div>`; }).join('')}</div>
+    ${teil.length > 4 ? '<p class="klein" style="color:var(--bad)">Höchstens vier Figuren, bitte eine auf Pause stellen.</p>' : teil.length < 2 ? '<p class="klein" style="color:var(--bad)">Mindestens zwei Figuren, damit es ein Rennen wird.</p>' : ''}</section>
+    <section class="abschnitt"><h2>Welche Strecke?</h2><p class="klein">Jeder Abschnitt gehört zu einem Fauna-Pass. Bei jedem Spiel werden die Sonderfelder neu verteilt.</p>
+      <div class="chips">${ZONEN_REIHE.map(z => `<button data-z="${z}" aria-pressed="${w.zonen.includes(z)}">${D.zonen[z].em} ${esc(D.zonen[z].name)}</button>`).join('')}</div>
+      <div class="chips"><button id="alle">Das ganze Jahr</button><button id="kurz">Kurze Runde (3 zufällige)</button></div>
+      <p class="klein">Etwa ${min} Minuten · ${w.zonen.length * PRO_ZONE + 1} Felder</p></section>
+    <section class="abschnitt einstellung"><b>Wie schlau sind die Computer-Tiere?</b>
+      <div class="chips">${[['gemuetlich', '🐌 Gemütlich'], ['normal', '🦔 Normal'], ['pfiffig', '🦊 Pfiffig']].map(([k, t]) => `<button data-ki="${k}" aria-pressed="${P.einst.ki === k}">${t}</button>`).join('')}</div></section>
+    <section class="abschnitt einstellung"><b>Ton</b><div class="chips"><button id="ton" aria-pressed="${P.einst.ton}">${P.einst.ton ? '🔊 an' : '🔇 aus'}</button></div></section>
+    <div class="startknopf"><button class="btn honig gross" id="los" ${ok ? '' : 'disabled'}>🎲 Neues Spiel starten</button></div>
+    <div class="menue-liste"><button id="regeln">📜 Spielregeln</button><button id="album">📖 Tier-Album · ${Object.keys(P.album).filter(n => ALBUM[n]).length}/${Object.keys(ALBUM).length}</button><button id="tafel">🏆 Ehrentafel</button><a id="ecke" href="../../spiele/">🎲 Spielecke · ⭐ ${eckeSumme()}/9</a></div>
+    ${lehrerKasten()}
+    <footer class="fuss"><div>Fragen aus den Fauna-Pässen von Bio Mibaso (Stand ${esc(D.stand.split('-').reverse().join('.'))}) · Bilder: Michael Baur</div><div>${speicherOk ? 'Spielstand, Tier-Album, Ehrentafel und Sterne bleiben nur auf diesem Gerät. Keine Anmeldung, keine Datensammlung.' : 'Hier kann nichts gespeichert werden.'}</div><div><a href="../../index.html">⌂ Bio Mibaso</a> · <a href="../../ueber/">Über mich</a> · <a href="../../impressum/">Impressum &amp; Datenschutz</a></div><div>© 2026 Michael Baur · Die Fauna-Rallye</div></footer></div>`;
+    $$('[data-f]').forEach(b => b.onclick = () => { if (b.dataset.s) w.teil[b.dataset.f] = b.dataset.s; else delete w.teil[b.dataset.f]; sichern(); male(); });
+    $$('[data-name]').forEach(i => i.oninput = () => { w.namen[i.dataset.name] = i.value.trim(); sichern(); });
+    $$('[data-z]').forEach(b => b.onclick = () => { const z = b.dataset.z; w.zonen = w.zonen.includes(z) ? w.zonen.filter(x => x !== z) : ZONEN_REIHE.filter(x => x === z || w.zonen.includes(x)); sichern(); male(); });
+    $('#alle').onclick = () => { w.zonen = ZONEN_REIHE.slice(); sichern(); male(); };
+    $('#kurz').onclick = () => { const k = misch(ZONEN_REIHE).slice(0, 3); w.zonen = ZONEN_REIHE.filter(z => k.includes(z)); sichern(); male(); };
+    $$('[data-ki]').forEach(b => b.onclick = () => { P.einst.ki = b.dataset.ki; sichern(); male(); });
+    $('#ton').onclick = () => { P.einst.ton = !P.einst.ton; sichern(); if (P.einst.ton) ton('gut'); male(); };
+    $('#los').onclick = async () => {
+      if (!ok) return;
+      if (gesp) {
+        ebene(`${kopfKarte('rudi', 'var(--blau)', 'Neues Spiel starten?', 'Es gibt noch ein angefangenes Spiel', '')}<div class="karte-inhalt"><p style="margin:0">Das angefangene Spiel wird dabei beendet und nicht gewertet.</p><div class="knopfreihe"><button class="btn honig" id="ja">Ja, neues Spiel</button><button class="btn hell" id="nein">Abbrechen</button></div></div>`);
+        let a = null; try { a = await warteAuf('#ja, #nein'); } catch (e) { return; }
+        schliesseEbene();
+        if (a !== 'ja') return;
+      }
+      ton('karte');
+      neuesSpiel(teil.map(f => ({ fig: f, mensch: w.teil[f] === 'mensch', name: w.teil[f] === 'mensch' ? (w.namen[f] || FIG[f].kurz) : FIG[f].kurz })), w.zonen.slice());
+      spielAnsicht();
+    };
+    if (gesp) {
+      $('#weiterspielen').onclick = () => { G = gesp; spielAnsicht(); };
+      $('#beenden').onclick = () => {
+        if (!sicher) { sicher = true; male(); $('#beenden').focus(); return; }
+        P.spiel = null; sichern(); gesp = null; sicher = false; male(); toast('Das angefangene Spiel ist beendet.');
+      };
+    }
+    $('#regeln').onclick = () => regeln(false);
+    $('#album').onclick = album;
+    $('#tafel').onclick = tafel;
+    const lk = $('details.lehrer'); lk.ontoggle = () => { lehrerOffen = lk.open; };
+    const lo = $('#loeschen');
+    lo.onclick = () => {
+      if (!lo.classList.contains('sicher')) { lo.classList.add('sicher'); lo.textContent = 'Wirklich alles löschen?'; return; }
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      location.reload();
+    };
+  };
+  male();
+  scrollTo(0, 0);
+}
+/* ---------- Für Lehrkräfte ---------- */
+let lehrerOffen = false;
+function lehrerKasten() {
+  const abschnitte = ZONEN_REIHE.map(z => `${esc(D.zonen[z].name)} (${esc(D.zonen[z].pass)})`).join(', ');
+  return `<details class="lehrer"${lehrerOffen ? ' open' : ''}><summary>Für Lehrkräfte: Einsatz in Klasse 5/6</summary><div class="lehrer-inhalt">
+    <p>Die Fauna-Rallye ist das Wiederholungsspiel zu allen sechs Fauna-Pässen. Jeder Abschnitt der Strecke gehört zu einem Pass: ${abschnitte}.</p>
+    <ul>
+      <li><b>Strecke:</b> Unter „Welche Strecke?“ lassen sich Abschnitte abwählen, zum Beispiel Pässe, die die Klasse noch nicht bearbeitet hat.</li>
+      <li><b>Gruppen:</b> Zwei bis vier Figuren, also zwei bis vier Kinder an einem Tablet oder vier Teams am Beamer. Wer allein spielt, tritt gegen Computer-Tiere an.</li>
+      <li><b>Dauer:</b> Das Spiel schätzt sie selbst: etwa 13 Minuten für eine kurze Runde mit drei Abschnitten und zwei Spielern, knapp 40 Minuten für das ganze Jahr mit vier. Über ☰ Menü lässt es sich unterbrechen und später fortsetzen.</li>
+      <li><b>Fragen:</b> Über 500 Aufgaben aus den Pässen. Eine normale Frage bringt 2 Felder, eine Profi-Frage 4, ist aber deutlich schwerer. Nach einer falschen Antwort zeigt das Spiel die richtige Lösung.</li>
+      <li><b>Sterne für die Spielecke:</b> bis zu drei für die beste Platzierung, drei für das Tier-Album (20, 40 und alle ${Object.keys(ALBUM).length} Tiere) und drei für richtige Profi-Fragen (3, 10 und 25). Gezählt werden nur Menschen, nicht die Computer-Tiere.</li>
+      <li><b>Gesprächsanlässe:</b> Welche Frage war am schwersten? Welche Tiere aus dem Album habt ihr selbst schon gesehen?</li>
+    </ul>
+    <p class="schul-links">📋 <b>Für den Unterricht:</b> <a href="https://mibaso.de/schule/#fauna-rallye">Einsatz, Zeitbedarf und Kerncurriculum auf mibaso.de/schule</a></p><!--sl-->
+    <div class="knopfreihe"><button type="button" class="btn hell" id="loeschen">Alles löschen: Spielstand, Album, Ehrentafel und Sterne</button></div>
+  </div></details>`;
+}
+function unterseite(titel, inhalt, zurueckZumSpiel) {
+  app.innerHTML = `<div class="subkopf"><div class="in"><button class="zurueck" id="zur">‹ ${zurueckZumSpiel ? 'Zurück zum Spiel' : 'Zum Start'}</button><span style="font-family:var(--serif);color:var(--blau)">${esc(titel)}</span></div></div><div class="huelle">${inhalt}<p class="fuss">Die Fauna-Rallye · bio.mibaso.de</p></div>`;
+  scrollTo(0, 0);
+  $('#zur').onclick = zurueckZumSpiel ? spielAnsicht : start;
+}
+function regeln() { unterseite('Spielregeln', regelnHTML()); }
+function regelnHTML() {
+  const R = (typ, inhalt, t, p) => `<div class="regel"><span class="feld ${typ}">${inhalt}</span><div><b>${t}</b><p>${p}</p></div></div>`;
+  return `<h2 style="margin-top:18px">So geht's</h2>
+    <p>Reihum wird gewürfelt und gezogen. Nach dem Würfeln leuchtet das Zielfeld auf, dann zieht die Figur Feld für Feld dorthin. Wer zuerst das <b>Versteck des Eichelhähers</b> erreicht und dort die Zielfrage richtig beantwortet, findet die Goldene Lupe und gewinnt.</p>
+    <div class="regeln">
+    ${R('frage', '?', 'Fragefeld', 'Du wählst: normale Frage (richtig 2 vor, falsch 1 zurück) oder Profi-Frage (richtig 4 vor, falsch 2 zurück). Profi-Fragen sind richtig schwer, zum Beispiel „Wer bin ich?“ mit nur zwei Hinweisen. Manchmal funkt Rudi mit einer Scherzfrage dazwischen.')}
+    ${R('ereignis', '!', 'Ereigniskarte', 'Eine Überraschung: Rückenwind, Platzregen, die diebische Elster, Freikarten, Steinschlag … Jede Karte verrät nebenbei etwas über Tiere.')}
+    ${R('spiel', '★', 'Minispiel', 'Blitzrunde, Sortier-Sprint, Wer bin ich?, Bilderrätsel oder Reihenfolge. Je besser, desto weiter geht es.')}
+    ${R('abk', '⤴', 'Abkürzung', 'Maulwurfsgang, Aufwind, Rutschbahn … Beantworte die Frage richtig, dann springst du dem grünen Pfeil nach.')}
+    ${R('falle', '⚠', 'Falle', 'Fuchs, Sperber, Katze, Glatteis … Nur die Rettungsfrage hilft, und die ist so schwer wie eine Profi-Frage. Sonst geht es dem roten Pfeil nach zurück.')}
+    ${R('nuss', '🌰', 'Nussfeld', 'Eine Nuss für dich. Mit Nüssen kaufst du Joker (Hälfte weg, Frag die Kinder) und spielst Streiche.')}
+    ${R('tor', '🐣', 'Rastplatz', 'Beginn eines Abschnitts. Hier bist du sicher: Hinter einen erreichten Rastplatz fällt niemand zurück.')}
+    </div>
+    <h2 style="margin-top:20px">Streiche 😜</h2><p>Bist du dran, darfst du vor dem Würfeln einen Streich spielen, einmal pro Zug. Tippe dazu unten neben dem Würfel auf 😜. Die Computer-Tiere machen das auch!</p>
+    <div class="regeln">
+    ${R('r-stein', STEIN, 'Stein in den Weg (1 Nuss)', 'Der Stein landet kurz vor der Figur. Wer darüberläuft, stolpert und bleibt dort liegen. Wildschwein Willi rollt Steine einfach weg. Wer fliegt oder eine Abkürzung nimmt, kommt drüber hinweg.')}
+    ${R('r-eichel', '🌰', 'Eichel werfen (2 Nüsse)', 'Erst kommt eine Frage. Ist sie richtig beantwortet, trifft die Eichel: 3 Felder zurück. Auf Rastplätzen ist man sicher.')}
+    </div>
+    <h2 style="margin-top:20px">Gedrängel</h2><p>Landest du auf einem Feld, auf dem schon jemand steht, schubst du ihn 2 Felder zurück. Auf Rastplätzen ist Platz für alle.</p>
+    <h2 style="margin-top:20px">Zwischenfälle 😄</h2><p>Ab und zu passiert etwas Unerwartetes: Rudi hat Schluckauf, Emil buddelt nach Nüssen, Elsa baut ihr Nest um … Das kann helfen oder aufhalten.</p>
+    <h2 style="margin-top:20px">Die Figuren</h2><div class="regeln">${FIGLISTE.map(f => `<div class="regel">${portrait(D.figuren[f], FIG[f].farbe)}<div><b>${esc(FIG[f].n)}: ${esc(FIG[f].kraft)}</b><p>${esc(FIG[f].kraftText)}</p></div></div>`).join('')}</div>
+    <h2 style="margin-top:20px">Freikarten 🎟️</h2><p>Manche Ereigniskarten schenken Freikarten. Mit einer Freikarte darfst du auf einem Fragefeld eine Frage überspringen, ohne Strafe. In einer Falle rettet sie dich sogar ganz ohne Frage. Nur bei der Zielfrage gilt sie nicht.</p>
+    <h2 style="margin-top:20px">Menü: Pause, neues Spiel, Ende</h2><p>Über ☰ Menü oben links kannst du jederzeit pausieren, ein neues Spiel beginnen oder das Spiel beenden. Ein angefangenes Spiel wird nach jedem Zug gesichert. Auf der Startseite geht es mit „Weiterspielen“ weiter, oder du beendest es dort.</p>
+    <h2 style="margin-top:20px">Sterne ⭐</h2><p>Platz 1 bringt 3 Sterne für die Ehrentafel, Platz 2 zwei, Platz 3 einen. In der <a href="../../spiele/">Spielecke</a> von Bio Mibaso gibt es außerdem Sterne für das Tier-Album und für richtig beantwortete Profi-Fragen.</p>`;
+}
+function album() {
+  const namen = Object.keys(ALBUM).sort((a, b) => a.localeCompare(b, 'de'));
+  const n = namen.filter(x => P.album[x]).length;
+  unterseite('Tier-Album', `<h2 style="margin-top:18px">Tier-Album: ${n} von ${namen.length}</h2><p class="klein">Ein Tier kommt ins Album, wenn du es bei „Wer bin ich?“ oder in einem Bilderrätsel richtig erkennst.</p>
+    <div class="album">${namen.map(x => `<div class="${P.album[x] ? '' : 'fehlt'}"><img src="${bild(ALBUM[x])}" alt="" loading="lazy">${P.album[x] ? esc(x) : '?'}</div>`).join('')}</div>`);
+}
+function tafel() {
+  const e = Object.entries(P.tafel).sort((a, b) => b[1].sterne - a[1].sterne);
+  unterseite('Ehrentafel', `<h2 style="margin-top:18px">Ehrentafel</h2><p class="klein">Platz 1 bringt 3 Sterne, Platz 2 zwei, Platz 3 einen. Gezählt werden Menschen, nicht die Computer-Tiere. In der <a href="../../spiele/">Spielecke</a> zählt die beste Platzierung.</p>
+    ${e.length ? `<table class="ehrentafel"><tr><th>Name</th><th>★</th><th>Siege</th><th>Spiele</th><th>Richtig</th></tr>${e.map(([k, v]) => `<tr><td>${esc(k)}</td><td><b>${v.sterne}</b></td><td>${v.siege}</td><td>${v.spiele}</td><td>${v.richtig}</td></tr>`).join('')}</table>` : '<p>Noch keine Einträge. Auf zur ersten Rallye!</p>'}`);
+}
+
+/* ---------- Tastatur ---------- */
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if ($('#menue')) { if (e.key === 'Escape') { const w = $('#m-nein') || $('#m-zurueck') || $('#m-weiter'); if (w) w.click(); } return; }
+  const eb = $('#ebene');
+  if (eb) {
+    if (e.key === 'Escape') { const b = $('#ebene #lieber, #ebene #abbrechen, #ebene #nein'); if (b) b.click(); return; }
+    const n = '123456'.indexOf(e.key); if (n >= 0) { const b = $$('#ebene .opt:not(:disabled), #ebene .modus button:not(:disabled), #ebene .zielknopf:not(:disabled)')[n]; if (b) b.click(); } return;
+  }
+  if ((e.key === ' ' || e.key === 'Enter') && $('#wuerfel') && !$('#wuerfel').disabled) { e.preventDefault(); $('#wuerfel').click(); }
+});
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (G && $('#brett')) zeichneBrett(); }, 150); });
+
+if (!D) app.innerHTML = '<div class="huelle"><p style="padding:40px 0">Die Aufgaben konnten nicht geladen werden.</p></div>';
+else { eckeAktualisieren(); sichern(); start(); }
+window.__rallye = { get G() { return G; }, P };
+// Nur für automatische Tests (Adresse mit #schnell)
+if (SCHNELL) window.__rallye.t = { stelleFrage, pools, ziehe, zeigeKarte, wirkung, ZWISCHENFAELLE, SPASS, KARTEN };
+}
+</script>
+<script data-goatcounter="https://mibaso.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../../assets/tafel.js?v=1" defer></script>
+</body>
+</html>
