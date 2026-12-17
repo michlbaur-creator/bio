@@ -394,6 +394,36 @@ html.tafel .titelbild{max-width:470px}
 #loeschen{font-size:14px;padding:9px 14px}
 #loeschen.sicher{background:var(--bad);color:#fff;box-shadow:none}
 footer.fuss div{margin:3px 0}
+
+/* Online mit Freunden */
+.online-box{background:#fff;border:2px solid var(--linie);border-radius:18px;padding:14px 16px;margin:16px 0}
+.online-box h2{margin:0 0 4px;font-size:20px}
+.online-box .knopfreihe{margin-top:10px}
+.raumcode{background:var(--gruen);color:#fff;border-radius:18px;padding:16px;margin:18px 0;text-align:center;display:grid;gap:6px}
+.raumcode small{font:14px var(--sans);color:var(--gruen-hell)}
+.raumcode b{font:700 clamp(30px,9vw,44px)/1.1 var(--sans);letter-spacing:.06em}
+.raumcode .klein{color:#e6edf5}
+.raumcode.warte{background:#5b6b80}
+.raumcode .on-teilen{justify-content:center;margin-top:6px}
+.raumcode .btn.hell{background:#fff;color:var(--gruen);text-decoration:none}
+.on-name{width:100%;font:18px var(--sans);padding:12px 14px;border:2px solid var(--linie);border-radius:14px;background:#fff;margin:4px 0 10px}
+.on-tiere{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.on-tier{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:3px solid var(--linie);border-radius:16px;padding:8px 4px;font:600 15px var(--sans);color:inherit}
+.on-tier .portrait{width:54px;height:54px}
+.on-tier.an{border-color:var(--fc);box-shadow:0 0 0 4px color-mix(in srgb,var(--fc) 25%,transparent)}
+.on-tier:disabled{opacity:.35}
+.on-liste{display:grid;gap:8px;margin:8px 0}
+.on-zeile{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--linie);border-radius:14px;padding:6px 10px}
+.on-zeile .portrait{width:44px;height:44px;flex:none}
+.on-zeile .portrait.leer{display:grid;place-items:center;background:#eee;border-radius:50%;font:700 20px var(--sans);color:#999}
+.on-zeile > div{flex:1;min-width:0}
+.on-zeile b{display:block;font:600 16px var(--sans)}
+.on-zeile small{font:14px var(--sans);color:var(--leise)}
+.on-raus{background:none;border:0;font-size:18px;color:var(--leise);padding:6px 10px}
+.on-status{background:#fff6dc;border:2px solid #e8b04f;border-radius:14px;padding:10px 14px;font:15px var(--sans)}
+.on-pille{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:80;background:#2F4F3E;color:#fff;border-radius:999px;padding:8px 16px;font:600 15px var(--sans);box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:92vw;text-align:center;pointer-events:none}
+.on-band{position:fixed;left:0;right:0;top:0;z-index:85;background:#c0392b;color:#fff;text-align:center;padding:8px 12px;font:600 15px var(--sans)}
+.gedrueckt{opacity:.55;transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -411,7 +441,7 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const bild = n => '../images/rallye/' + n + '.webp';
 const app = $('#app');
 const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SCHNELL = location.hash === '#schnell';
+const SCHNELL = location.hash.includes('schnell');
 
 /* ---------- Speicher ---------- */
 const KEY = 'mibaso.flora.rallye';
@@ -423,6 +453,7 @@ function sichern() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch
 /* ---------- Töne (nur erzeugt, keine Dateien) ---------- */
 let ac = null;
 function ton(art) {
+  onEreignis({ t: 'ton', art });
   if (!P.einst.ton || SCHNELL) return;
   try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();
@@ -667,6 +698,7 @@ function toast(html) { const box = $('#toast'), t = document.createElement('div'
 function sag(text) { const p = $('#rudi-text'); if (!p) return; p.innerHTML = text; p.classList.remove('neu'); void p.offsetWidth; p.classList.add('neu'); }
 function log(text) { G.log.push(text.replace(/<[^>]+>/g, '')); if (G.log.length > 80) G.log.shift(); }
 function konfetti() {
+  onEreignis({ t: 'konfetti' });
   if (ruhig || SCHNELL) return;
   const k = document.createElement('div'); k.className = 'konfetti';
   const farben = ['#C28A3A', '#2f6a45', '#7fbf4a', '#e8b04f', '#d65a8a', '#f2c12e'];
@@ -804,7 +836,7 @@ function folge(k, sanft = true) {
 /* ---------- Spielzustand ---------- */
 let G = null;
 function neuesSpiel(teilnehmer, zonen) {
-  G = { v: 1, zonen, felder: baueStrecke(zonen), spieler: teilnehmer.map(t => ({ fig: t.fig, name: t.name || FIG[t.fig].kurz, mensch: t.mensch, pos: 0, strahlen: t.fig === 'ecki' ? 3 : 1, frei: 0, amsel: {}, aus: 0, ausGrund: '', schild: 0, doppelt: 0, nochmal: 0, verkehrt: 0,
+  G = { v: 1, zonen, felder: baueStrecke(zonen), spieler: teilnehmer.map(t => ({ fig: t.fig, name: t.name || FIG[t.fig].kurz, mensch: t.mensch, ...(t.geraet ? { geraet: t.geraet } : {}), pos: 0, strahlen: t.fig === 'ecki' ? 3 : 1, frei: 0, amsel: {}, aus: 0, ausGrund: '', schild: 0, doppelt: 0, nochmal: 0, verkehrt: 0,
     st: { r: 0, f: 0, profi: 0, falle: 0, flucht: 0, abk: 0, zurueck: 0, schubs: 0, strahlen: 0, ereignis: 0, streich: 0, treffer: 0, gestolpert: 0 } })),
     dran: 0, runde: 1, stapel: [], benutzt: {}, gesehen: {}, log: [], fertig: false, fuehrer: null, ki: P.einst.ki, steine: {}, zw: [], zwRunde: 0, rf: {}, wetter: 'heiter', wetterRunde: 1 };
   spielSichern();
@@ -812,10 +844,11 @@ function neuesSpiel(teilnehmer, zonen) {
 const ZIEL = () => G.felder.length - 1;
 const torVon = p => p >= ZIEL() ? ZIEL() - PRO_ZONE : p - (p % PRO_ZONE);
 const zoneVon = p => G.felder[Math.min(p, ZIEL())].zone;
+const gleicheTeilnehmer = g => g.spieler.map(s => ({ fig: s.fig, name: s.name, mensch: s.mensch, geraet: s.geraet }));
 function spielSichern() { P.spiel = JSON.parse(JSON.stringify(G)); sichern(); }
 // Ältere Spielstände um neue Felder ergänzen
 function normalisiere() {
-  G.steine = G.steine || {}; G.zw = G.zw || []; G.rf = G.rf || {}; G.wetter = WETTER[G.wetter] ? G.wetter : 'heiter'; G.wetterRunde = G.wetterRunde || G.runde;
+  G.steine = G.steine || {}; G.zw = G.zw || []; G.rf = G.rf || {}; delete G.akteur; G.wetter = WETTER[G.wetter] ? G.wetter : 'heiter'; G.wetterRunde = G.wetterRunde || G.runde;
   G.spieler.forEach(s => { s.st = Object.assign({ streich: 0, treffer: 0, gestolpert: 0, anhalter: 0 }, s.st); s.verkehrt = s.verkehrt || 0; s.ausGrund = s.ausGrund || ''; s.amsel = s.amsel || {}; });
 }
 
@@ -835,7 +868,7 @@ function spielAnsicht() {
 function status() {
   if (!G) return;
   const lz = $('#leiste'); lz.dataset.n = G.spieler.length;
-  lz.innerHTML = G.spieler.map((sp, k) => `<div class="schip${k === G.dran ? ' dran' : ''}" style="--fc:${FIG[sp.fig].farbe}" title="${esc(sp.name)}: Feld ${sp.pos}, ${strahlText(sp.strahlen)}">${figPortrait(sp)}<span class="voll">${esc(sp.name)}<small>Feld ${sp.pos} · ☀️ ${sp.strahlen}${sp.frei ? ' · 🎟️ ' + sp.frei : ''}</small></span><span class="knapp" aria-hidden="true"><b>${sp.pos}</b><small>☀️${sp.strahlen}${sp.frei ? ' 🎟️' + sp.frei : ''}</small></span></div>`).join('');
+  lz.innerHTML = G.spieler.map((sp, k) => `<div class="schip${k === G.dran ? ' dran' : ''}" style="--fc:${FIG[sp.fig].farbe}" title="${esc(sp.name)}: Feld ${sp.pos}, ${strahlText(sp.strahlen)}">${figPortrait(sp)}<span class="voll">${esc(sp.name)}${sp.weg ? ' 📵' : ''}<small>Feld ${sp.pos} · ☀️ ${sp.strahlen}${sp.frei ? ' · 🎟️ ' + sp.frei : ''}</small></span><span class="knapp" aria-hidden="true"><b>${sp.pos}</b><small>☀️${sp.strahlen}${sp.frei ? ' 🎟️' + sp.frei : ''}</small></span></div>`).join('');
   const sp = G.spieler[G.dran];
   $('#wer').innerHTML = `${figPortrait(sp)}<div style="min-width:0"><b>${esc(sp.name)}${sp.mensch ? '' : ' 🤖'}</b><small>☀️ ${sp.strahlen}${sp.frei ? ` · 🎟️ ${sp.frei} Freikarten` : ''}${sp.schild ? ' · 🌿 Schutz' : ''}${sp.doppelt ? ' · ×2' : ''}${sp.verkehrt ? ' · 🙃' : ''}</small></div>`;
   const wb = $('#wetter'); if (wb) { const W = WETTER[G.wetter]; wb.innerHTML = `${W.em}<small>${esc(W.kurz)}</small>`; wb.title = W.n + ': ' + W.t; }
@@ -1091,6 +1124,7 @@ async function wirfEichel(sp, o, gratis, weit = 3) {
 }
 function eichelFliegt(o, daneben) {
   const b = $('#brett'), p = LAY && LAY.pos[Math.min(o.pos, ZIEL())];
+  onEreignis({ t: 'eichel', k: G.spieler.indexOf(o), daneben: !!daneben });
   if (!b || !p || SCHNELL) return warte(10);
   const e = document.createElement('div'); e.className = 'eichelflug'; e.innerHTML = ZAPFEN;
   e.style.left = Math.round(p.x + (daneben ? LAY.fd * .8 : 0)) + 'px'; e.style.top = Math.round(p.y - LAY.fd * (daneben ? 0 : .25)) + 'px';
@@ -1380,7 +1414,13 @@ async function zwischenfall(sp) {
   await zeigeKarte(k, sp.mensch || wen.mensch, true);
   await wirkung(wen, k);
 }
+// Wer von einer Karte betroffen ist, tippt bei ihren Fragen selbst (wichtig im Online-Spiel)
 async function wirkung(sp, k) {
+  const vor = G.akteur, i = G.spieler.indexOf(sp);
+  if (i !== G.dran) G.akteur = i;
+  try { return await wirkungKern(sp, k); } finally { if (G) { if (vor == null) delete G.akteur; else G.akteur = vor; } }
+}
+async function wirkungKern(sp, k) {
   const e = k.e, alle = G.spieler, andere = alle.filter(o => o !== sp);
   if (e.zurueck) await zurueck(sp, e.zurueck, k.titel);
   if (e.vor) await vor(sp, (k.wind && sp.fig === 'paula') ? e.vor * 2 : e.vor, k.titel, { fliegt: !!(k.wind || k.ueber) });
@@ -1683,9 +1723,11 @@ async function siegerehrung() {
   <div class="knopfreihe"><button class="btn honig gross" id="nochmal">Noch eine Runde</button><button class="btn hell" id="start">Zum Start</button></div>
   <p class="fuss">Sterne zählen für die Ehrentafel und für die <a href="../../spiele/">Spielecke</a>. Pflanzen, die ihr richtig erkannt habt, kommen ins Herbarium.</p></div>`;
   scrollTo(0, 0);
-  $('#nochmal').onclick = () => { neuesSpiel(G.spieler.map(s => ({ fig: s.fig, name: s.name, mensch: s.mensch })), G.zonen); spielAnsicht(); };
-  $('#start').onclick = start;
+  $('#nochmal').onclick = () => { neuesSpiel(gleicheTeilnehmer(G), G.zonen); spielAnsicht(); };
+  $('#start').onclick = zumStart;
 }
+
+const zumStart = () => { if (ON && ON.rolle === 'host') lobbyHost(); else start(); };
 
 /* ---------- Spiel vorzeitig beenden: Zwischenstand ohne Sterne ---------- */
 function spielEnde() {
@@ -1700,8 +1742,8 @@ function spielEnde() {
   <div class="knopfreihe"><button class="btn honig gross" id="nochmal">Gleiche Samen, neues Spiel</button><button class="btn hell" id="start">Zum Start</button></div>
   <p class="fuss">Die Flora-Rallye · bio.mibaso.de</p></div>`;
   scrollTo(0, 0);
-  $('#nochmal').onclick = () => { neuesSpiel(g.spieler.map(s => ({ fig: s.fig, name: s.name, mensch: s.mensch })), g.zonen); spielAnsicht(); };
-  $('#start').onclick = start;
+  $('#nochmal').onclick = () => { neuesSpiel(gleicheTeilnehmer(g), g.zonen); spielAnsicht(); };
+  $('#start').onclick = zumStart;
 }
 
 /* ---------- Menü im Spiel: eigene Ebene, das Spiel pausiert ---------- */
@@ -1723,22 +1765,23 @@ function spielMenue() {
       <button class="zeile" id="m-weiter">▶️ Weiterspielen</button>
       <button class="zeile" id="m-neu">🎲 Neues Spiel</button>
       <button class="zeile" id="m-ende">🏁 Spiel beenden</button>
-      <button class="zeile" id="m-pause">⏸️ Später weiterspielen (Spiel wird gesichert)</button>
+      ${ON && ON.rolle === 'host' ? '' : '<button class="zeile" id="m-pause">⏸️ Später weiterspielen (Spiel wird gesichert)</button>'}
       <button class="zeile" id="m-regeln">📜 Spielregeln</button>
       <button class="zeile" id="m-ton">${P.einst.ton ? '🔊 Ton ist an' : '🔇 Ton ist aus'}</button>
       <button class="zeile" id="m-tempo">${P.einst.tempo === 'flott' ? '🐇 Tempo: flott' : '🐢 Tempo: gemütlich'}</button>
+      ${ON && ON.rolle === 'host' ? `<p class="klein" style="margin-top:12px">🌐 Online im Raum <b>${esc(ON.code)}</b> · ${G.spieler.filter(istOnlineSitz).map(s => esc(s.name) + (ON.netz.verbunden(s.geraet) ? ' ✓' : ' 📵')).join(', ') || 'keine Gäste'}</p>` : ''}
       <h3 style="margin-top:16px;font-size:18px">Was bisher geschah</h3><ul class="verlauf">${verlauf.map(t => `<li>${esc(t)}</li>`).join('') || '<li>Noch nichts.</li>'}</ul></div>`);
     $('#m-weiter').onclick = zu;
     $('#m-neu').onclick = () => {
       frage('Neues Spiel?', 'Das laufende Spiel wird beendet und nicht gewertet.', `<button class="zeile" id="m-gleich">🔁 Gleiche Samen, neues Brett</button><button class="zeile" id="m-wahl">🙂 Mitspieler neu wählen</button>`);
-      $('#m-gleich').onclick = () => { const g = G; m.remove(); neuerLauf(); neuesSpiel(g.spieler.map(s => ({ fig: s.fig, name: s.name, mensch: s.mensch })), g.zonen); spielAnsicht(); };
-      $('#m-wahl').onclick = () => { m.remove(); neuerLauf(); P.spiel = null; sichern(); start(); };
+      $('#m-gleich').onclick = () => { const g = G; m.remove(); neuerLauf(); neuesSpiel(gleicheTeilnehmer(g), g.zonen); spielAnsicht(); };
+      $('#m-wahl').onclick = () => { m.remove(); neuerLauf(); P.spiel = null; sichern(); zumStart(); };
     };
     $('#m-ende').onclick = () => {
       frage('Spiel beenden?', 'Das Spiel wird nicht gesichert, und es gibt keine Sterne. Du siehst danach noch den Zwischenstand.', `<button class="zeile" id="m-ja">🏁 Ja, Spiel beenden</button>`);
       $('#m-ja').onclick = () => { m.remove(); spielEnde(); };
     };
-    $('#m-pause').onclick = () => { m.remove(); neuerLauf(); start(); toast('Gesichert! Mit „Weiterspielen“ geht es später genau hier weiter.'); };
+    if ($('#m-pause')) $('#m-pause').onclick = () => { m.remove(); neuerLauf(); start(); toast('Gesichert! Mit „Weiterspielen“ geht es später genau hier weiter.'); };
     $('#m-regeln').onclick = () => {
       m.innerHTML = karte(`<div class="karte-inhalt">${regelnHTML()}<div class="weiterleiste"><button class="btn" id="m-zurueck">‹ Zurück zum Menü</button></div></div>`);
       m.scrollTop = 0; $('#m-zurueck').onclick = male;
@@ -1834,6 +1877,7 @@ function szeneAn(w) {
 }
 
 function start() {
+  if (ON) onBeenden();
   neuerLauf(); schliesseEbene(); G = null;
   const w = P.wahl || { teil: { paula: 'mensch', ecki: 'ki', klara: 'ki' }, namen: {}, zonen: ZONEN_REIHE.slice() };
   P.wahl = w;
@@ -1846,6 +1890,7 @@ function start() {
     <div class="huelle">
     ${gesp ? `<div class="fortsetzen">${portrait(D.figuren[gesp.spieler[gesp.dran].fig], FIG[gesp.spieler[gesp.dran].fig].farbe)}<div class="fort-text"><b style="font-family:var(--sans)">Angefangenes Spiel</b><br><span class="klein">${gesp.spieler.map(s => esc(s.name)).join(', ')} · Runde ${gesp.runde}</span></div><div class="fort-knoepfe"><button class="btn honig" id="weiterspielen">▶ Weiterspielen</button><button class="btn hell${sicher ? ' sicher' : ''}" id="beenden">${sicher ? 'Wirklich beenden?' : 'Spiel beenden'}</button></div></div>` : ''}
     ${szeneHtml(w)}<p class="szene-tipp">👆 Tipp einen Samen an, dann stellt er sich vor. Oma Eiche auch!</p>
+    <section class="online-box"><h2>🌐 Online mit Freunden</h2><p class="klein">Jeder spielt auf seinem eigenen Handy, Tablet oder Computer, auch an verschiedenen Orten. Einer eröffnet das Spiel und schickt den anderen einen Link.</p><div class="knopfreihe"><button class="btn honig" id="on-host">🏠 Spiel eröffnen</button><button class="btn hell" id="on-gast">📱 Mitspielen mit Code</button></div></section>
     <div class="hinweis-box">🌳 <b>Oma Eiche Edeltraud:</b> Der alte Buchen-Opa ist im Sturm umgefallen. Jetzt ist auf der Lichtung ein Platz an der Sonne frei! Wer zuerst dort ankommt und meine Zielfrage richtig beantwortet, darf keimen. Unterwegs warten Fragen aus Pflanzenpass und Waldpass, Wetter, Ereigniskarten, Fallen, Abkürzungen und Minispiele.</div>
     <section class="abschnitt"><h2>Wer spielt mit?</h2><p class="klein">Zwei bis vier Samen. Jeder kann von einem Menschen oder vom Computer gespielt werden. Mehrere Menschen spielen abwechselnd an diesem Gerät.</p>
     <div class="figuren">${FIGLISTE.map(f => { const F = FIG[f], s = w.teil[f] || ''; return `<div class="fwahl${s ? ' an' : ''}" data-karte="${f}" style="--fc:${F.farbe}">${portrait(D.figuren[f], F.farbe)}<div><b>${esc(F.n)}</b><small><span class="kraft">${esc(F.kraft)}:</span> ${esc(F.kraftText)}</small></div>
@@ -1884,12 +1929,14 @@ function start() {
       spielAnsicht();
     };
     if (gesp) {
-      $('#weiterspielen').onclick = () => { G = gesp; spielAnsicht(); };
+      $('#weiterspielen').onclick = () => { G = gesp; if (G.spieler.some(istOnlineSitz)) onEroeffnen(P.online.raum || '', gesp); else spielAnsicht(); };
       $('#beenden').onclick = () => {
         if (!sicher) { sicher = true; male(); $('#beenden').focus(); return; }
         P.spiel = null; sichern(); gesp = null; sicher = false; male(); toast('Das angefangene Spiel ist beendet.');
       };
     }
+    $('#on-host').onclick = () => onEroeffnen('');
+    $('#on-gast').onclick = () => onBeitreten('');
     $('#regeln').onclick = () => regeln(false);
     $('#album').onclick = album;
     $('#tafel').onclick = tafel;
@@ -1969,9 +2016,475 @@ function tafel() {
     ${e.length ? `<table class="ehrentafel"><tr><th>Name</th><th>★</th><th>Siege</th><th>Spiele</th><th>Richtig</th></tr>${e.map(([k, v]) => `<tr><td>${esc(k)}</td><td><b>${v.sterne}</b></td><td>${v.siege}</td><td>${v.spiele}</td><td>${v.richtig}</td></tr>`).join('')}</table>` : '<p>Noch keine Einträge. Auf zum ersten Wettrennen!</p>'}`);
 }
 
+/* ---------- Online mit Freunden: Raumcode, jeder auf seinem Gerät ---------- */
+// Der Gastgeber führt das Spiel wie immer. Seine Geräte-Ansicht wird an die Gäste gespiegelt,
+// Klicks der Gäste kommen zurück und werden beim Gastgeber ausgeführt.
+const ON_SPIEL = 'flora';
+let ON = null; // { rolle: 'host' | 'gast', netz, code, phase: 'lobby' | 'spiel', ... }
+P.online = P.online || { name: '', fig: '' };
+let onLaden = null;
+function ladeOnline() {
+  if (window.RallyeOnline && window.Peer) return Promise.resolve(true);
+  if (onLaden) return onLaden;
+  const lade = src => new Promise((ok, nein) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = nein; document.head.appendChild(s); });
+  onLaden = lade('../../assets/peerjs.min.js?v=1').then(() => lade('../../assets/rallye-online.js?v=1')).then(() => true).catch(() => { onLaden = null; return false; });
+  return onLaden;
+}
+const onLink = code => location.href.split('#')[0] + '#raum=' + code;
+const raumAusAdresse = () => { const m = /raum=([A-Za-z0-9-]+)/.exec(location.hash); return m ? m[1] : ''; };
+const istOnlineSitz = sp => !!(sp && sp.mensch && sp.geraet && sp.geraet !== 'host');
+const akteur = () => G ? G.spieler[G.akteur != null ? G.akteur : G.dran] : null;
+function onHinweis(text, dauer = 2600) {
+  let h = $('#on-pille'); if (!h) { h = document.createElement('div'); h.id = 'on-pille'; h.className = 'on-pille'; document.body.appendChild(h); }
+  h.innerHTML = text; h.hidden = false; clearTimeout(h._uhr); if (dauer) h._uhr = setTimeout(() => { h.hidden = true; }, dauer);
+}
+function onBand(text) {
+  let b = $('#on-band');
+  if (!text) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('div'); b.id = 'on-band'; b.className = 'on-band'; document.body.appendChild(b); }
+  b.innerHTML = text;
+}
+function onBeenden(still) {
+  if (!ON) return;
+  const o = ON; ON = null;
+  try { if (o.rolle === 'host') o.netz.schliessen(); else o.netz.beenden(); } catch (e) {}
+  if (o.beobachter) o.beobachter.disconnect();
+  onBand(''); const p = $('#on-pille'); if (p) p.remove();
+  if (window.RallyeOnline) RallyeOnline.wachHalten(false);
+  if (!still && location.hash.includes('raum=')) history.replaceState(null, '', location.pathname + location.search);
+}
+function teilenKnoepfe(code) {
+  const text = `Spiel mit mir die Flora-Rallye! Öffne diesen Link und tippe auf „Mitspielen“ (Raumcode ${code}):`;
+  return `<div class="knopfreihe on-teilen">${navigator.share ? '<button class="btn honig" id="on-teilen">📤 Einladung senden</button>' : ''}
+    <a class="btn hell" id="on-wa" href="https://wa.me/?text=${encodeURIComponent(text + ' ' + onLink(code))}" target="_blank" rel="noopener">💬 Per WhatsApp</a>
+    <button class="btn hell" id="on-kopie">📋 Link kopieren</button></div>`;
+}
+function teilenAn(code) {
+  const text = `Spiel mit mir die Flora-Rallye! Öffne diesen Link und tippe auf „Mitspielen“ (Raumcode ${code}):`;
+  const t = $('#on-teilen'); if (t) t.onclick = () => navigator.share({ title: 'Die Flora-Rallye', text, url: onLink(code) }).catch(() => {});
+  const k = $('#on-kopie'); if (k) k.onclick = async () => {
+    try { await navigator.clipboard.writeText(onLink(code)); k.textContent = '✓ Kopiert'; }
+    catch (e) { prompt('Diesen Link an deine Freunde schicken:', onLink(code)); }
+  };
+}
+
+/* --- Gastgeber: Raum eröffnen --- */
+async function onEroeffnen(code, weiterMitSpiel) {
+  app.innerHTML = `<div class="huelle"><p style="padding:40px 0;text-align:center">🌐 Der Raum wird geöffnet …</p></div>`;
+  if (!await ladeOnline() || !RallyeOnline.verfuegbar()) { onFehlt(); return; }
+  onBeenden(true);
+  const lobby = { gaeste: [], ki: [] };
+  ON = { rolle: 'host', code: code || '', phase: 'lobby', lobby, netzOk: false };
+  const o = ON;
+  o.netz = RallyeOnline.gastgeber(ON_SPIEL, code, {
+    offen: c => { if (ON !== o) return; o.code = c; o.netzOk = true; P.online.raum = c; sichern(); if (o.phase === 'lobby') lobbyHost(); else onBand(''); },
+    status: s => { if (ON !== o) return; o.netzOk = false; if (o.phase === 'lobby') lobbyHost(); },
+    fehler: e => { if (ON !== o) return; console.warn('Online:', e && e.type); if (o.phase === 'lobby') lobbyHost(); },
+    verbunden: (id, m) => onHostHallo(id, m),
+    weg: id => onHostWeg(id),
+    nachricht: (id, m) => onHostNachricht(id, m)
+  });
+  RallyeOnline.wachHalten(true);
+  if (weiterMitSpiel) { G = weiterMitSpiel; onSpielLos(); }
+  else lobbyHost();
+}
+function lobbySpieler() {
+  const l = ON.lobby, liste = [];
+  if (P.online.fig) liste.push({ fig: P.online.fig, name: P.online.name || FIG[P.online.fig].kurz, wer: 'host' });
+  l.gaeste.forEach(g => liste.push({ fig: g.fig, name: g.name || 'Gast', wer: 'gast', id: g.id }));
+  l.ki.forEach(f => liste.push({ fig: f, name: FIG[f].kurz, wer: 'ki' }));
+  return liste;
+}
+const belegt = () => new Set(lobbySpieler().map(s => s.fig).filter(Boolean));
+function lobbySenden() {
+  if (!ON || ON.rolle !== 'host' || ON.phase !== 'lobby') return;
+  const w = P.wahl;
+  ON.netz.alle({ t: 'lobby', code: ON.code, host: P.online.name || 'Gastgeber', spieler: lobbySpieler(), zonen: w.zonen, ki: P.einst.ki });
+}
+function lobbyHost() {
+  if (!ON || ON.rolle !== 'host') return;
+  ON.phase = 'lobby'; G = null; neuerLauf(); schliesseEbene();
+  const w = P.wahl || (P.wahl = { teil: { emil: 'mensch', elsa: 'ki', hilde: 'ki' }, namen: {}, zonen: ZONEN_REIHE.slice() });
+  const l = ON.lobby, ich = P.online;
+  // Was nicht mehr passt, aufräumen
+  l.ki = l.ki.filter(f => f !== ich.fig && !l.gaeste.some(g => g.fig === f));
+  const spieler = lobbySpieler(), b = belegt();
+  const alleGewaehlt = l.gaeste.every(g => g.fig);
+  const ok = ON.netzOk && ich.fig && spieler.length >= 2 && spieler.length <= 4 && alleGewaehlt && w.zonen.length >= 1;
+  const min = Math.round(w.zonen.length * (2 + Math.max(2, spieler.length) * 1.1));
+  const code = ON.code;
+  app.innerHTML = `<header class="kopf"><div class="in">${KEIM}<div><h1>Online-Spiel</h1><p class="unter">Die Flora-Rallye mit Freunden</p></div></div></header>
+  <div class="huelle">
+  ${ON.netzOk ? `<div class="raumcode"><small>Euer Raumcode</small><b id="on-code">${esc(code)}</b><span class="klein">Schick deinen Freunden den Link. Sie öffnen ihn, geben ihren Namen ein und wählen einen Samen.</span>${teilenKnoepfe(code)}</div>`
+    : `<div class="raumcode warte"><b>⏳ Raum wird geöffnet …</b><span class="klein">Dauert es länger als eine halbe Minute, prüfe bitte die Internetverbindung.</span></div>`}
+  <section class="abschnitt"><h2>Du spielst</h2>
+    <input type="text" class="on-name" id="on-name" maxlength="16" value="${esc(ich.name || '')}" placeholder="Dein Name, z. B. Micha" aria-label="Dein Name">
+    <div class="on-tiere">${FIGLISTE.map(f => `<button data-ich="${f}" class="on-tier${ich.fig === f ? ' an' : ''}" style="--fc:${FIG[f].farbe}" ${b.has(f) && ich.fig !== f ? 'disabled' : ''} aria-pressed="${ich.fig === f}">${portrait(D.figuren[f], FIG[f].farbe)}<span>${esc(FIG[f].kurz)}</span></button>`).join('')}</div>
+    ${!ich.fig ? '<p class="klein" style="color:var(--bad)">Tippe auf deinen Samen.</p>' : ''}</section>
+  <section class="abschnitt"><h2>Mitspieler <span class="klein">(${spieler.length} von höchstens 4)</span></h2>
+    <div class="on-liste">${spieler.map(s => `<div class="on-zeile" style="--fc:${s.fig ? FIG[s.fig].farbe : '#999'}">${s.fig ? portrait(D.figuren[s.fig], FIG[s.fig].farbe) : '<span class="portrait leer">?</span>'}<div><b>${esc(s.name)}</b><small>${s.wer === 'host' ? 'Du, auf diesem Gerät' : s.wer === 'ki' ? '🤖 Computer' : s.fig ? '📱 auf eigenem Gerät' : '📱 wählt noch einen Samen …'}</small></div>${s.wer === 'gast' ? `<button class="on-raus" data-raus="${esc(s.id)}" title="Aus dem Raum nehmen">✕</button>` : s.wer === 'ki' ? `<button class="on-raus" data-kiweg="${s.fig}" title="Computer-Samen entfernen">✕</button>` : ''}</div>`).join('') || '<p class="klein">Noch niemand da.</p>'}</div>
+    ${l.gaeste.length ? '' : '<p class="klein">Sobald jemand den Link öffnet, erscheint er hier.</p>'}
+    ${spieler.length < 4 && FIGLISTE.some(f => !b.has(f)) ? `<p class="klein" style="margin-bottom:4px">Computer-Samen dazunehmen:</p><div class="chips">${FIGLISTE.filter(f => !b.has(f)).map(f => `<button data-ki-dazu="${f}">🤖 ${esc(FIG[f].kurz)}</button>`).join('')}</div>` : ''}</section>
+  <section class="abschnitt"><h2>Welche Strecke?</h2>
+    <div class="chips">${ZONEN_REIHE.map(z => `<button data-z="${z}" aria-pressed="${w.zonen.includes(z)}">${D.zonen[z].em} ${esc(D.zonen[z].name)}</button>`).join('')}</div>
+    <div class="chips"><button id="alle">Das ganze Jahr</button><button id="kurz">Kurze Runde (3 zufällige)</button></div>
+    <p class="klein">Etwa ${min} Minuten · ${w.zonen.length * PRO_ZONE + 1} Felder</p></section>
+  ${l.ki.length ? `<section class="abschnitt einstellung"><b>Wie schlau sind die Computer-Samen?</b>
+    <div class="chips">${[['gemuetlich', '🐌 Gemütlich'], ['normal', '🦔 Normal'], ['pfiffig', '🦊 Pfiffig']].map(([k, t]) => `<button data-ki="${k}" aria-pressed="${P.einst.ki === k}">${t}</button>`).join('')}</div></section>` : ''}
+  <div class="startknopf"><button class="btn honig gross" id="on-los" ${ok ? '' : 'disabled'}>🎲 Spiel starten</button>
+  ${!ok ? `<p class="klein" style="text-align:center">${!ON.netzOk ? 'Warte auf den Raum …' : !ich.fig ? 'Wähle zuerst deinen Samen.' : spieler.length < 2 ? 'Es braucht mindestens zwei Samen: Warte auf Freunde oder nimm einen Computer-Samen dazu.' : spieler.length > 4 ? 'Höchstens vier Samen.' : !alleGewaehlt ? 'Warte, bis alle einen Samen gewählt haben.' : ''}</p>` : ''}</div>
+  <div class="knopfreihe" style="justify-content:center"><button class="btn hell" id="on-zu">Raum schließen</button></div>
+  <p class="fuss">Die Geräte verbinden sich direkt miteinander. Es werden keine Namen gespeichert, und der Raum verschwindet, sobald du ihn schließt. Halte dieses Gerät während des Spiels wach und die Seite geöffnet: Hier läuft das Spiel.</p></div>`;
+  teilenAn(code);
+  $('#on-name').oninput = e => { ich.name = e.target.value.trim(); sichern(); clearTimeout(lobbyHost._n); lobbyHost._n = setTimeout(lobbySenden, 400); };
+  $$('[data-ich]').forEach(x => x.onclick = () => { ich.fig = ich.fig === x.dataset.ich ? '' : x.dataset.ich; sichern(); lobbyHost(); });
+  $$('[data-raus]').forEach(x => x.onclick = () => { const id = x.dataset.raus; l.gaeste = l.gaeste.filter(g => g.id !== id); ON.netz.an(id, { t: 'raus' }); lobbyHost(); });
+  $$('[data-kiweg]').forEach(x => x.onclick = () => { l.ki = l.ki.filter(f => f !== x.dataset.kiweg); lobbyHost(); });
+  $$('[data-ki-dazu]').forEach(x => x.onclick = () => { if (lobbySpieler().length < 4) l.ki.push(x.dataset.kiDazu); lobbyHost(); });
+  $$('[data-z]').forEach(x => x.onclick = () => { const z = x.dataset.z; w.zonen = w.zonen.includes(z) ? w.zonen.filter(y => y !== z) : ZONEN_REIHE.filter(y => y === z || w.zonen.includes(y)); sichern(); lobbyHost(); });
+  $('#alle').onclick = () => { w.zonen = ZONEN_REIHE.slice(); sichern(); lobbyHost(); };
+  $('#kurz').onclick = () => { const k = misch(ZONEN_REIHE).slice(0, 3); w.zonen = ZONEN_REIHE.filter(z => k.includes(z)); sichern(); lobbyHost(); };
+  $$('[data-ki]').forEach(x => x.onclick = () => { P.einst.ki = x.dataset.ki; sichern(); lobbyHost(); });
+  $('#on-zu').onclick = () => { onBeenden(); start(); };
+  $('#on-los').onclick = () => {
+    if ($('#on-los').disabled) return;
+    const liste = lobbySpieler().sort((a, b) => FIGLISTE.indexOf(a.fig) - FIGLISTE.indexOf(b.fig));
+    ton('karte');
+    neuesSpiel(liste.map(s => ({ fig: s.fig, name: s.name, mensch: s.wer !== 'ki', geraet: s.wer === 'gast' ? s.id : s.wer === 'host' ? 'host' : undefined })), w.zonen.slice());
+    onSpielLos();
+  };
+  lobbySenden();
+}
+function onSpielLos() {
+  ON.phase = 'spiel';
+  G.spieler.forEach(s => { if (istOnlineSitz(s)) s.weg = !ON.netz.verbunden(s.geraet); });
+  spielAnsicht();
+  ON.netz.alle({ t: 'los' });
+  spiegelStart();
+}
+function onHostHallo(id, m) {
+  if (!ON) return;
+  const name = String(m.name || '').slice(0, 16), fig = FIG[m.fig] ? m.fig : '';
+  if (ON.phase === 'lobby') {
+    const l = ON.lobby;
+    let g = l.gaeste.find(x => x.id === id);
+    if (!g) {
+      if (lobbySpieler().length >= 4) { ON.netz.an(id, { t: 'voll' }); return; }
+      g = { id, name, fig: '' }; l.gaeste.push(g);
+      toast(`📱 <b>${esc(name || 'Ein Gast')}</b> ist im Raum.`); ton('karte');
+    }
+    g.name = name || g.name;
+    if (fig && !belegt().has(fig)) g.fig = fig;
+    lobbyHost();
+  } else {
+    const sp = G && G.spieler.find(s => s.geraet === id);
+    if (sp) { sp.weg = false; toast(`📱 <b>${esc(sp.name)}</b> ist wieder verbunden.`); status(); }
+    ON.netz.an(id, { t: 'los' });
+    spiegelVoll(id);
+  }
+}
+function onHostWeg(id) {
+  if (!ON) return;
+  if (ON.phase === 'lobby') {
+    const l = ON.lobby, g = l.gaeste.find(x => x.id === id);
+    if (g) { l.gaeste = l.gaeste.filter(x => x.id !== id); toast(`${esc(g.name || 'Ein Gast')} hat den Raum verlassen.`); lobbyHost(); }
+  } else if (G) {
+    const sp = G.spieler.find(s => s.geraet === id);
+    if (sp) { sp.weg = true; status(); toast(`📵 <b>${esc(sp.name)}</b> hat gerade keine Verbindung. Bis ${esc(sp.name)} zurück ist, kannst du hier für ${esc(sp.name)} tippen.`); }
+  }
+}
+function onHostNachricht(id, m) {
+  if (!ON) return;
+  if (m.t === 'wahl' && ON.phase === 'lobby') {
+    const g = ON.lobby.gaeste.find(x => x.id === id); if (!g) return;
+    g.name = String(m.name || '').slice(0, 16);
+    const fig = FIG[m.fig] ? m.fig : '';
+    if (!fig) g.fig = '';
+    else if (fig === g.fig || !belegt().has(fig)) g.fig = fig;
+    lobbyHost();
+    return;
+  }
+  if (m.t === 'klick' && ON.phase === 'spiel' && G && !$('#menue')) {
+    const sp = akteur();
+    if (!sp || sp.geraet !== id) return;
+    const wurzel = m.wo === 'pult' ? $('.pult') : $('#ebene');
+    if (!wurzel) return;
+    const el = RallyeOnline.finde(wurzel, m.p, m.m);
+    if (el && !el.disabled) el.click();
+  }
+}
+// Darf hier (beim Gastgeber) jemand tippen? Nicht, wenn gerade ein Gast mit Verbindung dran ist.
+function hostDarf() {
+  const sp = akteur();
+  return !istOnlineSitz(sp) || !ON.netz.verbunden(sp.geraet);
+}
+
+/* --- Gastgeber: Spiegel an die Gäste --- */
+let spiegelLetzt = {}, spiegelUhr = null, spiegelZuletzt = 0;
+function spiegelStart() {
+  if (!ON || ON.rolle !== 'host') return;
+  spiegelLetzt = {};
+  if (!ON.beobachter) {
+    ON.beobachter = new MutationObserver(() => spiegelPlanen());
+    ON.beobachter.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+  }
+  spiegelPlanen();
+}
+function spiegelPlanen() {
+  if (!ON || ON.rolle !== 'host' || ON.phase !== 'spiel' || spiegelUhr) return;
+  const warten = Math.max(0, 90 - (Date.now() - spiegelZuletzt));
+  spiegelUhr = setTimeout(() => { spiegelUhr = null; spiegelZuletzt = Date.now(); spiegelSenden(); }, warten);
+}
+function spiegelTeile() {
+  const t = {}, brett = $('#brett');
+  t.ansicht = brett && G ? 'brett' : 'seite';
+  t.pause = $('#menue') ? '1' : '';
+  if (t.ansicht === 'brett') {
+    t.brett = JSON.stringify({ zonen: G.zonen, felder: G.felder });
+    t.lage = JSON.stringify({ spieler: G.spieler, dran: G.dran, runde: G.runde, steine: G.steine, wetter: G.wetter, akteur: G.akteur != null ? G.akteur : null, fertig: G.fertig });
+    const wk = $('#wuerfel'), st = $('#st');
+    t.pult = JSON.stringify({ rudi: ($('#rudi-text') || {}).innerHTML || '', wer: ($('#wer') || {}).innerHTML || '', st: st ? st.hidden : true, wk: wk ? wk.className : '', wd: wk ? wk.disabled : true, wi: wk ? wk.innerHTML : '', wt: ($('#wtext') || {}).textContent || '' });
+    const fx = { f: [], fig: [] };
+    $$('.feld.vorschau, .feld.blink, .feld.gelandet', brett).forEach(f => fx.f.push([f.id, ['vorschau', 'blink', 'gelandet'].filter(c => f.classList.contains(c)).join(' '), f.style.getPropertyValue('--vc')]));
+    $$('.figur', brett).forEach(f => { const c = ['springt', 'wackel'].filter(x => f.classList.contains(x)).join(' '); if (c) fx.fig.push([f.id, c]); });
+    t.fx = JSON.stringify(fx);
+  } else t.seite = app.innerHTML;
+  const e = $('#ebene'); t.ebene = e ? e.outerHTML : '';
+  t.toast = ($('#toast') || {}).innerHTML || '';
+  return t;
+}
+function spiegelSenden() {
+  if (!ON || ON.phase !== 'spiel') return;
+  const t = spiegelTeile(), neu = {};
+  let n = 0;
+  for (const k in t) if (spiegelLetzt[k] !== t[k]) { neu[k] = t[k]; n++; }
+  if (!n) return;
+  spiegelLetzt = t;
+  ON.netz.alle({ t: 'bild', teile: neu });
+}
+function spiegelVoll(id) { if (ON && ON.phase === 'spiel') ON.netz.an(id, { t: 'bild', teile: spiegelTeile(), voll: true }); }
+function onEreignis(m) { if (ON && ON.rolle === 'host' && ON.phase === 'spiel') ON.netz.alle(m); }
+
+/* --- Gast: mitspielen --- */
+async function onBeitreten(code) {
+  onBeenden(true);
+  ON = { rolle: 'gast', code: '', phase: 'lobby', lobby: null, status: '' };
+  lobbyGast(code || '');
+}
+function lobbyGast(codeVorschlag) {
+  if (!ON || ON.rolle !== 'gast') return;
+  G = null; neuerLauf(); schliesseEbene(); onBand('');
+  const ich = P.online, l = ON.lobby, verb = ON.netz && ON.netz.offen;
+  const st = { '': '', verbinde: '⏳ Verbinde mit dem Raum …', nichtda: '🔎 Kein offener Raum mit diesem Code gefunden. Stimmt der Code? Ist der Raum beim Gastgeber noch geöffnet? Ich versuche es weiter …', zaeh: '⏳ Die Verbindung braucht ungewöhnlich lange. Ich versuche es weiter …', netz: '📶 Keine Verbindung zum Internet-Vermittler. Ich versuche es weiter …', weg: '📶 Verbindung unterbrochen, ich verbinde neu …', voll: '😕 Das Spiel ist schon voll (vier Samen).', raus: 'Der Gastgeber hat dich aus dem Raum genommen.' }[ON.status] || '';
+  const b = new Set(l ? l.spieler.filter(s => !(s.wer === 'gast' && s.id === RallyeOnline.meineId())).map(s => s.fig) : []);
+  app.innerHTML = `<header class="kopf"><div class="in">${KEIM}<div><h1>Mitspielen</h1><p class="unter">Die Flora-Rallye mit Freunden</p></div></div></header>
+  <div class="huelle">
+  ${!ON.netz ? `<section class="abschnitt"><h2>Raumcode</h2><p class="klein">Den Code hat dir der Gastgeber geschickt, zum Beispiel HUMMEL-42.</p>
+    <input type="text" class="on-name" id="on-code" maxlength="20" value="${esc(codeVorschlag || '')}" placeholder="z. B. HUMMEL-42" autocapitalize="characters" aria-label="Raumcode"></section>` : `<div class="raumcode${verb ? '' : ' warte'}"><small>Raum</small><b>${esc(ON.code)}</b>${l ? `<span class="klein">Gastgeber: ${esc(l.host)}</span>` : ''}</div>`}
+  ${st ? `<p class="on-status">${st}</p>` : ''}
+  <section class="abschnitt"><h2>Dein Name</h2>
+    <input type="text" class="on-name" id="on-name" maxlength="16" value="${esc(ich.name || '')}" placeholder="Dein Name, z. B. Rita" aria-label="Dein Name"></section>
+  ${!ON.netz ? `<div class="startknopf"><button class="btn honig gross" id="on-rein">🚪 Beitreten</button></div>` : ''}
+  ${l ? `<section class="abschnitt"><h2>Dein Samen</h2>
+    <div class="on-tiere">${FIGLISTE.map(f => `<button data-ich="${f}" class="on-tier${ich.fig === f ? ' an' : ''}" style="--fc:${FIG[f].farbe}" ${b.has(f) ? 'disabled' : ''} aria-pressed="${ich.fig === f}">${portrait(D.figuren[f], FIG[f].farbe)}<span>${esc(FIG[f].kurz)}</span></button>`).join('')}</div>
+    ${ich.fig && FIG[ich.fig] ? `<p class="klein"><b>${esc(FIG[ich.fig].kraft)}:</b> ${esc(FIG[ich.fig].kraftText)}</p>` : '<p class="klein" style="color:var(--bad)">Tippe auf deinen Samen.</p>'}</section>
+  <section class="abschnitt"><h2>Im Raum</h2><div class="on-liste">${l.spieler.map(s => `<div class="on-zeile">${s.fig ? portrait(D.figuren[s.fig], FIG[s.fig].farbe) : '<span class="portrait leer">?</span>'}<div><b>${esc(s.name)}${s.wer === 'gast' && s.id === RallyeOnline.meineId() ? ' (du)' : ''}</b><small>${s.wer === 'host' ? '🏠 Gastgeber' : s.wer === 'ki' ? '🤖 Computer' : s.fig ? '📱 dabei' : '📱 wählt noch …'}</small></div></div>`).join('')}</div>
+    <p class="klein">Strecke: ${l.zonen.map(z => D.zonen[z].em + ' ' + esc(D.zonen[z].name)).join(', ')}</p></section>
+  <div class="hinweis-box">🌳 <b>Oma Eiche:</b> ${ich.fig ? `Fertig! Sobald ${esc(l.host)} auf „Spiel starten“ tippt, geht es los. Lass diese Seite offen.` : 'Such dir einen Samen aus. Dann wartest du, bis der Gastgeber das Spiel startet.'}</div>` : ''}
+  <div class="knopfreihe" style="justify-content:center"><button class="btn hell" id="on-zu">${ON.netz ? 'Raum verlassen' : '‹ Zurück'}</button></div>
+  <p class="fuss">Die Geräte verbinden sich direkt miteinander. Es wird nichts gespeichert außer deinem Namen auf diesem Gerät.</p></div>`;
+  const nameFeld = $('#on-name');
+  nameFeld.oninput = () => { ich.name = nameFeld.value.trim(); sichern(); clearTimeout(lobbyGast._n); lobbyGast._n = setTimeout(gastWahlSenden, 400); };
+  $$('[data-ich]').forEach(x => x.onclick = () => { ich.fig = ich.fig === x.dataset.ich ? '' : x.dataset.ich; sichern(); gastWahlSenden(); lobbyGast(); });
+  $('#on-zu').onclick = () => { onBeenden(); start(); };
+  const rein = $('#on-rein');
+  if (rein) {
+    const los = async () => {
+      const code = (window.RallyeOnline ? RallyeOnline.normCode : (s => s))($('#on-code').value);
+      if (!code) { $('#on-code').focus(); return; }
+      if (!ich.name) { nameFeld.focus(); onHinweis('Bitte gib deinen Namen ein.'); return; }
+      rein.disabled = true; rein.textContent = '⏳ Verbinde …';
+      if (!await ladeOnline() || !RallyeOnline.verfuegbar()) { onFehlt(); return; }
+      gastVerbinden(RallyeOnline.normCode(code));
+    };
+    rein.onclick = los;
+    $('#on-code').onkeydown = e => { if (e.key === 'Enter') los(); };
+    nameFeld.onkeydown = e => { if (e.key === 'Enter') los(); };
+    if (!codeVorschlag) $('#on-code').focus(); else if (!ich.name) nameFeld.focus();
+  }
+}
+function gastWahlSenden() { if (ON && ON.rolle === 'gast' && ON.netz) ON.netz.senden({ t: 'wahl', name: P.online.name, fig: P.online.fig }); }
+function gastVerbinden(code) {
+  const o = ON; o.code = code; o.status = 'verbinde';
+  history.replaceState(null, '', location.pathname + location.search + '#raum=' + code);
+  o.netz = RallyeOnline.gast(ON_SPIEL, code, () => ({ t: 'hallo', id: RallyeOnline.meineId(), name: P.online.name, fig: P.online.fig }), {
+    verbunden: () => { if (ON !== o) return; o.status = ''; if (o.phase === 'lobby') lobbyGast(); else onBand(''); },
+    status: s => {
+      if (ON !== o) return; o.status = s;
+      if (o.phase === 'lobby') lobbyGast();
+      else onBand(s === 'nichtda' || s === 'weg' ? '📶 Verbindung zum Gastgeber unterbrochen. Ich verbinde neu …' : '📶 Verbindung wackelt, ich versuche es weiter …');
+    },
+    ende: () => { if (ON !== o) return; onBeenden(); start(); toast('Der Gastgeber hat den Raum geschlossen. Danke fürs Mitspielen!'); },
+    nachricht: m => gastNachricht(o, m)
+  });
+  RallyeOnline.wachHalten(true);
+  lobbyGast();
+}
+function gastNachricht(o, m) {
+  if (ON !== o) return;
+  if (m.t === 'lobby') {
+    o.lobby = m;
+    const ich = m.spieler.find(s => s.wer === 'gast' && s.id === RallyeOnline.meineId());
+    if (ich && ich.fig !== P.online.fig && P.online.fig && m.spieler.some(s => s.fig === P.online.fig && s !== ich)) { P.online.fig = ich.fig || ''; sichern(); }
+    if (o.phase !== 'lobby') { o.phase = 'lobby'; gastSpielWeg(); }
+    lobbyGast(); return;
+  }
+  if (m.t === 'voll' || m.t === 'raus') { o.status = m.t; o.netz.beenden(); o.netz = null; o.lobby = null; lobbyGast(o.code); return; }
+  if (m.t === 'los') { if (o.phase !== 'spiel') { o.phase = 'spiel'; o.ansicht = ''; gastLetzt = {}; } return; }
+  if (m.t === 'bild') { if (o.phase !== 'spiel') { o.phase = 'spiel'; o.ansicht = ''; gastLetzt = {}; } gastBild(m.teile, m.voll); return; }
+  if (o.phase !== 'spiel') return;
+  if (m.t === 'ton') ton(m.art);
+  else if (m.t === 'konfetti') konfetti();
+  else if (m.t === 'eichel') gastEichel(m.k, m.daneben);
+}
+function gastSpielWeg() { const e = $('#ebene'); if (e) e.remove(); const t = $('#toast'); if (t) t.innerHTML = ''; onBand(''); }
+
+/* --- Gast: Spiegelbild zeigen --- */
+let gastLetzt = {};
+const meinSitz = () => { const id = RallyeOnline.meineId(); return G ? G.spieler.findIndex(s => s.geraet === id) : -1; };
+const meinZug = () => { const sp = akteur(); return !!(sp && sp.geraet === RallyeOnline.meineId()); };
+function gastSpielAnsicht() {
+  app.innerHTML = `<div class="spielkopf"><div class="in"><button class="menuknopf" id="menu" aria-label="Menü">☰<small>Menü</small></button><button class="wetter" id="wetter" aria-label="Wetter"></button><div class="spielerleiste" id="leiste"></div></div></div>
+  <div class="brett-huelle"><div class="brett" id="brett"></div><p class="fuss">Die Flora-Rallye · online im Raum ${esc(ON.code)} · Das Spiel läuft auf dem Gerät des Gastgebers.</p></div>
+  <div class="pult"><div class="in"><div class="rudi-zeile"><img class="oma" src="${bild('oma-eiche')}" alt="Oma Eiche"><p id="rudi-text"></p></div>
+    <div class="pult-unten"><div class="wer" id="wer"></div><button class="streich" id="st" data-w="streich" hidden title="Einen Streich spielen">😜<span>Streich</span></button><div class="rechts"><button class="wuerfel" id="wuerfel" aria-label="Würfeln" disabled>${'<i></i>'.repeat(9)}</button><span class="wuerfel-text" id="wtext">&nbsp;</span></div></div></div></div>`;
+  $('#menu').onclick = gastMenue;
+  $('#wetter').onclick = () => { const W = WETTER[G.wetter]; if (W) onHinweis(`${W.em} <b>${esc(W.n)}:</b> ${esc(W.t)}`, 4500); };
+  ON.ansicht = 'brett';
+}
+function gastBild(t, voll) {
+  const o = ON;
+  if (voll) gastLetzt = {};
+  Object.assign(gastLetzt, t);
+  const a = gastLetzt;
+  if (a.ansicht === 'brett') {
+    const neuAnsicht = o.ansicht !== 'brett';
+    if (neuAnsicht) { gastSpielAnsicht(); }
+    if (t.brett || t.lage || neuAnsicht) {
+      const alt = G ? G.spieler.map(s => s.pos) : null, altSteine = G ? JSON.stringify(G.steine) : '';
+      const neuesBrett = !G || t.brett || neuAnsicht;
+      G = Object.assign(G && !t.brett ? G : {}, JSON.parse(a.brett || '{}'), JSON.parse(a.lage || '{}'), { log: [] });
+      if (neuesBrett) zeichneBrett();
+      else {
+        status();
+        if (JSON.stringify(G.steine) !== altSteine) zeichneSteine();
+        if (alt) G.spieler.forEach((s, k) => { if (alt[k] !== s.pos) { hupf(k); folge(k); } });
+      }
+      status();
+      const ich = meinSitz();
+      if (ich >= 0 && G.akteur == null && G.dran === ich && o.letzterDran !== G.dran + '/' + G.runde) {
+        o.letzterDran = G.dran + '/' + G.runde;
+        if (navigator.vibrate) try { navigator.vibrate(120); } catch (e) {}
+      }
+    }
+    if (t.pult || t.lage || neuAnsicht) {
+      const p = JSON.parse(a.pult || '{}'), wk = $('#wuerfel'), st = $('#st'), rt = $('#rudi-text');
+      if (rt && rt.innerHTML !== p.rudi) { rt.innerHTML = p.rudi || ''; rt.classList.remove('neu'); void rt.offsetWidth; rt.classList.add('neu'); }
+      if (p.wer != null && $('#wer').innerHTML !== p.wer) $('#wer').innerHTML = p.wer;
+      const mein = meinZug();
+      if (st) st.hidden = p.st || !mein;
+      if (wk) { wk.className = (p.wk || 'wuerfel').replace(/\bbereit\b/, mein && !p.wd ? 'bereit' : ''); wk.disabled = !!p.wd || !mein; if (wk.innerHTML !== p.wi) wk.innerHTML = p.wi; }
+      const wt = $('#wtext'); if (wt) wt.textContent = !p.wd && !mein ? (akteur() ? akteur().name + ' …' : '') : p.wt;
+    }
+    if (t.fx || t.lage || neuAnsicht) {
+      const fx = JSON.parse(a.fx || '{"f":[],"fig":[]}');
+      $$('#brett .feld').forEach(f => { const e = fx.f.find(x => x[0] === f.id); ['vorschau', 'blink', 'gelandet'].forEach(c => f.classList.toggle(c, !!(e && e[1].split(' ').includes(c)))); if (e && e[2]) f.style.setProperty('--vc', e[2]); });
+      $$('#brett .figur').forEach(f => { const e = fx.fig.find(x => x[0] === f.id); ['springt', 'wackel'].forEach(c => f.classList.toggle(c, !!(e && e[1].split(' ').includes(c)))); });
+    }
+  } else if (t.seite != null || o.ansicht !== 'seite') {
+    o.ansicht = 'seite';
+    RallyeOnline.abgleich(app, a.seite || '');
+    // Knöpfe auf Ergebnisseiten gehören dem Gastgeber
+    $$('.knopfreihe', app).forEach(k => k.remove());
+    const h = $('.huelle', app);
+    if (h && !$('#on-ende', app)) h.insertAdjacentHTML('beforeend', `<div class="knopfreihe" id="on-ende" style="justify-content:center"><p class="klein" style="width:100%;text-align:center">Der Gastgeber entscheidet, ob ihr noch eine Runde spielt.</p><button class="btn hell" id="on-zu">Raum verlassen</button></div>`);
+    const z = $('#on-zu'); if (z) z.onclick = () => { onBeenden(); start(); };
+  }
+  if ('ebene' in t || voll) {
+    const alt = $('#ebene');
+    if (!a.ebene) { if (alt) alt.remove(); }
+    else {
+      const tpl = document.createElement('template'); tpl.innerHTML = a.ebene;
+      const neu = tpl.content.firstElementChild;
+      if (!alt) document.body.appendChild(neu); else RallyeOnline.abgleichKnoten(alt, neu);
+    }
+  }
+  if ('toast' in t || voll) { const tb = $('#toast'); if (tb) RallyeOnline.abgleich(tb, a.toast || ''); }
+  // Hinweise für den Gast
+  if (a.ansicht === 'brett' && G) {
+    const sp = akteur();
+    if (a.pause) onBand(`⏸️ Pause: Der Gastgeber hat das Menü geöffnet.`);
+    else if (o.netz && o.netz.offen) onBand('');
+    const pille = $('#on-pille');
+    if ($('#ebene') && sp && !meinZug()) onHinweis(`👀 ${esc(sp.name)} ist dran`, 0);
+    else if (pille) pille.hidden = true;
+  } else { const pille = $('#on-pille'); if (pille) pille.hidden = true; }
+}
+function gastEichel(k, daneben) {
+  const o = G && G.spieler[k], b = $('#brett'), p = o && LAY && LAY.pos[Math.min(o.pos, ZIEL())];
+  if (!b || !p || SCHNELL) return;
+  const e = document.createElement('div'); e.className = 'eichelflug'; e.innerHTML = ZAPFEN;
+  e.style.left = Math.round(p.x + (daneben ? LAY.fd * .8 : 0)) + 'px'; e.style.top = Math.round(p.y - LAY.fd * (daneben ? 0 : .25)) + 'px';
+  b.appendChild(e); setTimeout(() => e.remove(), 1500);
+}
+function gastMenue() {
+  if ($('#menue')) return;
+  const m = document.createElement('div'); m.className = 'ebene menue-ebene'; m.id = 'menue';
+  document.body.appendChild(m);
+  const zu = () => m.remove();
+  const male = sicher => {
+    m.innerHTML = `<div class="karte" role="dialog" aria-modal="true" aria-label="Menü">${kopfKarte('oma-eiche', 'var(--gruen)', 'Menü', 'Online im Raum ' + esc(ON.code), '')}<div class="karte-inhalt">
+      <button class="zeile" id="m-weiter">▶️ Weiterspielen</button>
+      <button class="zeile" id="m-ton">${P.einst.ton ? '🔊 Ton ist an' : '🔇 Ton ist aus'}</button>
+      ${sicher ? '<button class="zeile" id="m-ja">🚪 Ja, Raum verlassen</button><button class="zeile" id="m-nein">‹ Nein, weiterspielen</button>' : '<button class="zeile" id="m-raus">🚪 Raum verlassen</button>'}
+      <p class="klein" style="margin-top:12px">Das Spiel läuft beim Gastgeber. Verlässt du den Raum, kann er für dich weitertippen.</p></div></div>`;
+    $('#m-weiter').onclick = zu;
+    $('#m-ton').onclick = () => { P.einst.ton = !P.einst.ton; sichern(); if (P.einst.ton) ton('gut'); male(sicher); };
+    if (sicher) { $('#m-ja').onclick = () => { zu(); onBeenden(); start(); }; $('#m-nein').onclick = zu; }
+    else $('#m-raus').onclick = () => male(true);
+  };
+  male(false);
+}
+// Klicks beim Gast: abfangen und an den Gastgeber schicken. Beim Gastgeber: Gäste-Züge sperren.
+document.addEventListener('click', e => {
+  if (!ON || ON.phase !== 'spiel') return;
+  const wurzel = e.target.closest && e.target.closest('#ebene, .pult');
+  if (!wurzel) return;
+  const el = e.target.closest('button, [data-w]');
+  if (ON.rolle === 'host') {
+    if (!e.isTrusted || !el || hostDarf()) return;
+    e.preventDefault(); e.stopPropagation();
+    const sp = akteur(); onHinweis(`📱 ${esc(sp.name)} ist dran und tippt auf dem eigenen Gerät.`);
+    return;
+  }
+  e.preventDefault(); e.stopPropagation();
+  if (!el || el.disabled) return;
+  if (!meinZug()) { const sp = akteur(); if (sp) onHinweis(`👀 Gerade ist ${esc(sp.name)} dran.`); return; }
+  const wo = wurzel.id === 'ebene' ? 'ebene' : 'pult';
+  if (ON.netz.senden({ t: 'klick', wo, p: RallyeOnline.pfad(el, wurzel), m: RallyeOnline.merkmal(el) })) {
+    el.classList.add('gedrueckt'); setTimeout(() => el.classList.remove('gedrueckt'), 900);
+    if (el.id === 'wuerfel') { el.disabled = true; el.classList.remove('bereit'); }
+  } else onHinweis('📶 Gerade keine Verbindung. Gleich noch einmal tippen.');
+}, true);
+function onFehlt() {
+  app.innerHTML = `<div class="huelle"><div class="hinweis-box" style="margin-top:30px">🌳 <b>Oma Eiche:</b> Hier klappt das Online-Spiel leider nicht. Entweder fehlt gerade das Internet, oder der Browser ist zu alt. Probier es mit einem aktuellen Chrome, Safari, Firefox oder Edge.</div><div class="knopfreihe" style="justify-content:center"><button class="btn hell" id="on-zu">‹ Zum Start</button></div></div>`;
+  $('#on-zu').onclick = () => { onBeenden(); start(); };
+}
+
 /* ---------- Tastatur ---------- */
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
+  if (ON && ON.rolle === 'host' && ON.phase === 'spiel' && G && !$('#menue') && !hostDarf()) return;
   if ($('#menue')) { if (e.key === 'Escape') { const w = $('#m-nein') || $('#m-zurueck') || $('#m-weiter'); if (w) w.click(); } return; }
   const eb = $('#ebene');
   if (eb) {
@@ -1983,7 +2496,7 @@ document.addEventListener('keydown', e => {
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (G && $('#brett')) zeichneBrett(); }, 150); });
 
 if (!D) app.innerHTML = '<div class="huelle"><p style="padding:40px 0">Die Aufgaben konnten nicht geladen werden.</p></div>';
-else { eckeAktualisieren(); sichern(); start(); }
+else { eckeAktualisieren(); sichern(); if (raumAusAdresse()) onBeitreten(raumAusAdresse()); else start(); }
 window.__rallye = { get G() { return G; }, P };
 // Nur für automatische Tests (Adresse mit #schnell)
 if (SCHNELL) window.__rallye.t = { stelleFrage, pools, ziehe, zeigeKarte, wirkung, neuesWetter, reihenfolge, werBinIch, sortiersprint, bilderraetsel, ZWISCHENFAELLE, SPASS, KARTEN, WETTER, ALBUM, FAMILIEN, FIG };
