@@ -13,7 +13,7 @@
 :root{
   --gruen:#2F4F3E; --gruen-tief:#243d30; --gruen-mittel:#3A5F4A; --blau:#233D5C;
   --creme:#F7F3E8; --creme-tief:#EEE7D5; --tile:#FFFFFF;
-  --honig:#C28A3A; --honig-tief:#a9762c;
+  --honig:#C28A3A; --honig-tief:#a9762c; --mohn:#C8322B;
   --ink:#26312b; --ink-soft:#5d6b78; --linie:#d9d2c1; --ok:#2f6a45;
   --serif:Georgia,"Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -108,7 +108,29 @@ ul.clean{margin:0;padding-left:1.2em;display:grid;gap:5px}
   .ov .eingabe,.ov .knopfreihe,.ov .tipp{display:none!important}
   .urkunde{box-shadow:none;border-radius:0;width:297mm;height:210mm;aspect-ratio:auto}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Highlights (Dez. 2026): die beiden Rallyes oben, mit rotem Rahmen und „Neu!“-Stern */
+.hit-kopf{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mohn);margin-top:6px}
+.hit-kopf::before,.hit-kopf::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--mohn))}
+.hit-kopf::after{background:linear-gradient(90deg,var(--mohn),transparent)}
+.hits{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:6px}
+.hit{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--tile);border:3px solid var(--mohn);border-radius:18px;box-shadow:0 6px 22px rgba(200,50,43,.2);transition:transform .15s,box-shadow .15s}
+@media (hover:hover){.hit:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(200,50,43,.3)}}
+.hit .bild{display:block;aspect-ratio:2/1;border-radius:15px 15px 0 0;overflow:hidden;background:var(--hitfarbe)}
+.hit .bild img{display:block;width:100%;height:100%;object-fit:cover}
+.hit .tx{display:flex;flex-direction:column;gap:2px;padding:12px 16px 16px;flex:1}
+.hit .eyebrow{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mohn)}
+.hit .t{font-size:24px;line-height:1.15;color:var(--hitfarbe)}
+.hit .s{font-family:var(--sans);font-size:13.5px;color:var(--ink-soft);line-height:1.42}
+.hit .st{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-family:var(--sans);font-size:12.5px;margin:8px 0 12px;color:var(--ink-soft)}
+.hit .sterne{letter-spacing:1px}
+.hit .pass{border-radius:999px;padding:1px 8px;background:var(--creme-tief);font-size:11.5px}
+.hit .los{align-self:flex-start;margin-top:auto;font-family:var(--sans);font-size:15px;font-weight:700;color:#fff;background:var(--mohn);border-radius:999px;padding:8px 18px;box-shadow:0 2px 0 #8f1f19}
+.neu-stern{position:absolute;top:-17px;right:-13px;z-index:3;width:68px;height:68px;filter:drop-shadow(0 3px 4px rgba(90,20,15,.35));animation:neu-wackel 5s ease-in-out infinite;pointer-events:none}
+.neu-stern span,.neu-stern b{position:absolute;inset:0;clip-path:polygon(50.0% 0.0%,59.1% 10.0%,71.7% 5.0%,75.6% 17.9%,89.1% 18.8%,86.9% 32.2%,98.7% 38.9%,91.0% 50.0%,98.7% 61.1%,86.9% 67.8%,89.1% 81.2%,75.6% 82.1%,71.7% 95.0%,59.1% 90.0%,50.0% 100.0%,40.9% 90.0%,28.3% 95.0%,24.4% 82.1%,10.9% 81.2%,13.1% 67.8%,1.3% 61.1%,9.0% 50.0%,1.3% 38.9%,13.1% 32.2%,10.9% 18.8%,24.4% 17.9%,28.3% 5.0%,40.9% 10.0%)}
+.neu-stern span{background:#fff}
+.neu-stern b{inset:4px;background:radial-gradient(circle at 40% 35%,#e5483c,var(--mohn) 70%);display:grid;place-items:center;font-family:var(--sans);font-size:15px;font-weight:900;color:#fff;letter-spacing:.02em;transform:rotate(12deg)}
+@keyframes neu-wackel{0%,82%,100%{transform:rotate(0) scale(1)}86%{transform:rotate(-14deg) scale(1.14)}90%{transform:rotate(10deg) scale(1.08)}94%{transform:rotate(-4deg) scale(1.02)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.neu-stern{animation:none}}
 .ov .tipp{font-family:var(--sans);font-size:13.5px;color:#f3efe2;text-align:center;margin:0}
 /* Übersicht (A4 hoch) */
 .bogen{display:none;background:#fffdf6;border-radius:6px;aspect-ratio:1/1.414;width:100%;max-width:560px;margin:0 auto;container-type:inline-size;box-shadow:0 8px 30px rgba(0,0,0,.3);
@@ -185,8 +207,10 @@ const SPIELE = [
   { gruppe: "Rund ums Jahr", app: "fauna", em: "📅", t: "Durchs Jahr!", s: "Zwölf Monate als Kohlmeise, Rauchschwalbe oder Igel überstehen.", pass: "Lernspiel", href: "../fauna/interaktiv/durchs-jahr.html", key: "mibaso.fauna.durchsjahr", stufen: ["meise", "schwalbe", "igel"], namen: ["Kohlmeise", "Rauchschwalbe", "Igel"] },
   { gruppe: "Vögel", app: "fauna", em: "🪺", t: "Nestwerk", s: "Als Amsel, Rauchschwalbe oder Buchfink ein Nest nach Bauplan bauen.", pass: "Vogelpass", href: "../fauna/interaktiv/nestwerk.html", key: "mibaso.fauna.nestbau", stufen: ["amsel", "schwalbe", "buchfink"], namen: ["Amsel", "Rauchschwalbe", "Buchfink"] },
   { gruppe: "Haustiere", app: "fauna", em: "🐕", t: "Vom Wolf zum Hütehund", s: "Das Zuchtspiel: In sechs Würfen zum perfekten Hütehund.", pass: "Wild & zahm", href: "../fauna/interaktiv/zuchtspiel.html", key: "mibaso.fauna.zuchtspiel", stufen: ["hueten"], namen: ["Hütehund"] },
-  { gruppe: "Alle Fauna-Pässe", app: "fauna", em: "🏁", t: "Die Fauna-Rallye", s: "Das Würfelrennen durch alle sechs Fauna-Pässe: Fragen, Tierrätsel, Ereigniskarten und kleine Streiche.", pass: "Wiederholung", href: "../fauna/interaktiv/rallye.html", key: "mibaso.fauna.rallye", stufen: ["rennen", "tiere", "profi"], namen: ["Rennen", "Tier-Album", "Profi-Fragen"] },
-  { gruppe: "Alle Flora-Pässe", app: "flora", em: "🌱", t: "Die Flora-Rallye", s: "Das Wettrennen der Samen durch Pflanzenpass und Waldpass: Fragen, Pflanzenrätsel, Wetter und kleine Streiche.", pass: "Wiederholung", href: "../flora/interaktiv/rallye.html", key: "mibaso.flora.rallye", stufen: ["rennen", "herbar", "profi"], namen: ["Rennen", "Herbarium", "Profi-Fragen"] }
+  { gruppe: "Alle Fauna-Pässe", app: "fauna", em: "🏁", t: "Die Fauna-Rallye", s: "Das Würfelrennen durch alle sechs Fauna-Pässe: Fragen, Tierrätsel, Ereigniskarten und kleine Streiche.", pass: "Wiederholung", href: "../fauna/interaktiv/rallye.html", key: "mibaso.fauna.rallye", stufen: ["rennen", "tiere", "profi"], namen: ["Rennen", "Tier-Album", "Profi-Fragen"],
+    hit: { bild: "../fauna/images/banner/rallye-breit.webp", farbe: "#233D5C", eyebrow: "Würfelspiel · 2–4 Spieler", s: "Das große Rennen durch alle sechs Fauna-Pässe. Würfeln, raten, Streiche spielen: Wer erreicht zuerst Eichelhäher Ede?" } },
+  { gruppe: "Alle Flora-Pässe", app: "flora", em: "🌱", t: "Die Flora-Rallye", s: "Das Wettrennen der Samen durch Pflanzenpass und Waldpass: Fragen, Pflanzenrätsel, Wetter und kleine Streiche.", pass: "Wiederholung", href: "../flora/interaktiv/rallye.html", key: "mibaso.flora.rallye", stufen: ["rennen", "herbar", "profi"], namen: ["Rennen", "Herbarium", "Profi-Fragen"],
+    hit: { bild: "../flora/images/banner/rallye-breit.webp", farbe: "#2F4F3E", eyebrow: "Würfelspiel · 2–4 Spieler", s: "Das Wettrennen der Samen durch Pflanzenpass und Waldpass. Würfeln, raten, Streiche spielen: Wer keimt zuerst bei Oma Eiche?" } }
 ];
 const RAENGE = [
   { ab: 0,  em: "🌱", n: "Naturneuling",          txt: "Jeder Forscher fängt klein an." },
@@ -196,6 +220,9 @@ const RAENGE = [
   { ab: 50, em: "🦉", n: "Naturkenner",           txt: "Du weißt, wie die Natur zusammenhängt." },
   { ab: 70, em: "🏅", n: "Meister-Naturforscher", txt: "Fast alle Sterne – eine echte Meisterleistung!" }
 ];
+// Highlights (Spiele mit „hit“): stehen als große Karten oben. Ab NEU_BIS heißt der Stern „Tipp!“ statt „Neu!“.
+const NEU_BIS = "2027-04-01";
+const NEU_TEXT = Date.now() >= Date.parse(NEU_BIS + "T00:00:00") ? "Tipp!" : "Neu!";
 const $ = (s, el = document) => el.querySelector(s);
 function stand(sp) {
   let d = {}; try { d = JSON.parse(localStorage.getItem(sp.key) || "{}") || {}; } catch (e) {}
@@ -211,10 +238,17 @@ function gesamt() {
 const sterneHTML = (n, max) => Array.from({ length: max }, (x, k) => `<span class="${k < n ? "" : "leer"}">⭐</span>`).join("");
 function zeichne() {
   const G = gesamt(), R = RAENGE[G.r], N = RAENGE[G.r + 1];
-  const gruppen = [...new Set(SPIELE.map(s => s.gruppe))];
+  const gruppen = [...new Set(SPIELE.filter(s => !s.hit).map(s => s.gruppe))];
   $("#app").innerHTML = `
   <section>
     <p class="lead">Hier findest du alle Lernspiele von Bio Mibaso. Für jede Stufe gibt es bis zu drei Sterne – und alle Sterne zusammen bringen dich zum <b>Naturforscher-Diplom</b>. Deine Sterne bringen außerdem Extras in deinen <a href="../garten/">Naturgarten</a>.</p>
+    <h2 class="hit-kopf">${NEU_TEXT === "Neu!" ? "Neu · " : ""}Die großen Rallyes</h2>
+    <div class="hits">${SPIELE.map((s, i) => !s.hit ? "" : `
+      <a class="hit" href="${s.href}" style="--hitfarbe:${s.hit.farbe}"><span class="neu-stern" aria-hidden="true"><span></span><b>${NEU_TEXT}</b></span>
+        <span class="bild"><img src="${s.hit.bild}" alt="" width="720" height="360"></span>
+        <span class="tx"><span class="eyebrow">${s.hit.eyebrow}</span><span class="t">${s.t}</span><span class="s">${s.hit.s}</span>
+          <span class="st"><span class="sterne" aria-label="${G.st[i].sterne} von ${G.st[i].max} Sternen">${sterneHTML(G.st[i].sterne, G.st[i].max)}</span><span class="pass">${s.namen.join(" · ")}</span></span>
+          <span class="los">Jetzt spielen ›</span></span></a>`).join("")}</div>
     <div class="diplom">
       <div class="orden" aria-hidden="true">${R.em}</div>
       <div><span class="eyebrow">Dein Rang</span><div class="rang">${R.n}</div>
@@ -225,7 +259,7 @@ function zeichne() {
     </div>
     <div class="raenge" aria-label="Alle Ränge">${RAENGE.map((x, k) => `<span class="${k <= G.r ? "auf" : ""}">${x.em} ${x.n} · ab ${x.ab}</span>`).join("")}</div>
   </section>
-  ${gruppen.map(g => `<section><h2 class="gruppe">${g}</h2><div class="spiele">${SPIELE.map((s, i) => s.gruppe !== g ? "" : `
+  ${gruppen.map(g => `<section><h2 class="gruppe">${g}</h2><div class="spiele">${SPIELE.map((s, i) => s.gruppe !== g || s.hit ? "" : `
     <a class="spiel ${s.app}" href="${s.href}"><span class="em" aria-hidden="true">${s.em}</span>
       <span><span class="t">${s.t}</span><span class="s">${s.s}</span>
       <span class="st"><span class="sterne" aria-label="${G.st[i].sterne} von ${G.st[i].max} Sternen">${sterneHTML(G.st[i].sterne, G.st[i].max)}</span><span class="pass">${s.pass}</span></span></span></a>`).join("")}</div></section>`).join("")}
