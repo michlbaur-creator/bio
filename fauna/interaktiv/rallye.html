@@ -181,6 +181,15 @@ html.tafel .titelbild{max-width:470px}
 
 /* Karten-Ebene */
 #menue{z-index:55}
+.ebene.blitz{visibility:hidden}
+.menue-ebene .karte-inhalt h3.zug-titel{margin:18px 0 0;font-size:18px}
+.menue-ebene .karte-inhalt button.zeile.zug{align-items:flex-start}
+.menue-ebene .karte-inhalt button.zeile.zug .gr{font-size:22px;line-height:1.2}
+.menue-ebene .karte-inhalt button.zeile.zug small{display:block;font:400 14px/1.35 var(--sans);color:var(--leise);margin-top:3px}
+.menue-ebene .karte-inhalt button.zeile.zug .haken{margin-left:auto;flex:none;align-self:center;font:700 13px var(--sans);color:#fff;background:#2b7a4b;border-radius:99px;padding:4px 10px;visibility:hidden}
+.menue-ebene .karte-inhalt button.zeile.zug.an{border-color:#2b7a4b;background:#eef7f1}
+.menue-ebene .karte-inhalt button.zeile.zug.an .haken{visibility:visible}
+.ki-zeile small{font-weight:400;margin-left:4px}
 .ebene{position:fixed;inset:0;z-index:50;background:rgba(20,30,45,.55);display:flex;align-items:flex-end;justify-content:center;padding:10px;overflow-y:auto;animation:dunkel .2s ease}
 @media(min-width:640px){.ebene .karte{margin:auto}}
 @keyframes dunkel{from{background:rgba(20,30,45,0)}}
@@ -635,7 +644,12 @@ let PAUSE = null;
 function pausiere() { if (!PAUSE) { let r; const p = new Promise(x => { r = x; }); PAUSE = { p, r }; } }
 function pauseEnde() { if (PAUSE) { const r = PAUSE.r; PAUSE = null; r(); } }
 function neuerLauf() { L.an = false; pauseEnde(); offeneKarten.forEach(r => r()); offeneKarten.length = 0; L = { an: true }; }
-const tempo = ms => SCHNELL ? Math.min(ms, 15) : Math.round(ms * (P.einst.tempo === 'flott' ? .55 : 1));
+// Computerzüge (Menü): '' wie gewohnt, 'zuschauen' langsam und mit „Weiter“, 'flink' blitzschnell
+const zugArt = () => (G && G.spieler && G.spieler.some(s => !s.mensch) && P.einst.zug) || '';
+const kiDran = () => { const sp = akteur(); return !!(sp && !sp.mensch); };
+const blitz = () => zugArt() === 'flink' && kiDran();
+const zuschauen = () => zugArt() === 'zuschauen' && kiDran();
+const tempo = ms => SCHNELL ? Math.min(ms, 15) : blitz() ? Math.min(ms, 60) : Math.round(ms * (P.einst.tempo === 'flott' ? .55 : 1) * (zuschauen() ? 1.7 : 1));
 async function warte(ms) { const l = L; await new Promise(r => setTimeout(r, ms)); while (PAUSE && l.an) await PAUSE.p; if (!l.an) throw STOP; }
 function toast(html) { const box = $('#toast'), t = document.createElement('div'); t.className = 'toast'; t.innerHTML = html; box.appendChild(t); while (box.children.length > 2) box.firstChild.remove(); setTimeout(() => t.remove(), 3200); }
 function sag(text) { const p = $('#rudi-text'); if (!p) return; p.innerHTML = text; p.classList.remove('neu'); void p.offsetWidth; p.classList.add('neu'); }
@@ -656,6 +670,7 @@ function ebene(html, opts = {}) {
   schliesseEbene(); toastsWeg();
   const e = document.createElement('div'); e.className = 'ebene' + (opts.klasse ? ' ' + opts.klasse : ''); e.id = 'ebene';
   e.innerHTML = `<div class="karte" role="dialog" aria-modal="true" style="${opts.farbe ? '--kc:' + opts.farbe : ''}">${html}</div>`;
+  if (blitz()) { e.classList.add('blitz'); setTimeout(() => e.classList.remove('blitz'), 1500); }
   document.body.appendChild(e);
   return e;
 }
@@ -669,6 +684,9 @@ function warteAuf(sel, auto) {
     const abbruch = () => ende(null);
     offeneKarten.push(abbruch);
     $$(sel).forEach(b => b.addEventListener('click', () => ende(b.dataset.w || b.id || true), { once: true }));
+    // Beim Zuschauen wartet auch eine Computerkarte, bis jemand auf „Weiter“ tippt
+    if (auto && zugArt() === 'zuschauen') auto = 0;
+    if (!auto) { const e = $('#ebene'); if (e) e.classList.remove('blitz'); }
     if (auto) setTimeout(async () => { while (PAUSE && l.an) await PAUSE.p; ende('auto'); }, auto);
   });
 }
@@ -891,7 +909,7 @@ async function wuerfle(sp, nochmal) {
   const w = 1 + Math.floor(Math.random() * 6);
   knopf.classList.add('rollt');
   const t0 = Date.now();
-  while (Date.now() - t0 < (SCHNELL ? 0 : 650)) { zeigeWuerfel(1 + Math.floor(Math.random() * 6)); await warte(70); }
+  while (Date.now() - t0 < (SCHNELL || blitz() ? 0 : 650)) { zeigeWuerfel(1 + Math.floor(Math.random() * 6)); await warte(70); }
   knopf.classList.remove('rollt'); zeigeWuerfel(w); txt.textContent = 'Eine ' + w;
   await warte(tempo(500));
   return w;
@@ -949,7 +967,7 @@ async function springe(sp, ziel) {
   zeigeZiel(ziel, sp);
   if (el && !SCHNELL && !ruhig) el.classList.add('springt');
   sp.pos = ziel; setzeFiguren(); folge(k);
-  await warte(SCHNELL ? 10 : 950);
+  await warte(SCHNELL || blitz() ? 10 : 950);
   if (el) el.classList.remove('springt');
   zielWeg(); hupf(k); landung(sp); status();
 }
@@ -971,8 +989,8 @@ function fuehrungPruefen() {
 }
 
 /* ---------- Bewegung sichtbar machen ---------- */
-const schritt = () => SCHNELL ? 10 : P.einst.tempo === 'flott' ? 260 : 380;
-const rueckSchritt = () => SCHNELL ? 10 : P.einst.tempo === 'flott' ? 220 : 320;
+const schritt = () => SCHNELL ? 10 : blitz() ? 40 : P.einst.tempo === 'flott' ? 260 : 380;
+const rueckSchritt = () => SCHNELL ? 10 : blitz() ? 40 : P.einst.tempo === 'flott' ? 220 : 320;
 function zeigeZiel(i, sp) { zielWeg(); const f = $('#f' + i); if (!f) return; f.style.setProperty('--vc', FIG[sp.fig].farbe); f.classList.add('vorschau'); }
 function zielWeg() { $$('#brett .feld.vorschau').forEach(f => f.classList.remove('vorschau')); }
 function landung(sp) { const f = $('#f' + Math.min(sp.pos, ZIEL())); if (!f || SCHNELL) return; f.classList.remove('gelandet'); void f.offsetWidth; f.classList.add('gelandet'); setTimeout(() => f.classList.remove('gelandet'), 700); }
@@ -1189,7 +1207,7 @@ async function stelleFrage(sp, item, o) {
       ${sp.frei && !o.ohneFrei ? `<button id="j-frei">🎟️ ${o.falle ? 'Freikarte: gerettet' : 'Überspringen'} (${sp.frei})</button>` : ''}</div>` : '';
   const infoZeile = o.info ? esc(o.info) : o.plus ? `Richtig: ${o.plus} ${o.plus === 1 ? 'Feld' : 'Felder'} vor${o.minus ? ` · falsch: ${o.minus} zurück` : ''}` : '';
   ebene(`${kopfKarte(...o.kopf)}<div class="karte-inhalt">${ki ? `<p class="klein" style="margin:0 0 6px"><b>${esc(sp.name)}</b> ist dran${infoZeile ? ' · ' + infoZeile : ''}</p>` : infoZeile ? `<p class="klein" style="margin:0 0 6px">${infoZeile}</p>` : ''}
-    ${q.html}${optsHTML(q)}${jokerHTML}${ki ? `<div class="ki-zeile">${esc(sp.name)} überlegt <span class="punkte"><i></i><i></i><i></i></span></div>` : ''}<div id="rueck"></div></div>`, { farbe: o.kopf[1] });
+    ${q.html}${optsHTML(q)}${jokerHTML}${ki ? `<div class="ki-zeile">${esc(sp.name)} überlegt <span class="punkte"><i></i><i></i><i></i></span>${zuschauen() ? '<small>Rate mit: Was ist richtig?</small>' : ''}</div>` : ''}<div id="rueck"></div></div>`, { farbe: o.kopf[1] });
   const knoepfe = () => $$('#ebene .opt');
   let wahl = null;
   if (mensch) {
@@ -1277,7 +1295,7 @@ async function zeigeKarte(k, mensch, zw) {
   $('#weiter').disabled = true;
   ton('karte');
   await warte(tempo(500)); $('#ekarte').classList.add('offen');
-  await warte(SCHNELL ? 10 : 650);
+  await warte(SCHNELL || blitz() ? 10 : 650);
   $('#weiter').disabled = false;
   await warteAuf('#weiter', mensch ? 0 : tempo(4200));
   schliesseEbene();
@@ -1646,6 +1664,10 @@ function spielMenue() {
       <button class="zeile" id="m-regeln">📜 Spielregeln</button>
       <button class="zeile" id="m-ton">${P.einst.ton ? '🔊 Ton ist an' : '🔇 Ton ist aus'}</button>
       <button class="zeile" id="m-tempo">${P.einst.tempo === 'flott' ? '🐇 Tempo: flott' : '🐢 Tempo: gemütlich'}</button>
+      ${G.spieler.some(s => !s.mensch) ? `<h3 class="zug-titel">Computerzüge</h3>
+      <button class="zeile zug${P.einst.zug === 'zuschauen' ? ' an' : ''}" id="m-zuschauen" aria-pressed="${P.einst.zug === 'zuschauen'}"><span class="gr">🐢</span><span>Dem Computer zuschauen<small>Der Computer zieht langsam, zeigt seine Frage samt Antwort und wartet, bis du auf „Weiter“ tippst.</small></span><span class="haken">✓ an</span></button>
+      <button class="zeile zug${P.einst.zug === 'flink' ? ' an' : ''}" id="m-flink" aria-pressed="${P.einst.zug === 'flink'}"><span class="gr">⏩</span><span>Computerzüge überspringen<small>Die Computer ziehen blitzschnell, du siehst nur, wo sie landen.</small></span><span class="haken">✓ an</span></button>
+      <p class="klein" style="margin:6px 0 0">Noch einmal antippen schaltet den Knopf wieder aus. Dann läuft alles wie gewohnt.</p>` : ''}
       ${ON && ON.rolle === 'host' ? `<p class="klein" style="margin-top:12px">🌐 Online im Raum <b>${esc(ON.code)}</b> · ${G.spieler.filter(istOnlineSitz).map(s => esc(s.name) + (ON.netz.verbunden(s.geraet) ? ' ✓' : ' 📵')).join(', ') || 'keine Gäste'}</p>` : ''}
       <h3 style="margin-top:16px;font-size:18px">Was bisher geschah</h3><ul class="verlauf">${verlauf.map(t => `<li>${esc(t)}</li>`).join('') || '<li>Noch nichts.</li>'}</ul></div>`);
     $('#m-weiter').onclick = zu;
@@ -1665,6 +1687,7 @@ function spielMenue() {
     };
     $('#m-ton').onclick = () => { P.einst.ton = !P.einst.ton; sichern(); male(); };
     $('#m-tempo').onclick = () => { P.einst.tempo = P.einst.tempo === 'flott' ? 'ruhig' : 'flott'; sichern(); male(); };
+    [['#m-zuschauen', 'zuschauen'], ['#m-flink', 'flink']].forEach(([id, art]) => { const b = $(id); if (b) b.onclick = () => { P.einst.zug = P.einst.zug === art ? '' : art; sichern(); male(); const n = $(id); if (n) n.focus({ preventScroll: true }); }; });
     $('#m-weiter').focus({ preventScroll: true });
   };
   male();
@@ -2068,11 +2091,12 @@ function onHostNachricht(id, m) {
   }
   if (m.t === 'klick' && ON.phase === 'spiel' && G && !$('#menue')) {
     const sp = akteur();
-    if (!sp || sp.geraet !== id) return;
+    const offen = !!(sp && !sp.mensch && zugArt() === 'zuschauen' && m.wo === 'ebene');
+    if (!sp || (sp.geraet !== id && !offen)) return;
     const wurzel = m.wo === 'pult' ? $('.pult') : $('#ebene');
     if (!wurzel) return;
     const el = RallyeOnline.finde(wurzel, m.p, m.m);
-    if (el && !el.disabled) el.click();
+    if (el && !el.disabled && (sp.geraet === id || el.id === 'weiter')) el.click();
   }
 }
 // Darf hier (beim Gastgeber) jemand tippen? Nicht, wenn gerade ein Gast mit Verbindung dran ist.
@@ -2103,7 +2127,7 @@ function spiegelTeile() {
   t.pause = $('#menue') ? '1' : '';
   if (t.ansicht === 'brett') {
     t.brett = JSON.stringify({ zonen: G.zonen, felder: G.felder });
-    t.lage = JSON.stringify({ spieler: G.spieler, dran: G.dran, runde: G.runde, steine: G.steine, akteur: G.akteur != null ? G.akteur : null, fertig: G.fertig });
+    t.lage = JSON.stringify({ spieler: G.spieler, dran: G.dran, runde: G.runde, steine: G.steine, akteur: G.akteur != null ? G.akteur : null, fertig: G.fertig, zug: zugArt() });
     const wk = $('#wuerfel'), st = $('#st');
     t.pult = JSON.stringify({ rudi: ($('#rudi-text') || {}).innerHTML || '', wer: ($('#wer') || {}).innerHTML || '', st: st ? st.hidden : true, wk: wk ? wk.className : '', wd: wk ? wk.disabled : true, wi: wk ? wk.innerHTML : '', wt: ($('#wtext') || {}).textContent || '' });
     const fx = { f: [], fig: [] };
@@ -2287,7 +2311,7 @@ function gastBild(t, voll) {
     if (a.pause) onBand(`⏸️ Pause: Der Gastgeber hat das Menü geöffnet.`);
     else if (o.netz && o.netz.offen) onBand('');
     const pille = $('#on-pille');
-    if ($('#ebene') && sp && !meinZug()) onHinweis(`👀 ${esc(sp.name)} ist dran`, 0);
+    if ($('#ebene') && sp && !meinZug()) onHinweis(`👀 ${esc(sp.name)} ist dran${G.zug === 'zuschauen' && !sp.mensch ? ' · „Weiter“ darf jeder tippen' : ''}`, 0);
     else if (pille) pille.hidden = true;
   } else { const pille = $('#on-pille'); if (pille) pille.hidden = true; }
 }
@@ -2330,7 +2354,8 @@ document.addEventListener('click', e => {
   }
   e.preventDefault(); e.stopPropagation();
   if (!el || el.disabled) return;
-  if (!meinZug()) { const sp = akteur(); if (sp) onHinweis(`👀 Gerade ist ${esc(sp.name)} dran.`); return; }
+  const weiterFrei = el.id === 'weiter' && wurzel.id === 'ebene' && G && G.zug === 'zuschauen' && akteur() && !akteur().mensch;
+  if (!meinZug() && !weiterFrei) { const sp = akteur(); if (sp) onHinweis(`👀 Gerade ist ${esc(sp.name)} dran.`); return; }
   const wo = wurzel.id === 'ebene' ? 'ebene' : 'pult';
   if (ON.netz.senden({ t: 'klick', wo, p: RallyeOnline.pfad(el, wurzel), m: RallyeOnline.merkmal(el) })) {
     el.classList.add('gedrueckt'); setTimeout(() => el.classList.remove('gedrueckt'), 900);
