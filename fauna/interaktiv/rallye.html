@@ -323,9 +323,17 @@ html.tafel .titelbild{max-width:470px}
 /* Streiche, Steine, Zielvorschau, Zwischenfälle */
 .spielkopf .menuknopf{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;width:52px;height:46px;padding:0;color:var(--blau)}
 .spielkopf .menuknopf small{font:700 10px var(--sans);margin-top:3px}
+/* Menüknopf: ganz rechts, gut sichtbar, auch auf Handys mit Kerbe oder runden Ecken erreichbar */
+.spielkopf{padding-top:env(safe-area-inset-top)}
+.spielkopf .in{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+.spielkopf .menuknopf{order:9;width:58px;height:50px;background:#C8322B;color:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(200,50,43,.45);touch-action:manipulation;animation:menupuls 1.8s ease-out 3}
+.spielkopf .menuknopf small{font-size:11px;color:#fff}
+.spielkopf .menuknopf:active{transform:scale(.95)}
+@keyframes menupuls{0%{box-shadow:0 2px 8px rgba(200,50,43,.45),0 0 0 0 rgba(200,50,43,.55)}70%{box-shadow:0 2px 8px rgba(200,50,43,.45),0 0 0 12px rgba(200,50,43,0)}100%{box-shadow:0 2px 8px rgba(200,50,43,.45),0 0 0 0 rgba(200,50,43,0)}}
+@media(prefers-reduced-motion:reduce){.spielkopf .menuknopf{animation:none}}
 .streich{border:0;border-radius:14px;background:#fff8e6;box-shadow:0 3px 0 var(--honig-tief),0 0 0 3px var(--honig);width:60px;height:60px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;line-height:1;padding:0}
 .streich span{font:700 11px var(--sans);color:var(--honig-tief);margin-top:3px}
-@media(max-width:380px){.spielkopf .menuknopf{width:44px}.spielerleiste[data-n="4"] .schip .portrait{width:30px;height:30px}.spielerleiste[data-n="4"] .schip{padding:2px 6px 2px 2px;gap:4px}}
+@media(max-width:380px){.spielkopf .menuknopf{width:50px}.spielerleiste[data-n="4"] .schip .portrait{width:30px;height:30px}.spielerleiste[data-n="4"] .schip{padding:2px 6px 2px 2px;gap:4px}}
 .streich[hidden]{display:none}
 .stein{position:absolute;z-index:4;width:var(--ss,28px);height:var(--ss,28px);margin:calc(var(--ss,28px)/-2) 0 0 calc(var(--ss,28px)/-2);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
 .stein svg{width:100%;height:100%;display:block}
