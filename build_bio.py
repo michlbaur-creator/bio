@@ -56,7 +56,11 @@ REPOS = [
      # Reihenfolge der Kacheln = Jahreslauf: Wiese → Vögel → Zugvögel → Winter → Futterhaus,
      # danach Wild & zahm, „Durchs Jahr!“ als Klammer, die Fauna-Rallye (Würfelspiel zu allen sechs Pässen)
      # und die Spielecke. Ganz oben der Naturgarten; darüber als Highlight („hit“) die Fauna-Rallye.
-     "reihenfolge": ["garten", "pass", "pass4", "pass6", "pass2", "pass5", "pass3", "pass7", "pass8", "spiele"],
+     "reihenfolge": ["klein", "garten", "pass", "pass4", "pass6", "pass2", "pass5", "pass3", "pass7", "pass8", "spiele"],
+     # Die kleine Rallye (Dez. 2026) steht direkt unter der großen: für Kinder, die noch nicht gut lesen.
+     "klein": {"href": "interaktiv/rallye-klein.html", "img": "images/banner/rallye-klein.jpg",
+               "eyebrow": "Würfelspiel · für Jüngere", "titel": "Die kleine Fauna-Rallye",
+               "sub": "Große Bilder, einfache Fragen, alles wird vorgelesen. Für Kinder, die noch nicht gut lesen können."},
      "pass": {"href": "interaktiv/wiesenpass.html", "img": "images/banner/wiese.jpg",
               "eyebrow": "Dein Wiesenpass · Klasse 5–8", "titel": "Expedition Wiese",
               "sub": "Die Tiere der Wiese in 7 Stationen, zusammen ca. 70 Min. Sammle Blätter und lass deine Wiese wachsen."},
@@ -196,7 +200,7 @@ def _icon(fn):
 # Kopiert, aber nicht auf der Startseite gelistet (z.B. der Pass als Footer-Ziel)
 # kopiert, aber nicht als eigene Kachel gelistet (bestaeubung-animiert wird als iframe
 # in „Bestäubung" eingebunden – Datei muss vorhanden sein, Kachel entfällt).
-SKIP_LISTING = {"tafel.html", "garten.html", "wiesenpass.html", "winterpass.html", "haustierpass.html", "vogelpass.html", "futterhauspass.html", "zugvogelpass.html", "durchs-jahr.html", "faehrtenleser.html", "zuchtspiel.html", "sammelflug.html", "kalte-kost.html", "nestwerk.html", "pollenpost.html", "haehersaat.html", "lichtrennen.html", "falterspiel.html", "libellenspiel.html", "sammelpass.html", "bestaeubung-animiert.html", "rallye.html"}
+SKIP_LISTING = {"rallye-klein.html", "tafel.html", "garten.html", "wiesenpass.html", "winterpass.html", "haustierpass.html", "vogelpass.html", "futterhauspass.html", "zugvogelpass.html", "durchs-jahr.html", "faehrtenleser.html", "zuchtspiel.html", "sammelflug.html", "kalte-kost.html", "nestwerk.html", "pollenpost.html", "haehersaat.html", "lichtrennen.html", "falterspiel.html", "libellenspiel.html", "sammelpass.html", "bestaeubung-animiert.html", "rallye.html"}
 # Ganz aus bio ausschließen (nicht kopieren, nicht listen): Staunen-Häppchen,
 # Quizze/Tests und Ordnen-/Zuordnungs-Spiele — bio zeigt nur die echten Lernpfade.
 # Einträge ohne Repo-Präfix gelten für beide; mit Präfix nur für ein Repo.
@@ -245,7 +249,7 @@ NATIVE_LIST = {
 # beim Kopieren zu überspringen: die Expeditions-Pfade + der Forscherpass selbst
 NATIVE_SKIP = {
     "flora": set(NATIVE_LIST["flora"]) | {"pollenpost.html", "haehersaat.html", "lichtrennen.html", "rallye.html"},
-    "fauna": set(NATIVE_LIST["fauna"]) | {"garten.html", "wiesenpass.html", "winterpass.html", "haustierpass.html", "vogelpass.html", "futterhauspass.html", "zugvogelpass.html", "durchs-jahr.html", "faehrtenleser.html", "zuchtspiel.html", "sammelflug.html", "kalte-kost.html", "nestwerk.html", "falterspiel.html", "libellenspiel.html", "rallye.html"},
+    "fauna": set(NATIVE_LIST["fauna"]) | {"garten.html", "wiesenpass.html", "winterpass.html", "haustierpass.html", "vogelpass.html", "futterhauspass.html", "zugvogelpass.html", "durchs-jahr.html", "faehrtenleser.html", "zuchtspiel.html", "sammelflug.html", "kalte-kost.html", "nestwerk.html", "falterspiel.html", "libellenspiel.html", "rallye.html", "rallye-klein.html"},
 }
 
 # Stimmige Reihenfolge je Repo (nicht gelistete kommen alphabetisch danach).

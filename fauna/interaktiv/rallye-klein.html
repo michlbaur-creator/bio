@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Die kleine Fauna-Rallye · Bio Mibaso</title>
+<meta name="description" content="Würfelspiel mit Tieren für jüngere Kinder: große Bilder, alles wird vorgelesen, Lesen ist nicht nötig. Ein bis vier Kinder an einem Gerät, ohne Anmeldung.">
+<meta name="theme-color" content="#233D5C">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{
+  --blau:#233D5C;--blau-tief:#1a2f47;--creme:#F7F3E8;--papier:#FFFDF8;
+  --honig:#C28A3A;--honig-tief:#a9762c;--gruen:#2f8a4f;--gruen-tief:#226a3b;--rot:#C8322B;
+  --text:#22303f;--leise:#5d6b78;--linie:#d9cfb8;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --oben:env(safe-area-inset-top,0px);--unten:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--text);font:18px/1.4 var(--sans);min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%;-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:4px solid var(--honig);outline-offset:3px}
+[hidden]{display:none!important}
+.rund{width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:28px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.18);flex:none}
+.rund:active{transform:scale(.94)}
+
+/* Startseite */
+.kopf{background:linear-gradient(160deg,var(--blau-tief),#2e5277);color:#fff;padding:calc(10px + var(--oben)) 14px 12px}
+.kopf .in{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.kopf a{color:#fff;text-decoration:none;font:600 16px var(--sans);padding:8px 4px;white-space:nowrap}
+.kopf h1{margin:0;flex:1;font:normal clamp(22px,5.6vw,34px)/1.15 var(--serif)}
+.huelle{max-width:820px;margin:0 auto;padding:0 12px}
+.buehne{position:relative;margin-top:12px;border-radius:24px;overflow:hidden;background:#a7d84c url(../images/garten/grund.jpg) center 70%/cover;padding:clamp(70px,20vw,170px) 10px 16px}
+.buehne .tiere{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tierwahl{position:relative;aspect-ratio:1;border-radius:24px;background:rgba(255,255,255,.82);border:6px solid transparent;display:grid;place-items:center;transition:transform .15s,background .15s}
+.tierwahl img{width:88%;height:88%;object-fit:contain;min-height:0}
+.tierwahl[aria-pressed="true"]{background:#fff;border-color:var(--fc);transform:scale(1.03)}
+.tierwahl[aria-pressed="true"]::after{content:"✓";position:absolute;right:-4px;top:-4px;width:38px;height:38px;border-radius:50%;background:var(--gruen);color:#fff;font:700 24px/38px var(--sans);text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+@media(min-width:700px){.buehne .tiere{grid-template-columns:repeat(6,1fr)}.buehne{padding-top:210px}}
+.leiste{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.stufe{display:flex;gap:10px}
+.stufe button{width:104px;border-radius:20px;background:#fff;border:4px solid var(--linie);padding:8px 4px;text-align:center;font:600 15px/1.2 var(--sans);color:var(--leise)}
+.stufe button .em{display:block;font-size:38px;line-height:1.15}
+.stufe button[aria-pressed="true"]{border-color:var(--gruen);background:#eaf6ee;color:var(--gruen-tief)}
+.los{width:112px;height:112px;border-radius:50%;background:var(--gruen);box-shadow:0 6px 0 var(--gruen-tief),0 8px 18px rgba(0,0,0,.25);display:grid;place-items:center}
+.los svg{width:54px;margin-left:8px}
+.los:active{transform:translateY(4px);box-shadow:0 2px 0 var(--gruen-tief)}
+.los:disabled{background:#b9c4bb;box-shadow:0 6px 0 #98a49b;cursor:default}
+.los:not(:disabled){animation:puls 1.5s ease-in-out infinite}
+@keyframes puls{50%{transform:scale(1.07)}}
+.neben{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.neben button{background:#fff;border:3px solid var(--linie);border-radius:18px;padding:10px 16px;font:600 17px var(--sans);display:flex;gap:10px;align-items:center;color:var(--blau)}
+.neben .em{font-size:28px;line-height:1}
+.neben button.weiter{border-color:var(--honig);background:#fff8e6}
+details.gross{margin:26px 0 0;background:#fff;border:1px solid var(--linie);border-radius:16px;font-size:16px}
+details.gross summary{padding:13px 16px;cursor:pointer;font-weight:600;color:var(--blau)}
+details.gross>div{padding:0 16px 16px}
+details.gross li{margin:5px 0}
+details.gross a{color:var(--blau)}
+.wegknopf{border:2px solid var(--linie);border-radius:12px;padding:9px 14px;font-size:15px}
+.wegknopf.sicher{background:var(--rot);border-color:var(--rot);color:#fff}
+.fuss{font-size:13px;color:var(--leise);text-align:center;margin:22px 0 calc(26px + var(--unten))}
+.fuss a{color:inherit}
+
+/* Spiel */
+.spiel{height:100vh;height:100dvh;display:flex;flex-direction:column;background:linear-gradient(#bfe6f7,#d9f0c0 24%,#a9d765)}
+.spiel .oben{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(8px + var(--oben)) max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left))}
+.spiel .oben .rund{width:52px;height:52px;font-size:25px}
+.reihe{display:flex;gap:6px;flex:1;justify-content:center}
+.reihe span{width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid #fff;display:grid;place-items:center;opacity:.6;transition:.2s}
+.reihe span.dran{border-color:var(--fc);opacity:1;transform:scale(1.15)}
+.reihe img{width:82%;height:82%;object-fit:contain}
+.brettraum{flex:1;min-height:0;position:relative;overflow:hidden}
+.brett{position:absolute}
+.brett svg.weg{position:absolute;inset:0;width:100%;height:100%}
+.deko{position:absolute;transform:translate(-50%,-50%);opacity:.95;pointer-events:none}
+.feld{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;border:4px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.2),0 4px 8px rgba(0,0,0,.15);line-height:1}
+.feld.f-frage{background:#4aa3df}.feld.f-karte{background:#a463c9}.feld.f-spiel1{background:#f2b51d}.feld.f-storch{background:#fff}.feld.f-matsch{background:#b98a5a}
+.feld.f-start{background:#fff}.feld.f-ziel{background:radial-gradient(circle at 40% 35%,#fff0b8,#f0b429);box-shadow:0 0 0 5px #f0b429,0 6px 16px rgba(120,80,0,.4)}
+.feld img{width:84%;height:84%;object-fit:contain}
+.feld.f-frage b{color:#fff;font-weight:800}
+.figur{position:absolute;left:0;top:0;border-radius:50%;background:#fff;border:4px solid var(--fc);box-shadow:0 4px 10px rgba(0,0,0,.4);display:grid;place-items:center;z-index:5;transition:transform .3s cubic-bezier(.4,1.3,.6,1)}
+.figur img{width:86%;height:86%;object-fit:contain}
+.figur.dran{z-index:7}
+.figur.dran::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:4px solid var(--fc);opacity:.6;animation:ring 1.3s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:.8}to{transform:scale(1.25);opacity:0}}
+.zahl{position:absolute;z-index:9;transform:translate(-50%,-50%);font:800 34px/1 var(--sans);color:#fff;-webkit-text-stroke:7px var(--blau);paint-order:stroke fill;pointer-events:none;animation:auf .7s ease-out forwards}
+@keyframes auf{from{margin-top:0;opacity:1}to{margin-top:-46px;opacity:0}}
+.pult{display:flex;align-items:center;justify-content:center;gap:22px;padding:8px 14px calc(12px + var(--unten))}
+.pult .wer{width:92px;height:92px;border-radius:50%;background:#fff;border:6px solid var(--fc);display:grid;place-items:center}
+.pult .wer img{width:84%;height:84%;object-fit:contain}
+.wuerfel{width:100px;height:100px;border-radius:24px;background:#fff;box-shadow:0 6px 0 #b8c6d6,0 8px 16px rgba(0,0,0,.25);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:14px}
+.wuerfel i{width:20px;height:20px;border-radius:50%;background:var(--blau);place-self:center;visibility:hidden}
+.wuerfel i.an{visibility:visible}
+.wuerfel.bereit{background:#fff8dd;box-shadow:0 6px 0 var(--honig-tief),0 0 0 6px var(--honig);animation:lock 1.2s ease-in-out infinite}
+@keyframes lock{50%{transform:rotate(-9deg) scale(1.08)}}
+.wuerfel.rollt{animation:roll .13s linear infinite}
+@keyframes roll{25%{transform:rotate(15deg) translateY(-6px)}75%{transform:rotate(-15deg)}}
+.wuerfel:disabled{cursor:default}
+@media(max-height:480px) and (orientation:landscape){
+  .spiel{display:grid;grid-template:auto 1fr/1fr 128px}
+  .spiel .oben{grid-area:1/1/2/3;padding-top:4px;padding-bottom:2px}.spiel .oben .rund,.reihe span{width:42px;height:42px;font-size:20px}
+  .pult{flex-direction:column;gap:10px;padding:4px max(10px,env(safe-area-inset-right)) 8px 4px}.pult .wer{width:70px;height:70px}.wuerfel{width:88px;height:88px;padding:11px}.wuerfel i{width:17px;height:17px}
+}
+
+/* Karten */
+.ebene{position:fixed;inset:0;z-index:50;background:rgba(20,40,60,.6);display:flex;padding:calc(10px + var(--oben)) 10px calc(10px + var(--unten));overflow-y:auto}
+.karte{margin:auto;width:100%;max-width:640px;background:var(--papier);border-radius:28px;border:8px solid var(--kc,#4aa3df);padding:12px;text-align:center;animation:rein .25s ease}
+@keyframes rein{from{transform:translateY(30px) scale(.96);opacity:0}}
+.frage-zeile{display:flex;align-items:center;gap:12px;text-align:left;min-height:62px}
+.frage-zeile p{margin:0;flex:1;font:700 clamp(20px,5.4vw,27px)/1.2 var(--sans);color:var(--blau)}
+.frage-zeile .rund{background:#fff3d6;border:3px solid var(--honig)}
+.rund.spricht{animation:puls .7s ease-in-out infinite}
+.gross-bild{height:min(28vh,230px);margin:8px auto 0;display:grid;place-items:center}
+.gross-bild img{height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:16px;min-height:0}
+.gross-bild.schatten img{filter:brightness(0) opacity(.85)}
+.gross-bild .lupe{height:100%;aspect-ratio:1;border-radius:50%;border:8px solid var(--honig);background-color:#fff;background-repeat:no-repeat}
+.gross-bild .laut{font:800 clamp(28px,8vw,44px)/1.1 var(--sans);color:var(--rot);background:#fff;border-radius:24px;border:4px solid var(--linie);padding:16px 26px}
+.menge{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:6px;height:min(32vh,240px);margin-top:8px;background:#e6f4d5;border-radius:18px;padding:8px}
+.menge img{width:28%;height:46%;object-fit:contain}
+.wahl{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:10px;margin-top:12px}
+.wahl button{position:relative;aspect-ratio:1;border-radius:22px;background:#fff;border:5px solid var(--linie);overflow:hidden;display:grid;place-items:center;transition:opacity .2s,border-color .15s}
+.wahl button img{width:90%;height:90%;object-fit:contain;min-height:0;grid-area:1/1}
+.wahl button.foto img{width:100%;height:100%;object-fit:cover}
+.wahl button.ja{border-color:var(--gruen);box-shadow:0 0 0 5px var(--gruen);animation:jubel .5s ease 2}
+.wahl button.ja::after,.wahl button.falsch::after{position:absolute;right:4px;bottom:4px;width:40px;height:40px;border-radius:50%;color:#fff;font:800 25px/40px var(--sans);text-align:center}
+.wahl button.ja::after{content:"✓";background:var(--gruen)}
+.wahl button.falsch{opacity:.35;animation:wackel .4s ease;pointer-events:none}
+.wahl button.tipp{border-color:var(--honig);animation:puls 1s ease-in-out infinite}
+.wahl button.z{flex-direction:column;font:800 clamp(44px,13vw,78px)/1 var(--sans);color:var(--blau)}
+.wahl button.z small{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;max-width:80px;margin-top:4px}
+.wahl button.z small i{width:11px;height:11px;border-radius:50%;background:var(--honig)}
+.wahl button.z>span{display:block}
+@keyframes jubel{40%{transform:scale(1.07) rotate(-2deg)}}
+@keyframes wackel{25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-5px)}}
+/* Ohne großes Bild: drei Antworten auf dem Handy größer, zwei oben und eine unten */
+@media(max-width:560px) and (min-height:600px){.wahl.luftig{grid-template-columns:1fr 1fr}.wahl.luftig button:nth-child(3){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}}
+/* Handy quer: Bild links, Antworten rechts, Pfeil oben rechts */
+@media(max-height:520px) and (orientation:landscape){
+  .karte{position:relative;max-width:min(96vw,860px);padding:8px 12px}
+  .frage-zeile{padding-right:84px;min-height:56px}.frage-zeile .rund{width:50px;height:50px}
+  .unten-platz{position:absolute;right:10px;top:6px;height:66px;margin:0}.pfeil{width:64px;height:64px}.pfeil svg{width:32px}
+  .wahl{--hoch:calc(100vh - 124px);max-width:calc(var(--hoch)*var(--n) + 20px);margin-inline:auto}
+  .wahl.sechs{grid-template-columns:repeat(6,1fr);max-width:none}
+  .mit-bild{display:grid;grid-template-columns:1fr 1.6fr;gap:12px;align-items:center}
+  .mit-bild .wahl{width:100%;margin-top:0}.mit-bild .gross-bild{height:min(52vh,230px)}.mit-bild .menge{height:58vh}
+  .himmel{height:calc(100vh - 160px);margin-top:4px}.sammel{margin-top:4px}
+  .ueber-bild{height:calc(100vh - 170px)}
+  .janein{margin:8px 0}.buehne{padding-top:44px}.fest .gast.erster{width:150px}.fest .gast{width:90px}.fest .knoepfe{margin-top:8px}
+}
+.pfeil{width:92px;height:92px;border-radius:50%;background:var(--gruen);box-shadow:0 5px 0 var(--gruen-tief);display:grid;place-items:center;margin:0 auto;animation:puls 1.3s ease-in-out infinite}
+.pfeil svg{width:44px}
+.unten-platz{height:104px;margin-top:12px;display:grid;place-items:center}
+.ueber-bild{height:min(36vh,260px);display:grid;place-items:center;margin-top:6px}
+.ueber-bild img{height:100%;width:auto;max-width:100%;object-fit:contain;min-height:0;animation:tanz 1s ease-in-out infinite}
+.ueber-bild .em{font-size:120px;line-height:1;animation:tanz 1s ease-in-out infinite}
+@keyframes tanz{25%{transform:rotate(-5deg) translateY(-6px)}75%{transform:rotate(5deg) translateY(-2px)}}
+.wirk{font:800 34px/1 var(--sans);color:var(--gruen-tief);margin-top:10px;letter-spacing:.06em}
+.wirk.rueck{color:#8b5a2b}
+.memo{--n:3}
+.memo button .rueckseite{grid-area:1/1;width:100%;height:100%;background:#4aa3df;color:#fff;font:800 44px var(--sans);display:grid;place-items:center;z-index:1}
+.memo button.offen .rueckseite{display:none}
+.memo button.fertig{border-color:var(--gruen)}
+.himmel{position:relative;height:min(50vh,420px);border-radius:20px;margin-top:10px;overflow:hidden;background:#a7d84c url(../images/garten/grund.jpg) center/cover}
+.himmel button{position:absolute;width:88px;height:88px;transition:left 2.4s ease-in-out,top 2.4s ease-in-out,opacity .3s,transform .3s}
+.himmel button img{width:100%;height:100%;object-fit:contain;animation:flatter .5s ease-in-out infinite}
+.himmel button.weg{opacity:0;transform:scale(1.8);pointer-events:none}
+@keyframes flatter{50%{transform:scaleX(.6)}}
+.sammel{display:flex;justify-content:center;gap:6px;height:42px;margin-top:8px}
+.sammel i{width:38px;height:38px;border-radius:50%;border:3px dashed var(--linie);display:grid;place-items:center}
+.sammel i.voll{border:0;background:#fff3d6}
+.sammel img{width:32px;height:32px;object-fit:contain}
+.janein{display:flex;justify-content:center;gap:26px;margin:16px 0 8px}
+.janein button{width:100px;height:100px;border-radius:50%;color:#fff;font:800 48px var(--sans)}
+.janein .ja{background:var(--gruen)}.janein .nein{background:var(--rot)}
+
+/* Aufkleber, Fest, Album */
+.kleber{position:fixed;left:50%;top:calc(70px + var(--oben));z-index:80;width:112px;height:112px;margin-left:-56px;border-radius:50%;background:#fff;border:7px solid var(--honig);display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.35);overflow:hidden;animation:kleb 1.9s ease forwards;pointer-events:none}
+.kleber img{width:86%;height:86%;object-fit:contain}
+@keyframes kleb{0%{transform:scale(0) rotate(-40deg)}18%{transform:scale(1.15) rotate(6deg)}28%,75%{transform:scale(1)}100%{transform:translateY(-120px) scale(.3);opacity:0}}
+.fest{min-height:100vh;min-height:100dvh;background:#a7d84c url(../images/garten/grund.jpg) center/cover;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:20px 10px calc(20px + var(--unten))}
+.fest .gaeste{display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;gap:8px}
+.fest .gast{width:clamp(80px,20vw,150px);text-align:center;font-size:44px;line-height:1.1}
+.fest .gast.erster{width:clamp(130px,34vw,240px);font-size:72px}
+.fest .gast img{width:100%;animation:tanz .9s ease-in-out infinite;filter:drop-shadow(0 5px 6px rgba(0,0,0,.35))}
+.fest .gast:nth-child(2n) img{animation-delay:-.45s}
+.fest .knoepfe{display:flex;gap:18px;margin-top:22px;align-items:center}
+.fest .rund{width:78px;height:78px;font-size:38px}
+.konfetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.konfetti i{position:absolute;top:-14px;width:12px;height:16px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(106vh) rotate(720deg)}}
+.albumkopf{position:sticky;top:0;z-index:5;background:var(--creme);display:flex;align-items:center;gap:14px;padding:calc(10px + var(--oben)) 14px 10px;max-width:820px;margin:0 auto}
+.albumkopf b{font-size:24px;color:var(--blau)}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px;max-width:820px;margin:0 auto;padding:4px 14px calc(30px + var(--unten))}
+.album button{background:#fff;border:4px solid var(--linie);border-radius:20px;padding:6px 4px;font:600 13.5px/1.2 var(--sans);overflow:hidden;hyphens:auto}
+.album button img{width:100%;aspect-ratio:1;object-fit:contain;margin-bottom:4px}
+.album button.foto img{object-fit:cover;border-radius:12px}
+.album button.da{border-color:var(--honig)}
+.album button:not(.da) img{filter:grayscale(1) opacity(.22)}
+.album button:not(.da){color:var(--leise)}
+.album button.an{animation:jubel .5s ease}
+@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01ms!important;animation-iteration-count:1!important}.kleber{animation:none}.himmel button{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const misch = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const app = $('#app');
+const SCHNELL = location.hash.includes('schnell'); // nur für automatische Tests
+const B = '../images/';
+const PFEIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="#fff"/></svg>';
+
+/* ---------- Tiere: n = Name, b = Bild, g = Gruppe (gleiche Gruppe nie zusammen als Auswahl),
+   l = Laut, m = Merksatz fürs Album, f = Foto mit Hintergrund, s = Schatten möglich ---------- */
+const T = {
+  hund: { n: 'der Hund', b: 'garten/hund-2', g: 'hund', l: 'Wuff, wuff!', m: 'Der Hund kann richtig gut riechen.', s: 1 },
+  katze: { n: 'die Katze', b: 'kaltekost/katze', g: 'katze', l: 'Miau!', m: 'Die Katze schleicht ganz leise.', s: 1 },
+  huhn: { n: 'das Huhn', b: 'nestwerk/ort-huhn', g: 'huhn', l: 'Gack, gack, gack!', m: 'Das Huhn legt Eier.', s: 1 },
+  igel: { n: 'der Igel', b: 'rallye/klein-igel', g: 'igel', m: 'Der Igel schläft im Winter unter Laub.', f: 1 },
+  eichhoernchen: { n: 'das Eichhörnchen', b: 'rallye/fig-emil', g: 'eich', m: 'Das Eichhörnchen versteckt Nüsse für den Winter.', s: 1 },
+  hummel: { n: 'die Hummel', b: 'garten/hummel', g: 'biene', l: 'Brumm, brumm!', m: 'Die Hummel hat einen warmen Pelz.' },
+  biene: { n: 'die Biene', b: 'rallye/honigbiene', g: 'biene', l: 'Summ, summ, summ!', m: 'Die Honigbiene macht Honig.' },
+  falter: { n: 'der Schmetterling', b: 'garten/falter', g: 'falter', m: 'Der Schmetterling war früher eine Raupe.', s: 1 },
+  libelle: { n: 'die Libelle', b: 'garten/libelle', g: 'libelle', m: 'Die Libelle kann in der Luft stehen bleiben.', s: 1 },
+  storch: { n: 'der Storch', b: 'garten/storch-2', g: 'storch', l: 'Klapper, klapper, klapper!', m: 'Der Storch klappert mit dem Schnabel.', s: 1 },
+  wildschwein: { n: 'das Wildschwein', b: 'rallye/fig-willi', g: 'schwein', l: 'Grunz, grunz!', m: 'Das Wildschwein wühlt mit der Schnauze im Boden.', s: 1 },
+  fledermaus: { n: 'die Fledermaus', b: 'rallye/fig-fiete', g: 'flederm', m: 'Die Fledermaus schläft mit dem Kopf nach unten.', s: 1 },
+  schwalbe: { n: 'die Schwalbe', b: 'rallye/fig-schorsch', g: 'schwalbe', m: 'Die Schwalbe fängt Mücken in der Luft.', s: 1 },
+  elster: { n: 'die Elster', b: 'rallye/fig-elsa', g: 'elster', m: 'Die Elster hat einen sehr langen Schwanz.' },
+  spinne: { n: 'die Spinne', b: 'rallye/tier-spinne', g: 'spinne', m: 'Die Spinne hat acht Beine.', s: 1 },
+  regenwurm: { n: 'der Regenwurm', b: 'rallye/tier-regenwurm', g: 'wurm', m: 'Der Regenwurm hat keine Beine und keine Knochen.', s: 1 },
+  marienkaefer: { n: 'der Marienkäfer', b: 'rallye/tier-marienkaefer', g: 'kaefer', m: 'Der Marienkäfer frisst Blattläuse.' },
+  raupe: { n: 'die Raupe', b: 'rallye/tier-raupe', g: 'raupe', m: 'Aus der Raupe wird ein Schmetterling.' },
+  heuschrecke: { n: 'die Heuschrecke', b: 'rallye/tier-heuschrecke', g: 'heu', m: 'Die Heuschrecke kann weit springen.', s: 1 },
+  fuchs: { n: 'der Fuchs', b: 'rallye/klein-fuchs', g: 'fuchs', m: 'Der Fuchs hat einen buschigen Schwanz.', f: 1 },
+  hase: { n: 'der Hase', b: 'rallye/hase', g: 'hase', m: 'Der Hase hat lange Ohren und kann sehr schnell rennen.', f: 1 },
+  ente: { n: 'die Ente', b: 'rallye/schnabel-stockente', g: 'ente', l: 'Quak, quak, quak!', m: 'Die Ente hat einen breiten Schnabel.', f: 1 },
+  schwan: { n: 'der Schwan', b: 'rallye/zug-hoeckerschwan', g: 'ente', m: 'Der Schwan hat einen langen Hals.', f: 1 },
+  gans: { n: 'die Gans', b: 'rallye/zug-graugans', g: 'ente', m: 'Gänse fliegen gern zusammen in einer Reihe.', f: 1 },
+  amsel: { n: 'die Amsel', b: 'rallye/zug-amsel', g: 'amsel', m: 'Die Amsel zieht Regenwürmer aus der Wiese.', f: 1 },
+  rotkehlchen: { n: 'das Rotkehlchen', b: 'rallye/zug-rotkehlchen', g: 'rotk', m: 'Das Rotkehlchen singt auch im Winter.', f: 1 },
+  specht: { n: 'der Specht', b: 'rallye/zug-buntspecht', g: 'specht', l: 'Klopf, klopf, klopf!', m: 'Der Specht klopft mit dem Schnabel an den Baum.', f: 1 },
+  meise: { n: 'die Meise', b: 'rallye/zug-kohlmeise', g: 'meise', m: 'Die Meise brütet gern im Nistkasten.', f: 1 },
+  haeher: { n: 'der Eichelhäher', b: 'rallye/zug-eichelhaeher', g: 'haeher', m: 'Der Eichelhäher versteckt Eicheln im Boden.', f: 1 },
+  kuckuck: { n: 'der Kuckuck', b: 'rallye/zug-kuckuck', g: 'kuckuck', l: 'Kuckuck, kuckuck!', m: 'Der Kuckuck legt sein Ei in ein fremdes Nest.', f: 1 }
+};
+/* Dinge */
+const O = {
+  nuss: { n: 'eine Nuss', b: 'rallye/nuss' }, eichel: { n: 'eine Eichel', b: 'rallye/eichel' }, blume: { n: 'eine Blume', b: 'garten/blume-3' },
+  margerite: { n: 'eine Blume', b: 'garten/blume-1' }, mohn: { n: 'eine Blume', b: 'sammelflug/bluete-mohn' }, loewenzahn: { n: 'ein Löwenzahn', b: 'sammelflug/bluete-loewe' }, glocke: { n: 'eine Blume', b: 'garten/blume-2' },
+  zaun: { n: 'ein Zaun', b: 'nestwerk/ort-zaun' }, stein: { n: 'ein Stein mit Moos', b: 'nestwerk/ort-moos' }, tanne: { n: 'ein Tannenbaum', b: 'kaltekost/ort-fichte' },
+  wurm: { n: 'ein Regenwurm', b: 'nestwerk/ort-wurm' }, muecken: { n: 'ein Schwarm Mücken', b: 'nestwerk/ort-muecke' }, blaetter: { n: 'ein Zweig mit Blättern', b: 'nestwerk/ort-raupe' },
+  knoedel: { n: 'Futter für Vögel', b: 'kaltekost/ort-knoedel' }, brot: { n: 'altes Brot', b: 'kaltekost/ort-brot' }, napf: { n: 'ein Hundenapf', b: 'garten/hund-1' },
+  laub: { n: 'ein Laubhaufen', b: 'garten/igel-1' }, teich: { n: 'ein Teich', b: 'garten/teich' }, nest: { n: 'ein Nest mit Eiern', b: 'garten/nest-2' }, jungvoegel: { n: 'ein Nest mit Vogelkindern', b: 'garten/nest-3' },
+  baum: { n: 'ein Baumstamm', b: 'kaltekost/ort-rinde' }, kasten: { n: 'ein Nistkasten', b: 'kaltekost/ort-hoehle' }, erde: { n: 'Erde', b: 'garten/beet-1' }, futterhaus: { n: 'ein Futterhaus', b: 'garten/futter-3' },
+  puppe: { n: 'eine Puppe', b: 'rallye/verw-voll-3-puppe' }
+};
+const ding = k => T[k] || O[k];
+const bild = k => B + ding(k).b + '.webp';
+const gross = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* ---------- Wissensfragen: q = Frage, ok = richtig, nein = falsch, m = Satz danach, e = auch in „Leicht“, z = großes Bild, k = Aufkleber ---------- */
+const WISSEN = [
+  { q: 'Was frisst das Eichhörnchen gern?', z: 'eichhoernchen', ok: 'nuss', nein: ['zaun', 'stein', 'napf'], m: 'Mmh, eine Nuss!', e: 1 },
+  { q: 'Wohin fliegt die Biene?', z: 'biene', ok: 'blume', nein: ['zaun', 'stein', 'nuss'], m: 'Sie trinkt süßen Saft aus der Blume.', e: 1 },
+  { q: 'Was frisst die Amsel gern?', z: 'amsel', ok: 'wurm', nein: ['zaun', 'tanne', 'stein'], m: 'Einen Regenwurm!', e: 1 },
+  { q: 'Woraus frisst der Hund?', z: 'hund', ok: 'napf', nein: ['nest', 'teich', 'futterhaus'], m: 'Aus dem Napf!', e: 1 },
+  { q: 'Was fängt die Schwalbe?', z: 'schwalbe', ok: 'muecken', nein: ['nuss', 'tanne', 'brot'], m: 'Sie fängt Mücken in der Luft.' },
+  { q: 'Was frisst die Raupe?', z: 'raupe', ok: 'blaetter', nein: ['nuss', 'stein', 'napf'], m: 'Sie knabbert Blätter.' },
+  { q: 'Was fressen Vögel im Winter gern?', z: 'meise', ok: 'knoedel', nein: ['brot', 'zaun', 'napf'], m: 'Das ist gutes Vogelfutter. Brot ist nicht gut für Vögel.' },
+  { q: 'Was versteckt der Eichelhäher?', z: 'haeher', ok: 'eichel', nein: ['napf', 'mohn', 'brot'], m: 'Er versteckt Eicheln.' },
+  { q: 'Wo schläft der Igel im Winter?', z: 'igel', ok: 'laub', nein: ['teich', 'nest', 'futterhaus'], m: 'Unter dem Laub ist es schön warm.', e: 1 },
+  { q: 'Wo schwimmt die Ente?', z: 'ente', ok: 'teich', nein: ['tanne', 'laub', 'napf'], m: 'Auf dem Teich!', e: 1 },
+  { q: 'Wo wohnt der Regenwurm?', z: 'regenwurm', ok: 'erde', nein: ['futterhaus', 'tanne', 'nest'], m: 'In der Erde!', e: 1 },
+  { q: 'Wo klopft der Specht?', z: 'specht', ok: 'baum', nein: ['teich', 'blume', 'laub'], m: 'Am Baum. Klopf, klopf!' },
+  { q: 'Wo brütet die Meise?', z: 'meise', ok: 'kasten', nein: ['teich', 'napf', 'laub'], m: 'Im Nistkasten!' },
+  { q: 'Wer schlüpft aus diesen Eiern?', z: 'nest', ok: 'jungvoegel', nein: ['katze', 'hund', 'raupe'], m: 'Vogelkinder! Sie haben Hunger.', e: 1 },
+  { q: 'Was wird aus der Raupe?', z: 'raupe', ok: 'falter', nein: ['regenwurm', 'schwalbe', 'spinne'], m: 'Ein Schmetterling!', e: 1 },
+  { q: 'Wer kommt aus der Puppe?', z: 'puppe', ok: 'falter', nein: ['marienkaefer', 'huhn', 'regenwurm'], m: 'Ein Schmetterling!' },
+  { q: 'Wer kann fliegen?', ok: 'schwalbe', nein: ['hund', 'katze', 'wildschwein'], e: 1 },
+  { q: 'Wer kann nicht fliegen?', ok: 'hund', nein: ['hummel', 'schwalbe', 'falter'] },
+  { q: 'Wer kann nicht fliegen?', ok: 'wildschwein', nein: ['fledermaus', 'libelle', 'storch'] },
+  { q: 'Wer ist ein Vogel?', ok: 'storch', nein: ['katze', 'falter', 'hund'], e: 1 },
+  { q: 'Wer schwimmt gern auf dem Teich?', ok: 'schwan', nein: ['huhn', 'katze', 'hummel'], e: 1 },
+  { q: 'Wer hat Stacheln?', ok: 'igel', nein: ['katze', 'huhn', 'regenwurm'], e: 1 },
+  { q: 'Wer hat acht Beine?', ok: 'spinne', nein: ['hund', 'huhn', 'eichhoernchen'] },
+  { q: 'Wer hat keine Beine?', ok: 'regenwurm', nein: ['hund', 'huhn', 'spinne'], e: 1 },
+  { q: 'Wer hat schwarze Punkte?', ok: 'marienkaefer', nein: ['regenwurm', 'huhn', 'libelle'], e: 1 },
+  { q: 'Wer hat einen langen roten Schnabel?', ok: 'storch', nein: ['huhn', 'amsel', 'elster'] },
+  { q: 'Wer hat Federn?', ok: 'huhn', nein: ['hund', 'katze', 'spinne'] },
+  { q: 'Wer legt Eier?', ok: 'huhn', nein: ['hund', 'katze', 'eichhoernchen'], e: 1 },
+  { q: 'Wer macht Honig?', ok: 'biene', nein: ['spinne', 'raupe', 'falter'] },
+  { q: 'Wer webt ein Netz?', ok: 'spinne', nein: ['huhn', 'marienkaefer', 'hund'], e: 1 },
+  { q: 'Wer ist in der Nacht wach?', ok: 'fledermaus', nein: ['huhn', 'biene', 'storch'] },
+  { q: 'Wer fliegt im Herbst nach Afrika?', ok: 'storch', nein: ['huhn', 'hund', 'regenwurm'] },
+  { q: 'Wer hält Winterschlaf?', ok: 'igel', nein: ['huhn', 'hund', 'meise'] },
+  { q: 'Wer ist am kleinsten?', ok: 'marienkaefer', nein: ['wildschwein', 'storch', 'hund'], e: 1 },
+  { q: 'Wer ist am größten?', ok: 'wildschwein', nein: ['marienkaefer', 'hummel', 'schwalbe'], e: 1 },
+  { q: 'Wer springt weit durchs Gras?', ok: 'heuschrecke', nein: ['regenwurm', 'raupe', 'spinne'] },
+  { q: 'Welcher Vogel ist ganz schwarz?', ok: 'amsel', nein: ['schwan', 'rotkehlchen', 'meise'], e: 1 },
+  { q: 'Welcher Vogel ist weiß?', ok: 'schwan', nein: ['amsel', 'rotkehlchen', 'meise'], e: 1 },
+  { q: 'Wer hat eine orange Brust?', ok: 'rotkehlchen', nein: ['amsel', 'schwan', 'elster'] },
+  { q: 'Wen darf man streicheln, wenn man vorher fragt?', ok: 'hund', nein: ['wildschwein', 'spinne', 'fuchs'], m: 'Den Hund. Aber immer zuerst fragen!' }
+];
+/* Suchlupe: Ausschnitt x/y in Prozent, z = Vergrößerung */
+const LUPEN = { hummel: [52, 45, 330], falter: [22, 20, 330], marienkaefer: [62, 45, 330], katze: [84, 34, 300], huhn: [98, 4, 330], eichhoernchen: [18, 22, 300], storch: [66, 8, 330], hund: [66, 14, 300], wildschwein: [96, 62, 300], libelle: [8, 52, 330], fuchs: [70, 70, 300], igel: [70, 25, 300] };
+const ZAEHLBAR = { hummel: 'Hummeln', falter: 'Schmetterlinge', biene: 'Bienen', hund: 'Hunde', huhn: 'Hühner', eichhoernchen: 'Eichhörnchen', nuss: 'Nüsse', spinne: 'Spinnen', libelle: 'Libellen' };
+const ZAHL = ['', 'Eins', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs'];
+const DOPPEL = ['amsel', 'rotkehlchen', 'specht', 'meise', 'haeher', 'kuckuck']; // ähnliche Vögel für „Wer sieht genauso aus?“
+const LOB = ['Super!', 'Toll!', 'Richtig!', 'Ja, genau!', 'Prima!', 'Klasse!'];
+
+/* ---------- Überraschungen ---------- */
+const KARTEN = [
+  { b: 'heuschrecke', t: 'Hüpf wie eine Heuschrecke!', vor: 2, tu: 1 }, { b: 'falter', t: 'Flattere wie ein Schmetterling!', vor: 2, tu: 1 },
+  { b: 'storch', t: 'Steh auf einem Bein wie der Storch!', vor: 2, tu: 1 }, { b: 'igel', t: 'Mach dich ganz klein wie ein Igel!', vor: 1, tu: 1 },
+  { b: 'hummel', t: 'Brumm wie eine Hummel!', vor: 1, tu: 1 }, { b: 'katze', t: 'Schleich ganz leise wie eine Katze!', vor: 1, tu: 1 },
+  { b: 'huhn', t: 'Gacker wie ein Huhn!', vor: 2, tu: 1 }, { b: 'regenwurm', t: 'Wackle wie ein Regenwurm!', vor: 1, tu: 1 },
+  { em: '🌬️', t: 'Huiii! Der Wind schiebt dich an.', vor: 3 }, { b: 'nuss', t: 'Du findest eine leckere Nuss.', vor: 1 },
+  { em: '🎲', t: 'Du darfst noch einmal würfeln!', nochmal: 1 }, { em: '🌧️', t: 'Es regnet! Alle rennen los.', alle: 1 },
+  { em: '🐌', t: 'Oh, eine Schnecke! Lass sie vorbei.', vor: -1 }
+];
+
+/* ---------- Spielfiguren ---------- */
+const FIG = {
+  emil: { n: 'Emil', farbe: '#c0612b', t: 'eichhoernchen', gruss: 'Ich bin Emil, das Eichhörnchen!' },
+  elsa: { n: 'Elsa', farbe: '#2b4a73', t: 'elster', gruss: 'Ich bin Elsa, die Elster!' },
+  hilde: { n: 'Hilde', farbe: '#d3a10d', t: 'hummel', gruss: 'Ich bin Hilde, die Hummel. Brumm!' },
+  willi: { n: 'Willi', farbe: '#6b4a2e', t: 'wildschwein', gruss: 'Ich bin Willi, das Wildschwein. Grunz!' },
+  fiete: { n: 'Fiete', farbe: '#7a4fa0', t: 'fledermaus', gruss: 'Ich bin Fiete, die Fledermaus!' },
+  schorsch: { n: 'Schorsch', farbe: '#1f7f9e', t: 'schwalbe', gruss: 'Ich bin Schorsch, die Schwalbe!' }
+};
+const figBild = f => bild(FIG[f].t);
+
+/* ---------- Speicher ---------- */
+const KEY = 'mibaso.fauna.rallyeklein';
+const P = Object.assign({ v: 1, laut: true, stufe: 1, wahl: [], album: {}, spiele: 0, spiel: null }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
+const sichern = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { /* ohne Speicher weiter */ } };
+
+/* ---------- Vorlesen: die eingebaute deutsche Stimme des Geräts ---------- */
+const SYN = window.speechSynthesis || null;
+let stimme = null, satz = null, satzNr = 0;
+function holeStimme() {
+  if (!SYN) return;
+  const v = SYN.getVoices().filter(x => /^de([-_]|$)/i.test(x.lang));
+  const wert = x => (/premium|enhanced|erweitert|natural|online/i.test(x.name) ? 4 : 0) + (/anna|petra|helena|katja|google|siri/i.test(x.name) ? 2 : 0) + (/de[-_]de/i.test(x.lang) ? 1 : 0) - (/eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|oma|opa/i.test(x.name) ? 3 : 0);
+  stimme = v.sort((a, b) => wert(b) - wert(a))[0] || null;
+}
+if (SYN) { holeStimme(); if (SYN.addEventListener) SYN.addEventListener('voiceschanged', holeStimme); }
+// iPhone und iPad erlauben das Sprechen erst nach einem Fingertipp
+addEventListener('click', () => { if (SYN && P.laut) { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; if (!SYN.speaking) SYN.speak(u); } catch (e) {} } }, { once: true, capture: true });
+function still() { satzNr++; if (SYN) try { SYN.cancel(); } catch (e) {} $$('.spricht').forEach(x => x.classList.remove('spricht')); }
+function sprich(text) {
+  still();
+  if (SCHNELL) return Promise.resolve();
+  const nr = satzNr, lese = 500 + text.length * 38;
+  if (!P.laut || !SYN) return new Promise(r => setTimeout(r, lese));
+  return new Promise(r => {
+    let ende = false;
+    const fertig = () => { if (ende) return; ende = true; if (nr === satzNr) $$('.spricht').forEach(x => x.classList.remove('spricht')); r(); };
+    setTimeout(() => {
+      if (nr !== satzNr) return fertig();
+      try {
+        satz = new SpeechSynthesisUtterance(text); satz.lang = 'de-DE'; if (stimme) satz.voice = stimme; satz.rate = .92; satz.pitch = 1.08;
+        satz.onend = satz.onerror = fertig;
+        $$('.sprecher').forEach(x => x.classList.add('spricht'));
+        SYN.speak(satz);
+      } catch (e) { fertig(); }
+    }, 60);
+    setTimeout(fertig, 1800 + text.length * 110); // falls das Gerät kein Ende meldet
+  });
+}
+
+/* ---------- Töne ---------- */
+let ac = null;
+function ton(art) {
+  if (!P.laut || SCHNELL) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    const t = ac.currentTime;
+    const p = (f, d, s = 0, typ = 'triangle', vol = .08) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = typ; o.frequency.setValueAtTime(f, t + s); g.gain.setValueAtTime(vol, t + s); g.gain.exponentialRampToValueAtTime(.0001, t + s + d); o.connect(g); g.connect(ac.destination); o.start(t + s); o.stop(t + s + d + .02); };
+    ({ hop: () => p(500 + Math.random() * 90, .08), wurf: () => { for (let i = 0; i < 7; i++) p(150 + Math.random() * 200, .035, i * .07, 'square', .03); },
+      gut: () => { p(660, .12); p(880, .2, .1); p(1100, .22, .2); }, oh: () => { p(330, .14, 0, 'sine'); p(270, .2, .12, 'sine'); }, karte: () => { p(620, .08); p(830, .1, .07); },
+      platsch: () => { p(190, .16, 0, 'sine', .14); p(120, .22, .07, 'sine', .12); }, flug: () => [440, 554, 659, 880].forEach((f, i) => p(f, .12, i * .07)),
+      sieg: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => p(f, .24, i * .14)) })[art]();
+  } catch (e) { /* ohne Ton weiter */ }
+}
+
+/* ---------- Ablauf ---------- */
+const STOP = { stop: true };
+let L = { an: true }, G = null;
+function neuerLauf() { L.an = false; L = { an: true }; still(); ebeneWeg(); $$('.konfetti,.kleber').forEach(x => x.remove()); }
+async function warte(ms) { const l = L; await new Promise(r => setTimeout(r, SCHNELL ? 2 : ms)); if (!l.an) throw STOP; }
+async function sage(text) { const l = L; await sprich(text); if (!l.an) throw STOP; }
+function tippAuf(sel) { const l = L; return new Promise((ok, nein) => { const f = e => { if (!l.an) { removeEventListener('click', f); nein(STOP); return; } const b = e.target.closest(sel); if (b && !b.disabled) { removeEventListener('click', f); ok(b); } }; addEventListener('click', f); }); }
+function ebene(html, farbe = '#4aa3df') { ebeneWeg(); const e = document.createElement('div'); e.className = 'ebene'; e.id = 'ebene'; e.innerHTML = `<div class="karte" role="dialog" aria-modal="true" style="--kc:${farbe}">${html}</div>`; document.body.appendChild(e); return e; }
+function ebeneWeg() { $$('#ebene').forEach(e => e.remove()); }
+function konfetti(n = 40) { if (SCHNELL) return; const k = document.createElement('div'); k.className = 'konfetti'; k.innerHTML = Array.from({ length: n }, () => `<i style="left:${Math.random() * 100}%;background:${pick(['#f2b51d', '#C8322B', '#4aa3df', '#2f8a4f', '#a463c9'])};animation-duration:${1.6 + Math.random() * 1.8}s;animation-delay:${Math.random() * .5}s"></i>`).join(''); document.body.appendChild(k); setTimeout(() => k.remove(), 4300); }
+function kleben(k) { if (!T[k]) return; const neu = !P.album[k]; P.album[k] = (P.album[k] || 0) + 1; sichern(); if (!neu || SCHNELL) return; const d = document.createElement('div'); d.className = 'kleber'; d.innerHTML = `<img src="${bild(k)}" alt="">`; document.body.appendChild(d); setTimeout(() => d.remove(), 1950); }
+const sprecher = '<button class="rund sprecher" id="noch" aria-label="Noch einmal vorlesen">🔊</button>';
+const kopfzeile = q => `<div class="frage-zeile">${sprecher}<p>${q}</p></div>`;
+function hoerZu(q) { const b = $('#noch'); if (b) b.onclick = () => sprich(q); }
+async function weiterPfeil() { const p = $('#platz'); if (p) p.innerHTML = `<button class="pfeil" id="weiter" aria-label="Weiter">${PFEIL}</button>`; await tippAuf('#weiter'); still(); }
+
+/* ---------- Fragen bauen ---------- */
+const stapel = {};
+function ziehe(name, liste) { if (!stapel[name] || !stapel[name].length) stapel[name] = misch(liste); return stapel[name].pop(); }
+const anzahl = () => G.stufe === 1 ? 2 : 3;
+function andere(k, n, aus = Object.keys(T)) { const g = new Set([T[k].g]), r = []; for (const x of misch(aus)) { if (r.length >= n) break; if (!g.has(T[x].g)) { g.add(T[x].g); r.push(x); } } return r; }
+const BAUER = {
+  wo() { const k = ziehe('wo', Object.keys(T)); return { q: `Wo ist ${T[k].n}?`, ok: k, nein: andere(k, 2) }; },
+  laut() { const k = ziehe('laut', Object.keys(T).filter(x => T[x].l)); return { q: `Wer macht: ${T[k].l}`, kurz: 'Wer macht das?', oben: `<div class="gross-bild"><span class="laut">${T[k].l}</span></div>`, ok: k, nein: andere(k, 2, Object.keys(T).filter(x => T[x].l)) }; },
+  schatten() { const l = Object.keys(T).filter(x => T[x].s), k = ziehe('schatten', l); return { q: 'Wem gehört der Schatten?', oben: `<div class="gross-bild schatten"><img src="${bild(k)}" alt=""></div>`, ok: k, nein: andere(k, 2, l) }; },
+  wissen() { const l = WISSEN.map((w, i) => i).filter(i => G.stufe === 2 || WISSEN[i].e), w = WISSEN[ziehe('wissen' + G.stufe, l)]; return { q: w.q, oben: w.z ? `<div class="gross-bild"><img src="${bild(w.z)}" alt=""></div>` : '', ok: w.ok, nein: misch(w.nein).slice(0, 2), m: w.m, k: T[w.z] ? w.z : w.ok }; },
+  gleich() { const l = G.stufe === 1 ? Object.keys(T) : DOPPEL, k = ziehe('gleich' + G.stufe, l); return { q: 'Wer sieht genauso aus?', oben: `<div class="gross-bild"><img src="${bild(k)}" alt=""></div>`, ok: k, nein: andere(k, 2, l) }; },
+  lupe() { const k = ziehe('lupe', Object.keys(LUPEN)), [x, y, z] = LUPEN[k]; return { q: 'Wer versteckt sich hier?', oben: `<div class="gross-bild"><span class="lupe" style="background-image:url(${bild(k)});background-size:${z}%;background-position:${x}% ${y}%"></span></div>`, ok: k, nein: andere(k, 2, Object.keys(LUPEN)) }; },
+  zahl() {
+    const k = ziehe('zahl', Object.keys(ZAEHLBAR)), max = G.stufe === 1 ? 3 : 6, z = 1 + Math.floor(Math.random() * max);
+    const nein = misch([1, 2, 3, 4, 5, 6].filter(x => x !== z && x <= max && Math.abs(x - z) <= 2)).slice(0, 2);
+    return { q: `Wie viele ${ZAEHLBAR[k]} siehst du?`, oben: `<div class="menge">${`<img src="${bild(k)}" alt="">`.repeat(z)}</div>`, zahlen: true, ok: z, nein, k, m: z === 1 ? 'Es ist nur eins!' : `Es sind ${ZAHL[z].toLowerCase()}.` };
+  }
+};
+const TYPEN = { 1: ['wo', 'wo', 'laut', 'schatten', 'wissen', 'wissen', 'wissen', 'gleich', 'zahl'], 2: ['wo', 'laut', 'schatten', 'wissen', 'wissen', 'wissen', 'wissen', 'gleich', 'lupe', 'lupe', 'zahl'] };
+function optHtml(k, zahlen) {
+  if (zahlen) return `<button class="z" data-k="${k}" aria-label="${k}"><span>${k}<small>${'<i></i>'.repeat(k)}</small></span></button>`;
+  const d = ding(k); return `<button data-k="${k}" class="${d.f ? 'foto' : ''}" aria-label="${gross(d.n)}"><img src="${bild(k)}" alt=""></button>`;
+}
+/* Falsch getippt: Das Bild sagt seinen Namen und verblasst, dann geht es weiter. Verlieren kann man nichts. */
+async function stelleFrage(typ) {
+  const f = BAUER[typ || ziehe('typ' + G.stufe, TYPEN[G.stufe])](), wahl = misch([f.ok, ...f.nein.slice(0, anzahl() - 1)]);
+  const e = ebene(`${kopfzeile(f.kurz || f.q)}<div class="${f.oben ? 'mit-bild' : ''}">${f.oben || ''}<div class="wahl${f.oben ? '' : ' luftig'}" style="--n:${wahl.length}">${wahl.map(k => optHtml(k, f.zahlen)).join('')}</div></div><div class="unten-platz" id="platz"></div>`);
+  ton('karte'); hoerZu(f.q); sprich(f.q);
+  let fehler = 0;
+  for (;;) {
+    const b = await tippAuf('#ebene .wahl button:not(.falsch)');
+    if (b.dataset.k === String(f.ok)) { b.classList.add('ja'); break; }
+    fehler++; b.classList.add('falsch'); ton('oh');
+    const rest = $$('.wahl button:not(.falsch)', e); if (rest.length === 1) rest[0].classList.add('tipp');
+    sprich(f.zahlen ? `Nein, nicht ${ZAHL[b.dataset.k].toLowerCase()}. Zähl noch einmal!` : typRuf(b.dataset.k));
+  }
+  $$('.wahl button', e).forEach(b => { b.disabled = true; });
+  const s = $('.schatten', e); if (s) s.classList.remove('schatten');
+  ton('gut'); if (!fehler) konfetti(26);
+  kleben(f.k || f.ok);
+  sprich(`${pick(LOB)} ${f.m || gross(ding(f.ok).n) + '!'}`);
+  await weiterPfeil(); ebeneWeg();
+  return !fehler;
+}
+const typRuf = k => `Das ist ${ding(k).n}. Probier noch mal!`;
+
+/* ---------- Kleine Spiele ---------- */
+const SPIELE = {
+  async paare() {
+    const n = G.stufe === 1 ? 2 : 3, t = []; for (const k of misch(Object.keys(T).filter(x => !T[x].f))) if (t.length < n && !t.some(x => T[x].g === T[k].g)) t.push(k);
+    const karten = misch([...t, ...t]), q = 'Finde immer zwei gleiche Tiere!';
+    const e = ebene(`${kopfzeile(q)}<div class="wahl sechs memo" style="--n:${n}">${karten.map((k, i) => `<button data-i="${i}" aria-label="Karte ${i + 1}"><span class="rueckseite">🐾</span><img src="${bild(k)}" alt=""></button>`).join('')}</div><div class="unten-platz" id="platz"></div>`, '#f2b51d');
+    hoerZu(q); sprich(q);
+    let fertig = 0;
+    while (fertig < n) {
+      const a = await tippAuf('#ebene .memo button:not(.offen)'); a.classList.add('offen'); ton('hop'); const ka = karten[a.dataset.i]; sprich(gross(T[ka].n));
+      const b = await tippAuf('#ebene .memo button:not(.offen)'); b.classList.add('offen'); ton('hop'); const kb = karten[b.dataset.i];
+      if (ka === kb) { a.classList.add('fertig'); b.classList.add('fertig'); fertig++; ton('gut'); sprich(pick(LOB)); kleben(ka); }
+      else { sprich(gross(T[kb].n)); await warte(1300); a.classList.remove('offen'); b.classList.remove('offen'); }
+    }
+    return e;
+  },
+  async fang() {
+    const k = pick(['falter', 'hummel', 'libelle']), ziel = G.stufe === 1 ? 4 : 5, q = `Fang ${ZAHL[ziel].toLowerCase()} ${ZAEHLBAR[k]}!`;
+    ebene(`${kopfzeile(q)}<div class="himmel">${Array.from({ length: ziel + 1 }, (_, i) => `<button data-i="${i}" aria-label="Fangen"><img src="${bild(k)}" alt=""></button>`).join('')}</div><div class="sammel">${'<i></i>'.repeat(ziel)}</div><div class="unten-platz" id="platz"></div>`, '#f2b51d');
+    hoerZu(q); sprich(q);
+    const flieg = () => $$('#ebene .himmel button').forEach(b => { b.style.left = 4 + Math.random() * 70 + '%'; b.style.top = 3 + Math.random() * 68 + '%'; });
+    flieg(); const uhr = setInterval(flieg, 2300);
+    try { for (let i = 0; i < ziel; i++) { const b = await tippAuf('#ebene .himmel button:not(.weg)'); b.classList.add('weg'); ton('hop'); const s = $$('#ebene .sammel i')[i]; s.className = 'voll'; s.innerHTML = `<img src="${bild(k)}" alt="">`; sprich(ZAHL[i + 1]); } } finally { clearInterval(uhr); }
+    kleben(k);
+  },
+  async suche() {
+    const s = pick([
+      { q: 'Finde alle Vögel!', ja: ['storch', 'schwalbe', 'huhn', 'elster', 'meise', 'amsel', 'schwan', 'specht'], nein: ['hund', 'katze', 'spinne', 'falter', 'regenwurm', 'wildschwein', 'hase'] },
+      { q: 'Finde alle Blumen!', ja: ['blume', 'margerite', 'mohn', 'loewenzahn', 'glocke'], nein: ['nuss', 'tanne', 'zaun', 'huhn', 'laub', 'stein', 'eichel'] },
+      { q: 'Wer kann fliegen? Finde alle!', ja: ['hummel', 'falter', 'schwalbe', 'fledermaus', 'libelle', 'storch', 'biene'], nein: ['hund', 'katze', 'regenwurm', 'wildschwein', 'spinne', 'raupe', 'igel'] }
+    ]), n = G.stufe === 1 ? 2 : 3, ja = misch(s.ja).slice(0, n), alle = misch([...ja, ...misch(s.nein).slice(0, 6 - n)]);
+    ebene(`${kopfzeile(s.q)}<div class="wahl sechs">${alle.map(k => optHtml(k)).join('')}</div><div class="unten-platz" id="platz"></div>`, '#f2b51d');
+    hoerZu(s.q); sprich(s.q);
+    for (let i = 0; i < n;) {
+      const b = await tippAuf('#ebene .wahl button:not(.ja):not(.falsch)'), k = b.dataset.k;
+      if (ja.includes(k)) { b.classList.add('ja'); i++; ton('gut'); kleben(k); sprich(`${gross(ding(k).n)}!`); } else { b.classList.add('falsch'); ton('oh'); sprich(`Das ist ${ding(k).n}. Such weiter!`); }
+    }
+  }
+};
+async function kleinesSpiel() { await SPIELE[ziehe('spiel', Object.keys(SPIELE))](); await warte(700); ton('sieg'); konfetti(); sprich('Geschafft! Super!'); await weiterPfeil(); ebeneWeg(); }
+
+/* ---------- Spielbrett: 30 Felder ---------- */
+const N = 30, ZIEL = N - 1;
+function baueFelder() {
+  for (;;) {
+    const f = ['start', ...misch([...Array(14).fill('frage'), ...Array(6).fill('karte'), ...Array(4).fill('spiel1'), 'storch', 'storch', 'matsch', 'matsch']), 'ziel'];
+    const gut = f.every((t, i) => !(t === 'storch' && (i < 2 || i > ZIEL - 7)) && !(t === 'matsch' && (i < 5 || i > ZIEL - 2)) && !(t !== 'frage' && t === f[i + 1]) && !(t === 'frage' && f[i + 1] === t && f[i + 2] === t && f[i + 3] === t));
+    if (gut) return f;
+  }
+}
+const FELD = { frage: '<b>?</b>', karte: '🎁', spiel1: '⭐', storch: `<img src="${B}garten/storch-2.webp" alt="">`, matsch: `<img src="${B}nestwerk/ort-pfuetze.webp" alt="">`, start: '🚩', ziel: '🏆' };
+const FELDNAME = { frage: 'Frage', karte: 'Überraschung', spiel1: 'Kleines Spiel', storch: 'Der Storch trägt dich vor', matsch: 'Pfütze', start: 'Start', ziel: 'Ziel' };
+let LAY = null;
+function zeichneBrett() {
+  const raum = $('#raum'), b = $('#brett'); if (!raum || !G) return;
+  const W = raum.clientWidth - 12, H = raum.clientHeight - 8;
+  let best = null;
+  for (const sp of [5, 6, 10]) { const r = N / sp, cw = Math.min(W / sp, 128), ch = Math.min(H / r, 124), s = Math.min(cw, ch * 1.02); if (!best || s > best.s) best = { sp, r, cw, ch, s }; }
+  const { sp, r, cw, ch, s } = best, bw = cw * sp, bh = ch * r, d = Math.round(Math.min(s * .74, 88));
+  const pos = G.felder.map((_, i) => { const z = Math.floor(i / sp), c = z % 2 ? sp - 1 - i % sp : i % sp; return { x: (c + .5) * cw, y: bh - (z + .5) * ch }; }); // Start unten, Ziel oben
+  LAY = { pos, d };
+  b.style.cssText = `width:${bw}px;height:${bh}px;left:${(raum.clientWidth - bw) / 2}px;top:${(raum.clientHeight - bh) / 2}px`;
+  let weg = `M${pos[0].x} ${pos[0].y}`;
+  for (let i = 1; i < N; i++) { const a = pos[i - 1], p = pos[i]; if (a.y !== p.y) { const aus = (a.x > bw / 2 ? 1 : -1) * cw * .3; weg += ` C${a.x + aus} ${a.y} ${p.x + aus} ${p.y} ${p.x} ${p.y}`; } else weg += ` L${p.x} ${p.y}`; }
+  b.innerHTML = `<svg class="weg" viewBox="0 0 ${bw} ${bh}" aria-hidden="true"><path d="${weg}" fill="none" stroke="#c9a56b" stroke-width="${d * .56}" stroke-linecap="round" stroke-linejoin="round"/><path d="${weg}" fill="none" stroke="#f3e3bd" stroke-width="${d * .44}" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    + G.felder.map((t, i) => { const g = t === 'ziel' ? d * 1.16 : d; return `<div class="feld f-${t}" id="f${i}" title="${FELDNAME[t]}" style="left:${pos[i].x}px;top:${pos[i].y}px;width:${g}px;height:${g}px;font-size:${Math.round(g * .5)}px">${FELD[t]}</div>`; }).join('')
+    + G.spieler.map((s2, k) => `<div class="figur" id="fig${k}" style="--fc:${FIG[s2.fig].farbe};width:${d * .8}px;height:${d * .8}px"><img src="${figBild(s2.fig)}" alt="${FIG[s2.fig].n}"></div>`).join('');
+  setze();
+}
+function setze() {
+  if (!LAY) return; const auf = {}; G.spieler.forEach((s, k) => (auf[s.pos] = auf[s.pos] || []).push(k));
+  const M = { 1: [[0, -.12]], 2: [[-.3, -.12], [.3, -.12]], 3: [[-.32, .1], [.32, .1], [0, -.4]], 4: [[-.32, .2], [.32, .2], [-.32, -.36], [.32, -.36]] };
+  Object.entries(auf).forEach(([p, ks]) => ks.forEach((k, j) => { const e = $('#fig' + k), m = M[ks.length][j], q = LAY.pos[p], g = LAY.d * .4; if (e) { e.style.transform = `translate(${q.x + m[0] * LAY.d - g}px,${q.y + m[1] * LAY.d - g}px)`; e.classList.toggle('dran', k === G.dran); } }));
+}
+function spielAnsicht() {
+  neuerLauf();
+  app.innerHTML = `<div class="spiel"><div class="oben"><button class="rund" id="heim" aria-label="Aufhören">🏠</button><div class="reihe" id="reihe">${G.spieler.map(s => `<span style="--fc:${FIG[s.fig].farbe}"><img src="${figBild(s.fig)}" alt="${FIG[s.fig].n}"></span>`).join('')}</div><button class="rund" id="laut"></button></div>
+    <div class="brettraum" id="raum"><div class="brett" id="brett"></div></div>
+    <div class="pult"><div class="wer" id="wer"></div><button class="wuerfel" id="wuerfel" aria-label="Würfeln" disabled>${'<i></i>'.repeat(9)}</button></div></div>`;
+  scrollTo(0, 0);
+  lautKnopf(); $('#heim').onclick = aufhoeren; augen(G.wurf || 6); zeichneBrett(); schleife();
+}
+function lautKnopf() { const b = $('#laut'); const z = () => { b.textContent = P.laut ? '🔊' : '🔇'; b.setAttribute('aria-label', P.laut ? 'Ton und Vorlesen ausschalten' : 'Ton und Vorlesen einschalten'); }; z(); b.onclick = () => { P.laut = !P.laut; if (!P.laut) still(); sichern(); z(); if (P.laut) sprich('Ich lese wieder vor.'); }; }
+/* Aufhören hält das Spiel an; mit ✗ beginnt der laufende Zug neu */
+async function aufhoeren() {
+  neuerLauf(); const q = 'Möchtest du aufhören?';
+  ebene(`${kopfzeile(q)}<div class="janein"><button class="ja" aria-label="Ja, aufhören">✓</button><button class="nein" aria-label="Nein, weiterspielen">✗</button></div>`, '#C8322B');
+  hoerZu(q); sprich(q);
+  try { const b = await tippAuf('#ebene .janein button'); if (b.classList.contains('ja')) start(); else { G = JSON.parse(JSON.stringify(P.spiel)); spielAnsicht(); } } catch (e) { if (e !== STOP) throw e; }
+}
+const AUGEN = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+const augen = n => $$('#wuerfel i').forEach((p, i) => p.classList.toggle('an', AUGEN[n].includes(i)));
+
+async function schleife() {
+  try {
+    for (;;) {
+      P.spiel = JSON.parse(JSON.stringify(G)); sichern();
+      const sp = G.spieler[G.dran];
+      await zug(sp);
+      if (sp.pos >= ZIEL) return await fest();
+      G.dran = (G.dran + 1) % G.spieler.length;
+    }
+  } catch (e) { if (e !== STOP) throw e; }
+}
+async function zug(sp) {
+  const F = FIG[sp.fig];
+  $$('#reihe span').forEach((x, i) => x.classList.toggle('dran', i === G.dran));
+  const w = $('#wer'); w.style.setProperty('--fc', F.farbe); w.innerHTML = `<img src="${figBild(sp.fig)}" alt="${F.n}">`; setze();
+  await warte(350);
+  const wd = $('#wuerfel');
+  if (sp.mensch) { wd.disabled = false; wd.classList.add('bereit'); sprich(G.spieler.length > 1 && !G.gesagt ? `${F.n}, du bist dran! Tippe auf den Würfel.` : `${F.n} ist dran!`); G.gesagt = true; await tippAuf('#wuerfel'); still(); wd.disabled = true; wd.classList.remove('bereit'); }
+  else await sage(`${F.n} würfelt.`);
+  wd.classList.add('rollt'); ton('wurf');
+  for (let i = 0; i < 7; i++) { augen(1 + Math.floor(Math.random() * 6)); await warte(90); }
+  const n = 1 + Math.floor(Math.random() * 6); G.wurf = n; augen(n); wd.classList.remove('rollt');
+  await sage(ZAHL[n] + '!');
+  await gehe(sp, n, true);
+  if (sp.pos >= ZIEL) return;
+  await warte(250);
+  const nochmal = await feld(sp, G.felder[sp.pos]);
+  if (nochmal && sp.pos < ZIEL) return zug(sp);
+}
+async function gehe(sp, n, zaehlen) {
+  const k = G.spieler.indexOf(sp), r = Math.sign(n);
+  for (let i = 1; i <= Math.abs(n); i++) {
+    if (sp.pos + r < 0 || sp.pos + r > ZIEL) break;
+    sp.pos += r; setze(); ton('hop');
+    if (zaehlen && !SCHNELL) { const z = document.createElement('span'); z.className = 'zahl'; z.textContent = i; z.style.left = LAY.pos[sp.pos].x + 'px'; z.style.top = LAY.pos[sp.pos].y - LAY.d * .5 + 'px'; $('#brett').appendChild(z); setTimeout(() => z.remove(), 720); }
+    await warte(430);
+  }
+}
+/* Computer-Tiere raten nicht mit, sie bekommen ihre Wirkung ohne Karte */
+async function feld(sp, t) {
+  const F = FIG[sp.fig];
+  if (t === 'storch') { ton('flug'); await sage(sp.mensch ? 'Der Storch nimmt dich mit!' : `Der Storch nimmt ${F.n} mit.`); await gehe(sp, 4); return; }
+  if (t === 'matsch') { ton('platsch'); await sage(sp.mensch ? 'Platsch, eine Pfütze! Zwei zurück.' : `Platsch! ${F.n} rutscht zurück.`); await gehe(sp, -2); return; }
+  if (t === 'karte') {
+    const c = KARTEN[ziehe('karten', KARTEN.map((_, i) => i))];
+    if (!sp.mensch) { if (c.nochmal) { await sage(`${F.n} darf noch mal.`); return true; } if (c.alle) return alleVor(c.t); await sage(c.vor > 0 ? `${F.n} hat Glück!` : `${F.n} wartet auf eine Schnecke.`); await gehe(sp, c.vor); return; }
+    const wirk = c.nochmal ? '🎲' : c.alle ? '👣' : (c.vor > 0 ? '👣'.repeat(c.vor) + ' ➜' : '⬅ 👣');
+    ebene(`${kopfzeile(c.t)}<div class="ueber-bild">${c.em ? `<span class="em">${c.em}</span>` : `<img src="${bild(c.b)}" alt="">`}</div><div class="wirk${c.vor < 0 ? ' rueck' : ''}">${wirk}</div><div class="unten-platz" id="platz"></div>`, '#a463c9');
+    ton('karte'); hoerZu(c.t); sprich(c.t); if (T[c.b]) kleben(c.b);
+    if (c.tu) await warte(1500);
+    await weiterPfeil(); ebeneWeg();
+    if (c.nochmal) return true;
+    if (c.alle) return alleVor();
+    await gehe(sp, c.vor); return;
+  }
+  if (!sp.mensch) { if (Math.random() < .4) { ton('gut'); await sage(`${F.n} hat es gewusst!`); await gehe(sp, 1); } else await sage(`${F.n} bleibt hier.`); return; }
+  if (t === 'spiel1') { await kleinesSpiel(); await gehe(sp, 1); return; }
+  if (await stelleFrage()) await gehe(sp, 1);
+}
+/* „Alle rennen los“: höchstens bis kurz vors Ziel, gewonnen wird nur im eigenen Zug */
+async function alleVor(text) { if (text) await sage(text); G.spieler.forEach(s => { if (s.pos < ZIEL - 1) s.pos++; }); setze(); ton('hop'); await warte(500); }
+
+/* ---------- Das Fest am Ziel ---------- */
+async function fest() {
+  const sp = G.spieler[G.dran], F = FIG[sp.fig], gaeste = G.spieler.filter(s => s !== sp);
+  P.spiel = null; P.spiele++; sichern();
+  G.spieler.filter(s => s.mensch).forEach(s => kleben(FIG[s.fig].t));
+  ton('sieg'); konfetti(90); await warte(900);
+  const reihe = [...gaeste.slice(0, Math.ceil(gaeste.length / 2)), sp, ...gaeste.slice(Math.ceil(gaeste.length / 2))];
+  app.innerHTML = `<div class="fest"><div class="gaeste">${reihe.map(s => `<div class="gast${s === sp ? ' erster' : ''}">${s === sp ? '🏆' : '🎈'}<img src="${figBild(s.fig)}" alt="${FIG[s.fig].n}"></div>`).join('')}</div>
+    <div class="knoepfe"><button class="rund" id="heim" aria-label="Zum Anfang">🏠</button><button class="los" id="nochmal" aria-label="Noch einmal spielen">${PFEIL}</button><button class="rund" id="buch" aria-label="Aufkleberbuch">📖</button></div></div>`;
+  scrollTo(0, 0); konfetti(90);
+  const l = G.spieler.map(s => ({ fig: s.fig, mensch: s.mensch })), stufe = G.stufe;
+  $('#heim').onclick = start; $('#buch').onclick = album; $('#nochmal').onclick = () => neuesSpiel(l, stufe);
+  sprich(`Hurra! ${F.n} ist zuerst da! Jetzt feiern alle Tiere zusammen ein Fest.`);
+}
+
+/* ---------- Aufkleberbuch ---------- */
+function album() {
+  neuerLauf(); G = null;
+  const da = Object.keys(T).filter(k => P.album[k]).length;
+  app.innerHTML = `<div class="albumkopf"><button class="rund" id="heim" aria-label="Zurück">🏠</button><b>📖 ${da} / ${Object.keys(T).length}</b></div><div class="album">${Object.entries(T).map(([k, t]) => `<button data-k="${k}" class="${P.album[k] ? 'da' : ''} ${t.f ? 'foto' : ''}" aria-label="${gross(t.n)}"><img src="${bild(k)}" alt="" loading="lazy">${P.album[k] ? t.n.split(' ')[1] : '?'}</button>`).join('')}</div>`;
+  scrollTo(0, 0); $('#heim').onclick = start;
+  $$('.album button').forEach(b => b.onclick = () => { const t = T[b.dataset.k]; b.classList.remove('an'); void b.offsetWidth; b.classList.add('an'); sprich(P.album[b.dataset.k] ? `${gross(t.n)}. ${t.l || ''} ${t.m}` : 'Diesen Aufkleber findest du noch!'); });
+}
+
+/* ---------- Startseite ---------- */
+function neuesSpiel(spieler, stufe) { G = { v: 1, stufe, dran: 0, felder: baueFelder(), spieler: spieler.map(s => ({ ...s, pos: 0 })) }; spielAnsicht(); }
+const ANLEITUNG = 'Tippe dein Tier an. Dann drück auf den grünen Knopf!';
+function start() {
+  neuerLauf(); G = null;
+  P.wahl = P.wahl.filter(f => FIG[f]);
+  app.innerHTML = `<header class="kopf"><div class="in"><a href="../index.html" aria-label="Zurück zu Fauna">‹ Fauna</a><h1>Die kleine Fauna-Rallye</h1><button class="rund" id="laut"></button></div></header>
+  <div class="huelle"><div class="buehne"><div class="tiere">${Object.entries(FIG).map(([f, F]) => `<button class="tierwahl" data-f="${f}" style="--fc:${F.farbe}" aria-label="${F.gruss.replace(/^Ich bin |[!.].*$/g, '')}" aria-pressed="false"><img src="${figBild(f)}" alt=""></button>`).join('')}</div></div>
+  <div class="leiste"><button class="rund sprecher" id="noch" aria-label="Vorlesen, wie es geht">👂</button><div class="stufe"><button data-s="1"><span class="em">🐣</span>Leicht</button><button data-s="2"><span class="em">🐥</span>Schwerer</button></div><button class="los" id="los" aria-label="Spiel starten">${PFEIL}</button></div>
+  <div class="neben">${P.spiel ? '<button class="weiter" id="fort"><span class="em">▶️</span>Weiterspielen</button>' : ''}<button id="buch"><span class="em">📖</span>Aufkleber ${Object.keys(T).filter(k => P.album[k]).length}</button></div>
+  <details class="gross"><summary>Für die Großen</summary><div>
+    <p>Diese Rallye ist für Kinder gedacht, die noch nicht oder nur wenig lesen. Alles Wichtige wird vorgelesen, geantwortet wird mit einem Tipp auf ein Bild.</p>
+    <ul><li><b>Mitspielen:</b> Jedes Kind tippt ein Tier an, bis zu vier Tiere. Wählt nur ein Kind ein Tier, spielt ein Computer-Tier mit.</li>
+    <li><b>Leicht 🐣</b> zeigt zwei Bilder zur Auswahl, <b>Schwerer 🐥</b> drei Bilder und mehr Fragenarten.</li>
+    <li><b>Felder:</b> ? = Bilderfrage, 🎁 = Überraschung, ⭐ = kleines Spiel, der Storch trägt nach vorn, die Pfütze schickt zwei Felder zurück.</li>
+    <li><b>Falsch getippt?</b> Das Bild sagt, was es ist, und das Kind probiert weiter. Auf Anhieb richtig bringt ein Feld extra.</li>
+    <li><b>Dauer:</b> etwa 5 bis 10 Minuten zu zweit.</li>
+    <li><b>Keine Stimme zu hören?</b> Lautstärke prüfen und oben rechts auf 🔊 stellen. Vorgelesen wird mit der deutschen Stimme, die auf dem Gerät eingerichtet ist. Ohne sie bleiben die kurzen Fragen zum Selbstvorlesen stehen.</li>
+    <li><b>Für Ältere</b> (Klasse 5/6): <a href="rallye.html">die große Fauna-Rallye</a></li></ul>
+    <button class="wegknopf" id="loeschen">Aufkleber und Spielstand löschen</button></div></details>
+  <footer class="fuss"><div>Spielstand und Aufkleber bleiben nur auf diesem Gerät. Keine Anmeldung.</div><div><a href="../../index.html">⌂ Bio Mibaso</a> · <a href="../../ueber/">Über mich</a> · <a href="../../impressum/">Impressum &amp; Datenschutz</a></div><div>© 2026 Michael Baur</div></footer></div>`;
+  scrollTo(0, 0); lautKnopf();
+  const zeige = () => { $$('.tierwahl').forEach(b => b.setAttribute('aria-pressed', P.wahl.includes(b.dataset.f))); $$('.stufe button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === P.stufe)); $('#los').disabled = !P.wahl.length; sichern(); };
+  $$('.tierwahl').forEach(b => b.onclick = () => {
+    const f = b.dataset.f; ton('hop');
+    if (P.wahl.includes(f)) { P.wahl = P.wahl.filter(x => x !== f); sprich('Tschüss, ' + FIG[f].n + '!'); }
+    else if (P.wahl.length >= 4) sprich('Vier Tiere sind genug.');
+    else { P.wahl.push(f); sprich(FIG[f].gruss); }
+    zeige();
+  });
+  $$('.stufe button').forEach(b => b.onclick = () => { P.stufe = +b.dataset.s; sprich(P.stufe === 1 ? 'Leicht.' : 'Ein bisschen schwerer.'); zeige(); });
+  $('#noch').onclick = () => sprich(ANLEITUNG);
+  $('#los').onclick = () => { const l = P.wahl.map(f => ({ fig: f, mensch: true })); if (l.length === 1) l.push({ fig: pick(Object.keys(FIG).filter(f => f !== l[0].fig)), mensch: false }); neuesSpiel(l, P.stufe); };
+  if ($('#fort')) $('#fort').onclick = () => { G = JSON.parse(JSON.stringify(P.spiel)); spielAnsicht(); };
+  $('#buch').onclick = album;
+  $('#loeschen').onclick = e => { const b = e.currentTarget; if (!b.classList.contains('sicher')) { b.classList.add('sicher'); b.textContent = 'Wirklich alles löschen?'; return; } try { localStorage.removeItem(KEY); } catch (x) {} location.reload(); };
+  zeige();
+}
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(zeichneBrett, 150); });
+start();
+if (SCHNELL) window.__klein = { T, O, WISSEN, LUPEN, KARTEN, BAUER, SPIELE, bild, stelleFrage, P, get G() { return G; }, set G(x) { G = x; } };
+}
+</script>
+<script data-goatcounter="https://mibaso.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
