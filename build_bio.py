@@ -430,6 +430,9 @@ def build():
         _i = _i.replace("Flora Mibaso", "Bio Mibaso")
         _i = _i.replace("Einstellungen, der Sammelpass und der Offline-Speicher",
                         "Einstellungen, der Forscherpass und der Offline-Speicher")
+        _i = _i.replace("erstellt und anschließend redaktionell geprüft.",
+                        "erstellt und anschließend redaktionell geprüft."
+                        " Die Sprecheraufnahmen in der kleinen Fauna-Rallye wurden mit einer KI-Nachbildung meiner eigenen Stimme (Michael Baur) erzeugt.")
         open(_iidx, "w", encoding="utf-8").write(_i)
     # Der Flora-Forscherpass (pflanzenpass.html) wird NICHT mehr aus der Quelle kopiert –
     # er lebt jetzt nativ in bio (flora/ enthält nur eine Weiterleitung). Nur das
