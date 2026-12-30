@@ -3,7 +3,7 @@
 {
 const FASSUNGEN = [
   ['klein', 'rallye-klein.html', '🐣', 'Für Jüngere', 'Alles wird vorgelesen'],
-  ['leicht', 'rallye-leicht.html', '🔍', 'Leicht', 'Ohne Vorwissen, wenig Text'],
+  ['leicht', 'rallye-leicht.html', '🔍', 'Ohne Vorwissen', 'Wenig Text, viele Bilder'],
   ['schule', 'rallye.html', '🎓', 'Schüler-Version', 'Klasse 5/6, über 500 Fragen']
 ];
 const stil = document.createElement('style');
