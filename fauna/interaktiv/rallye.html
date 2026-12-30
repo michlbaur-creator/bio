@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Die Fauna-Rallye · Bio Mibaso</title>
-<meta name="description" content="Das Würfelrennen durch alle sechs Fauna-Pässe für Klasse 5/6: zwei bis vier Spieler an einem Gerät, über 500 Fragen und Tierrätsel, Ereigniskarten, Fallen und Minispiele. Ohne Anmeldung, auf Handy, Tablet und am Beamer.">
+<meta name="description" content="Das Würfelrennen durch alle sechs Fauna-Pässe für Klasse 5/6: zwei bis vier Spieler an einem Gerät, über 500 Fragen und Tierrätsel, Ereigniskarten, Fallen und kleine Streiche. Ohne Anmeldung, auf Handy, Tablet und am Beamer.">
 <meta name="theme-color" content="#233D5C">
 <link rel="icon" href="../assets/icon.svg">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -1038,9 +1038,9 @@ const kannZurueck = o => o.pos < ZIEL() && o.pos > torVon(o.pos);
 const steinOk = o => o.fig !== 'willi' && steinFeld(o) != null;
 const steinZiele = sp => G.spieler.filter(o => o !== sp && steinOk(o));
 const eichelZiele = sp => G.spieler.filter(o => o !== sp && kannZurueck(o));
-// Streiche vor dem Würfeln sind auf Michas Wunsch aus (30.12.2026). Wieder einschalten: true. Steine und Eicheln gibt es weiter über Ereigniskarten.
-const STREICHE = false;
-const streichMoeglich = sp => STREICHE && ((sp.nuesse >= 1 && steinZiele(sp).length > 0) || (sp.nuesse >= 2 && eichelZiele(sp).length > 0));
+// Streiche erst ab dieser Runde, damit neue Spieler am Anfang nicht verwirrt sind (Michas Wunsch, 30.12.2026)
+const STREICH_AB_RUNDE = 3;
+const streichMoeglich = sp => G.runde >= STREICH_AB_RUNDE && ((sp.nuesse >= 1 && steinZiele(sp).length > 0) || (sp.nuesse >= 2 && eichelZiele(sp).length > 0));
 function steineHTML(neu) {
   if (!LAY || !G || !G.steine) return '';
   const s = Math.round(LAY.fd * .6);
@@ -1127,7 +1127,7 @@ async function stolpert(sp, werFig) {
 }
 // Computer-Tiere spielen manchmal Streiche, am liebsten gegen den, der vorne liegt
 async function kiStreich(sp) {
-  if (!STREICHE) return;
+  if (G.runde < STREICH_AB_RUNDE) return;
   const lust = { gemuetlich: .1, normal: .2, pfiffig: .3 }[G.ki] || .2;
   if (Math.random() >= lust) return;
   const vorn = G.spieler.filter(o => o !== sp && o.pos > sp.pos).sort((a, b) => b.pos - a.pos)[0];
@@ -1911,13 +1911,13 @@ function regelnHTML() {
     ${R('spiel', '★', 'Minispiel', 'Blitzrunde, Sortier-Sprint, Wer bin ich?, Bilderrätsel oder Reihenfolge. Je besser, desto weiter geht es.')}
     ${R('abk', '⤴', 'Abkürzung', 'Maulwurfsgang, Aufwind, Rutschbahn … Beantworte die Frage richtig, dann springst du dem grünen Pfeil nach.')}
     ${R('falle', '⚠', 'Falle', 'Fuchs, Sperber, Katze, Glatteis … Nur die Rettungsfrage hilft, und die ist so schwer wie eine Profi-Frage. Sonst geht es dem roten Pfeil nach zurück.')}
-    ${R('nuss', '🌰', 'Nussfeld', 'Eine Nuss für dich. Mit Nüssen kaufst du Joker (Hälfte weg, Frag die Kinder).')}
+    ${R('nuss', '🌰', 'Nussfeld', 'Eine Nuss für dich. Mit Nüssen kaufst du Joker (Hälfte weg, Frag die Kinder) und spielst Streiche.')}
     ${R('tor', '🐣', 'Rastplatz', 'Beginn eines Abschnitts. Hier bist du sicher: Hinter einen erreichten Rastplatz fällt niemand zurück.')}
     </div>
-    <h2 style="margin-top:20px">Steine und Eicheln</h2><p>Manche Ereigniskarten schenken dir einen Stein oder eine Eichel. Dann suchst du aus, wen es trifft.</p>
+    <h2 style="margin-top:20px">Streiche 😜</h2><p>Ab der dritten Runde geht es los: Bist du dran, darfst du vor dem Würfeln einen Streich spielen, einmal pro Zug. Tippe dazu unten neben dem Würfel auf 😜. Die Computer-Tiere machen das auch!</p>
     <div class="regeln">
-    ${R('r-stein', STEIN, 'Stein in den Weg', 'Der Stein landet kurz vor der Figur. Wer darüberläuft, stolpert und bleibt dort liegen. Wildschwein Willi rollt Steine einfach weg. Wer fliegt oder eine Abkürzung nimmt, kommt drüber hinweg.')}
-    ${R('r-eichel', '🌰', 'Eichelwurf', 'Wen die Eichel trifft, der muss ein paar Felder zurück. Auf Rastplätzen ist man sicher.')}
+    ${R('r-stein', STEIN, 'Stein in den Weg (1 Nuss)', 'Der Stein landet kurz vor der Figur. Wer darüberläuft, stolpert und bleibt dort liegen. Wildschwein Willi rollt Steine einfach weg. Wer fliegt oder eine Abkürzung nimmt, kommt drüber hinweg.')}
+    ${R('r-eichel', '🌰', 'Eichel werfen (2 Nüsse)', 'Erst kommt eine Frage. Ist sie richtig beantwortet, trifft die Eichel: 3 Felder zurück. Auf Rastplätzen ist man sicher.')}
     </div>
     <h2 style="margin-top:20px">Gedrängel</h2><p>Landest du auf einem Feld, auf dem schon jemand steht, schubst du ihn 2 Felder zurück. Auf Rastplätzen ist Platz für alle.</p>
     <h2 style="margin-top:20px">Zwischenfälle 😄</h2><p>Ab und zu passiert etwas Unerwartetes: Rudi hat Schluckauf, Emil buddelt nach Nüssen, Elsa baut ihr Nest um … Das kann helfen oder aufhalten.</p>
