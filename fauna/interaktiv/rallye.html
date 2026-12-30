@@ -85,9 +85,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:normal;color:var(--blau);margin:0}
 @keyframes leuchten{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--fc) 45%,transparent)}}
 html.tafel .titelbild{max-width:470px}
 @media(min-width:560px){.titelbild .blase{font-size:15px;max-width:66%;padding:8px 12px}.titelbild .blase small{font-size:13px}.titelbild .schild{font-size:12.5px;padding:5px 10px}}
-.klein-box{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 14px;background:#fff;border:2px solid var(--linie);border-radius:16px;color:var(--blau);text-decoration:none;font-family:var(--sans)}
-.klein-box>span:first-child{font-size:34px;line-height:1}.klein-box>span:nth-child(2){flex:1}.klein-box>span:last-child{font-size:26px}
-.klein-box b{display:block;font-size:17px;line-height:1.25}.klein-box small{display:block;font-size:14px;color:var(--leise);margin-top:2px}
 .abschnitt{margin-top:24px}
 .abschnitt h2{font-size:24px;margin-bottom:4px}
 .figuren{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px;margin-top:12px}
@@ -444,6 +441,7 @@ footer.fuss div{margin:3px 0}
 <body>
 <div id="app"></div>
 <div id="toast" aria-live="polite"></div>
+<script src="rallye-wahl.js?v=1"></script>
 <script src="daten-rallye.js?v=1"></script>
 <script>
 {
@@ -1812,10 +1810,9 @@ function start() {
     const min = Math.round(w.zonen.length * (2 + teil.length * 1.1));
     app.innerHTML = `<header class="kopf mit-zurueck"><div class="in"><a class="kopf-zurueck" href="../index.html">‹ Fauna</a>${LUPE}<div><h1>Die Fauna-Rallye</h1><p class="unter">Ein Würfelrennen durchs Naturjahr</p></div></div></header>
     <div class="huelle">
+    ${rallyeWahl('schule')}
     ${gesp ? `<div class="fortsetzen">${portrait(D.figuren[gesp.spieler[gesp.dran].fig], FIG[gesp.spieler[gesp.dran].fig].farbe)}<div class="fort-text"><b style="font-family:var(--sans)">Angefangenes Spiel</b><br><span class="klein">${gesp.spieler.map(s => esc(s.name)).join(', ')} · Runde ${gesp.runde}</span></div><div class="fort-knoepfe"><button class="btn honig" id="weiterspielen">▶ Weiterspielen</button><button class="btn hell${sicher ? ' sicher' : ''}" id="beenden">${sicher ? 'Wirklich beenden?' : 'Spiel beenden'}</button></div></div>` : ''}
     ${szeneHtml(w)}<p class="szene-tipp">👆 Tipp ein Tier an, dann stellt es sich vor.</p>
-    <a class="klein-box" href="rallye-leicht.html"><span aria-hidden="true">🔍</span><span><b>Ohne Vorwissen: Die leichte Fauna-Rallye</b><small>Wenig Text, viele Bilder, mit Memory.</small></span><span aria-hidden="true">›</span></a>
-    <a class="klein-box" href="rallye-klein.html"><span aria-hidden="true">🐣</span><span><b>Für Jüngere: Die kleine Fauna-Rallye</b><small>Große Bilder, einfache Fragen, alles wird vorgelesen.</small></span><span aria-hidden="true">›</span></a>
     <section class="online-box"><h2>🌐 Online mit Freunden</h2><p class="klein">Jeder spielt auf seinem eigenen Handy, Tablet oder Computer, auch an verschiedenen Orten. Einer eröffnet das Spiel und schickt den anderen einen Link.</p><div class="knopfreihe"><button class="btn honig" id="on-host">🏠 Spiel eröffnen</button><button class="btn hell" id="on-gast">📱 Mitspielen mit Code</button></div></section>
     <div class="hinweis-box">🪱 <b>Rudi Regenwurm:</b> Die Goldene Lupe liegt im Versteck des Eichelhähers, am Ende des Jahres. Wer sie zuerst findet, gewinnt! Unterwegs warten Fragen aus den Fauna-Pässen, Ereigniskarten, Fallen, Abkürzungen und Minispiele.</div>
     <section class="abschnitt"><h2>Wer spielt mit?</h2><p class="klein">Zwei bis vier Figuren. Jede kann von einem Menschen oder vom Computer gespielt werden. Mehrere Menschen spielen abwechselnd an diesem Gerät.</p>

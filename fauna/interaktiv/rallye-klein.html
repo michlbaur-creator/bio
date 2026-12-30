@@ -252,6 +252,7 @@ details.gross a{color:var(--blau)}
 </head>
 <body>
 <div id="app"></div>
+<script src="rallye-wahl.js?v=1"></script>
 <script src="ton-klein.js?v=1"></script>
 <script>
 {
@@ -1166,6 +1167,7 @@ function start() {
   <div class="huelle"><div class="buehne"><div class="tiere">${Object.entries(FIG).map(([f, F]) => `<button class="tierwahl" data-f="${f}" style="--fc:${F.farbe}" aria-label="${F.gruss.replace(/^Ich bin |[!.].*$/g, '')}" aria-pressed="false"><img src="${figBild(f)}" alt=""></button>`).join('')}</div></div>
   <div class="leiste"><button class="rund sprecher" id="noch" aria-label="Vorlesen, wie es geht">👂</button><div class="stufe"><button data-s="1"><span class="em">🐣</span>Leicht</button><button data-s="2"><span class="em">🐥</span>Mittel</button><button data-s="3"><span class="em">🦉</span>Knifflig</button></div><button class="los" id="los" aria-label="Spiel starten">${PFEIL}</button></div>
   <div class="neben">${P.spiel ? '<button class="weiter" id="fort"><span class="em">▶️</span>Weiterspielen</button>' : ''}<button id="memo"><span class="em">🐾</span>Memory</button><button id="buch"><span class="em">📖</span>Aufkleber ${Object.keys(T).filter(k => P.album[k]).length}</button></div>
+  ${rallyeWahl('klein')}
   <details class="gross"><summary>Für die Großen</summary><div>
     <p>Diese Rallye ist für Kinder gedacht, die noch nicht oder nur wenig lesen. Alles wird vorgelesen, geantwortet wird mit einem Fingertipp.</p>
     <ul><li><b>Mitspielen:</b> Jedes Kind tippt ein Tier an, bis zu vier Tiere. Wählt nur ein Kind ein Tier, spielt ein Computer-Tier mit.</li>
@@ -1175,8 +1177,7 @@ function start() {
     <li><b>Falsch getippt?</b> Macht nichts, das Kind probiert weiter. Auf Anhieb richtig bringt ein Feld extra.</li>
     <li><b>Dauer:</b> etwa 5 bis 10 Minuten zu zweit.</li>
     <li><b>Keine Stimme zu hören?</b> Lautstärke prüfen und oben rechts auf 🔊 stellen.</li>
-    <li><b>Wer liest vor?</b> Eine KI-Nachbildung meiner eigenen Stimme (Michael Baur).</li>
-    <li><b>Für Ältere</b> (Klasse 5/6): <a href="rallye.html">die große Fauna-Rallye</a></li></ul>
+    <li><b>Wer liest vor?</b> Eine KI-Nachbildung meiner eigenen Stimme (Michael Baur).</li></ul>
     <button class="wegknopf" id="loeschen">Aufkleber und Spielstand löschen</button></div></details>
   <footer class="fuss"><div>Spielstand und Aufkleber bleiben nur auf diesem Gerät. Keine Anmeldung.</div><div><a href="../../index.html">⌂ Bio Mibaso</a> · <a href="../../ueber/">Über mich</a> · <a href="../../impressum/">Impressum &amp; Datenschutz</a></div><div>© 2026 Michael Baur</div></footer></div>`;
   scrollTo(0, 0); lautKnopf();

@@ -85,9 +85,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:normal;color:var(--blau);margin:0}
 @keyframes leuchten{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--fc) 45%,transparent)}}
 html.tafel .titelbild{max-width:470px}
 @media(min-width:560px){.titelbild .blase{font-size:15px;max-width:66%;padding:8px 12px}.titelbild .blase small{font-size:13px}.titelbild .schild{font-size:12.5px;padding:5px 10px}}
-.klein-box{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 14px;background:#fff;border:2px solid var(--linie);border-radius:16px;color:var(--blau);text-decoration:none;font-family:var(--sans)}
-.klein-box>span:first-child{font-size:34px;line-height:1}.klein-box>span:nth-child(2){flex:1}.klein-box>span:last-child{font-size:26px}
-.klein-box b{display:block;font-size:17px;line-height:1.25}.klein-box small{display:block;font-size:14px;color:var(--leise);margin-top:2px}
 .abschnitt{margin-top:24px}
 .abschnitt h2{font-size:24px;margin-bottom:4px}
 .figuren{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px;margin-top:12px}
@@ -503,6 +500,7 @@ footer.fuss div{margin:3px 0}
 <body>
 <div id="app"></div>
 <div id="toast" aria-live="polite"></div>
+<script src="rallye-wahl.js?v=1"></script>
 <script src="daten-rallye-leicht.js?v=2"></script>
 <script>
 {
@@ -1960,6 +1958,7 @@ function start() {
     const min = Math.round(w.zonen.length * (2 + teil.length * 1.1));
     app.innerHTML = `<header class="kopf mit-zurueck"><div class="in"><a class="kopf-zurueck" href="../index.html">‹ Fauna</a>${LUPE}<div><h1>Die leichte Fauna-Rallye</h1><p class="unter">Würfeln, hinschauen, raten</p></div></div></header>
     <div class="huelle">
+    ${rallyeWahl('leicht')}
     ${gesp ? `<div class="fortsetzen">${portrait(D.figuren[gesp.spieler[gesp.dran].fig], FIG[gesp.spieler[gesp.dran].fig].farbe)}<div class="fort-text"><b style="font-family:var(--sans)">Angefangenes Spiel</b><br><span class="klein">${gesp.spieler.map(s => esc(s.name)).join(', ')} · Runde ${gesp.runde}</span></div><div class="fort-knoepfe"><button class="btn honig" id="weiterspielen">▶ Weiterspielen</button><button class="btn hell${sicher ? ' sicher' : ''}" id="beenden">${sicher ? 'Wirklich beenden?' : 'Spiel beenden'}</button></div></div>` : ''}
     ${szeneHtml(w)}<p class="szene-tipp">👆 Tipp ein Tier an, dann stellt es sich vor.</p>
     <div class="hinweis-box" style="text-align:center">🪱 Wer findet zuerst die <b>Goldene Lupe</b>?</div>
@@ -1979,8 +1978,6 @@ function start() {
     <div class="startknopf"><button class="btn honig gross" id="los" ${ok ? '' : 'disabled'}>🎲 Neues Spiel starten</button></div>
     <div class="menue-liste"><button id="regeln">📜 Spielregeln</button><button id="album">📖 Tier-Album · ${Object.keys(P.album).filter(n => ALBUM[n]).length}/${Object.keys(ALBUM).length}</button><button id="tafel">🏆 Ehrentafel</button></div>
     <section class="online-box"><h2>🌐 Online mit Freunden</h2><p class="klein">Jeder auf seinem eigenen Gerät, auch an verschiedenen Orten.</p><div class="knopfreihe"><button class="btn honig" id="on-host">🏠 Spiel eröffnen</button><button class="btn hell" id="on-gast">📱 Mitspielen mit Code</button></div></section>
-    <a class="klein-box" href="rallye-klein.html"><span aria-hidden="true">🐣</span><span><b>Noch leichter: Die kleine Fauna-Rallye</b><small>Alles wird vorgelesen.</small></span><span aria-hidden="true">›</span></a>
-    <a class="klein-box" href="rallye.html"><span aria-hidden="true">🎓</span><span><b>Schwerer: Die große Fauna-Rallye</b><small>Über 500 Fragen aus den Fauna-Pässen.</small></span><span aria-hidden="true">›</span></a>
     ${lehrerKasten()}
     <footer class="fuss"><div>Bio Mibaso · Bilder: Michael Baur</div><div>${speicherOk ? 'Spielstand und Tier-Album bleiben nur auf diesem Gerät. Keine Anmeldung, keine Datensammlung.' : 'Hier kann nichts gespeichert werden.'}</div><div><a href="../../index.html">⌂ Bio Mibaso</a> · <a href="../../ueber/">Über mich</a> · <a href="../../impressum/">Impressum &amp; Datenschutz</a></div><div>© 2026 Michael Baur · Die leichte Fauna-Rallye</div></footer></div>`;
     szeneAn(w);
