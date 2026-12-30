@@ -1,9 +1,9 @@
 /* Auswahl der Fauna-Rallye-Fassungen, gemeinsam für alle Startseiten.
-   Eine Fassung herausnehmen: ihre Zeile in FASSUNGEN löschen. Einbau: ${rallyeWahl('schule')} */
+   Eine Fassung herausnehmen: ihre Zeile in FASSUNGEN löschen. Einbau: ${rallyeWahl('schule')}
+   Die leichte Rallye („Ohne Vorwissen“) steht seit 30.12.2026 nicht mehr zur Wahl, die Seite bleibt für alte Links erreichbar. */
 {
 const FASSUNGEN = [
   ['klein', 'rallye-klein.html', '🐣', 'Für Jüngere', 'Alles wird vorgelesen'],
-  ['leicht', 'rallye-leicht.html', '🔍', 'Ohne Vorwissen', 'Wenig Text, viele Bilder'],
   ['schule', 'rallye.html', '🎓', 'Schüler-Version', 'Klasse 5/6, über 500 Fragen']
 ];
 const stil = document.createElement('style');
@@ -16,5 +16,5 @@ stil.textContent = `
 .rw a[aria-current]{background:var(--blau,#233D5C);border-color:var(--blau,#233D5C);color:#fff}.rw a[aria-current] small{color:#dbe5f0}.rw a[aria-current] em{background:#ffd873;color:#233D5C}
 @media(max-width:600px){.rw div{gap:6px}.rw a{padding:8px 4px 10px}.rw b{font-size:15px}.rw small{font-size:13px}}`;
 document.head.append(stil);
-window.rallyeWahl = jetzt => `<nav class="rw" aria-label="Welche Fauna-Rallye?" style="--rw:${FASSUNGEN.length}"><h2>${['', '', 'Zwei', 'Drei'][FASSUNGEN.length]} Fassungen zur Auswahl</h2><div>${FASSUNGEN.map(([k, url, em, name, text]) => `<a href="${url}"${k === jetzt ? ' aria-current="page"' : ''}><i aria-hidden="true">${em}</i><b>${name.replace('-', '-<wbr>')}</b><small>${text}</small><em>${k === jetzt ? '✓ Gewählt' : 'Wechseln'}</em></a>`).join('')}</div></nav>`;
+window.rallyeWahl = jetzt => `<nav class="rw" aria-label="Welche Fauna-Rallye?" style="--rw:${FASSUNGEN.length}"><h2>${FASSUNGEN.some(f => f[0] === jetzt) ? `${['', '', 'Zwei', 'Drei'][FASSUNGEN.length]} Fassungen zur Auswahl` : 'Diese Fassung wird nicht mehr gepflegt. Hier geht es weiter:'}</h2><div>${FASSUNGEN.map(([k, url, em, name, text]) => `<a href="${url}"${k === jetzt ? ' aria-current="page"' : ''}><i aria-hidden="true">${em}</i><b>${name.replace('-', '-<wbr>')}</b><small>${text}</small><em>${k === jetzt ? '✓ Gewählt' : 'Wechseln'}</em></a>`).join('')}</div></nav>`;
 }

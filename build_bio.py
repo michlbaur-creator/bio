@@ -56,11 +56,8 @@ REPOS = [
      # Reihenfolge der Kacheln = Jahreslauf: Wiese → Vögel → Zugvögel → Winter → Futterhaus,
      # danach Wild & zahm, „Durchs Jahr!“ als Klammer, die Fauna-Rallye (Würfelspiel zu allen sechs Pässen)
      # und die Spielecke. Ganz oben der Naturgarten; darüber als Highlight („hit“) die Fauna-Rallye.
-     "reihenfolge": ["leicht", "klein", "garten", "pass", "pass4", "pass6", "pass2", "pass5", "pass3", "pass7", "pass8", "spiele"],
-     # Die leichte Rallye (Dez. 2026): dasselbe Brettspiel, aber ohne Vorwissen aus den Pässen und mit wenig Text.
-     "leicht": {"href": "interaktiv/rallye-leicht.html", "img": "images/banner/rallye-leicht.jpg",
-                "eyebrow": "Würfelspiel · für die ganze Familie", "titel": "Die leichte Fauna-Rallye",
-                "sub": "Würfeln, hinschauen, raten: ohne Vorwissen, mit wenig Text und vielen Bildern. Mit Memory und Streichen."},
+     "reihenfolge": ["klein", "garten", "pass", "pass4", "pass6", "pass2", "pass5", "pass3", "pass7", "pass8", "spiele"],
+     # Die leichte Rallye (interaktiv/rallye-leicht.html) hat seit 30.12.2026 keine Kachel mehr, die Seite bleibt für alte Links.
      # Die kleine Rallye (Dez. 2026) steht direkt unter der großen: für Kinder, die noch nicht gut lesen.
      "klein": {"href": "interaktiv/rallye-klein.html", "img": "images/banner/rallye-klein.jpg",
                "eyebrow": "Würfelspiel · für Jüngere", "titel": "Die kleine Fauna-Rallye",
@@ -88,10 +85,10 @@ REPOS = [
                "sub": "Als Kohlmeise, Rauchschwalbe oder Igel zwölf Monate überstehen — Nest und Junge, Feinde, Vogelzug und Winterschlaf."},
      "pass8": {"href": "interaktiv/rallye.html", "img": "images/banner/rallye.jpg",
                "eyebrow": "Würfelspiel · Klasse 5/6", "titel": "Die Fauna-Rallye",
-               "sub": "Würfeln, raten, Streiche spielen: das große Rennen durch alle sechs Fauna-Pässe, für zwei bis vier Spieler an einem Gerät.",
+               "sub": "Würfeln, raten, Abkürzungen finden: das große Rennen durch alle sechs Fauna-Pässe, für zwei bis vier Spieler an einem Gerät.",
                "hit": True, "bild_breit": "images/banner/rallye-breit.webp", "farbe": "#233D5C",
                "hit_eyebrow": "Würfelspiel · 2–4 Spieler · Kl. 5/6",
-               "hit_sub": "Das große Rennen durch alle sechs Fauna-Pässe. Würfeln, raten, Streiche spielen: Wer erreicht zuerst Eichelhäher Ede?"},
+               "hit_sub": "Das große Rennen durch alle sechs Fauna-Pässe. Würfeln, raten, Abkürzungen finden: Wer erreicht zuerst Eichelhäher Ede?"},
      "garten": {"href": "../garten/", "emoji": "🏡",
                 "eyebrow": "Dein Garten · für Flora und Fauna", "titel": "Mein Naturgarten",
                 "sub": "Ein Garten für alle acht Pässe. Die Tier-Pässe holen Tiere hinein, Pflanzenpass und Waldpass lassen Beet und Waldrand wachsen."},

@@ -179,8 +179,6 @@ details.gross a{color:var(--blau)}
 @media(max-height:420px) and (orientation:landscape){.mit-bild:has(.saetze){grid-template-columns:1fr 3fr}.mit-bild .gross-bild{height:min(46vh,230px)}.wahl.saetze{gap:6px}.wahl .satz button{min-height:48px}.wahl .satz [data-k]{font-size:18px;padding-block:3px}.wahl .satz .lies{width:52px}}
 /* sehr niedrig und hochkant (kleines Klapphandy) */
 @media(max-height:600px) and (orientation:portrait){.karte{border-width:5px;padding:8px 10px}.frage-zeile{min-height:54px}.frage-zeile .rund{width:50px;height:50px}.unten-platz{height:68px;margin-top:6px}.pfeil{width:64px;height:64px}.pfeil svg{width:32px}.gross-bild{height:19vh}#ebene .menge{height:20vh}#ebene .summe div{height:20vh}.wahl{margin-top:8px;gap:8px}.wahl.vier button{aspect-ratio:1.55}.wahl .satz button{min-height:54px}.wahl.merk.klein{max-width:290px}.mehr{min-height:50px;font-size:25px}}
-/* Memory mit 16 Karten: auf dem Tablet nicht höher als der Bildschirm */
-@media(min-height:601px) and (orientation:landscape){.wahl.memo.karo{max-width:calc(100vh - 270px);margin-inline:auto}}
 /* Sätze zum Lesen: links der Lautsprecher, rechts der Satz */
 .wahl.saetze{grid-template-columns:1fr;gap:9px}
 .satz{display:flex;gap:9px;align-items:stretch}
@@ -252,7 +250,7 @@ details.gross a{color:var(--blau)}
 </head>
 <body>
 <div id="app"></div>
-<script src="rallye-wahl.js?v=1"></script>
+<script src="rallye-wahl.js?v=2"></script>
 <script src="ton-klein.js?v=2"></script>
 <script>
 {
@@ -957,13 +955,15 @@ async function stelleRaetsel() {
 }
 
 /* ---------- Kleine Spiele ---------- */
+// Paare je Stufe: im Spiel 6, 8, 12 Karten, einzeln 12, 18, 18 (seit 30.12.2026 eine Reihe weniger)
+const MEMO = [3, 4, 6], MEMO_GROSS = [6, 9, 9];
 /* Memory mit n Paaren; zusammen = zwei verschiedene Bilder, die zueinander gehören */
 async function memory(n, zusammen) {
   let paare = [];
   if (zusammen) paare = misch(PAARE).slice(0, n);
   else for (const k of misch(Object.keys(T))) if (paare.length < n && !paare.some(([x]) => T[x].g === T[k].g)) paare.push([k, k]);
   const karten = misch(paare.flatMap(([a, b], p) => [{ k: a, p }, { k: b, p }])), q = zusammen ? 'Was gehört zusammen?' : 'Finde immer zwei gleiche Tiere!', z = karten.length;
-  ebene(`${kopfzeile(q)}<div class="wahl memo${z === 16 ? ' karo' : ''}" style="--n:${z <= 6 ? 3 : z === 24 ? 6 : z === 10 || z > 16 ? 5 : 4};--q:${z <= 6 ? 6 : Math.ceil(z / 2)}">${karten.map((c, i) => `<button data-i="${i}" class="${ding(c.k).f ? 'foto' : ''}" aria-label="Karte ${i + 1}"><span class="rueckseite">🐾</span><img src="${bild(c.k)}" alt=""></button>`).join('')}</div><div class="unten-platz" id="platz"></div>`, '#f2b51d');
+  ebene(`${kopfzeile(q)}<div class="wahl memo" style="--n:${z <= 6 ? 3 : z === 18 ? 6 : 4};--q:${z <= 6 ? 6 : Math.ceil(z / 2)}">${karten.map((c, i) => `<button data-i="${i}" class="${ding(c.k).f ? 'foto' : ''}" aria-label="Karte ${i + 1}"><span class="rueckseite">🐾</span><img src="${bild(c.k)}" alt=""></button>`).join('')}</div><div class="unten-platz" id="platz"></div>`, '#f2b51d');
   hoerZu(q); sprich(q);
   for (let fertig = 0; fertig < n;) {
     const auf = async () => { const b = await tippAuf('#ebene .memo button:not(.offen)'); b.classList.add('offen'); ton('hop'); return [b, karten[b.dataset.i]]; };
@@ -974,8 +974,8 @@ async function memory(n, zusammen) {
   }
 }
 const SPIELE = {
-  paare: n => memory(n || [5, 6, 8][G.stufe - 1]),
-  zusammen: () => memory([5, 6, 8][G.stufe - 1], true),
+  paare: n => memory(n || MEMO[G.stufe - 1]),
+  zusammen: () => memory(MEMO[G.stufe - 1], true),
   async fang() {
     const k = pick(['falter', 'hummel', 'libelle']), ziel = 10, q = fangSatz(ziel, k);
     ebene(`${kopfzeile(q)}<div class="himmel">${Array.from({ length: ziel + 1 }, (_, i) => `<button data-i="${i}" aria-label="Fangen"><img src="${bild(k)}" alt=""></button>`).join('')}</div><div class="sammel">${'<i></i>'.repeat(ziel)}</div><div class="unten-platz" id="platz"></div>`, '#f2b51d');
@@ -1157,7 +1157,7 @@ const ANLEITUNG = 'Tippe dein Tier an. Dann drück auf den grünen Knopf!', STUF
 async function nurMemory() {
   neuerLauf(); G = { stufe: P.stufe, spieler: [] };
   app.innerHTML = '<div class="fest"></div>';
-  const spiel = memory([10, 12, 12][P.stufe - 1], Math.random() < [.35, .35, .6][P.stufe - 1]); $('#noch').insertAdjacentHTML('afterend', '<button class="rund" id="raus" aria-label="Zum Anfang" style="order:9">🏠</button>'); $('#raus').onclick = start;
+  const spiel = memory(MEMO_GROSS[P.stufe - 1], Math.random() < [.35, .35, .6][P.stufe - 1]); $('#noch').insertAdjacentHTML('afterend', '<button class="rund" id="raus" aria-label="Zum Anfang" style="order:9">🏠</button>'); $('#raus').onclick = start;
   try { await spiel; await warte(700); ton('sieg'); konfetti(); sprich('Geschafft!'); await weiterPfeil(); start(); } catch (e) { if (e !== STOP) throw e; }
 }
 function start() {
@@ -1172,7 +1172,7 @@ function start() {
     <p>Diese Rallye ist für Kinder gedacht, die noch nicht oder nur wenig lesen. Alles wird vorgelesen, geantwortet wird mit einem Fingertipp.</p>
     <ul><li><b>Mitspielen:</b> Jedes Kind tippt ein Tier an, bis zu vier Tiere. Wählt nur ein Kind ein Tier, spielt ein Computer-Tier mit.</li>
     <li><b>Leicht 🐣</b> (etwa Klasse 1 und 2): vier Bilder zur Auswahl, Zahlen bis 20, einfache Sätze zum Lesen. <b>Mittel 🐥</b> (etwa Klasse 2 bis 4): Fragen zu Ökologie und Verhalten, Nahrungsketten, Warum-Fragen und Rechnen bis 20. <b>Knifflig 🦉</b> (etwa ab Klasse 3): schwerere Fragen und Rätsel „Wer bin ich?“ mit Hinweisen zum Anhören. In allen Stufen wird vorgelesen, einzelne Sätze mit 🔊.</li>
-    <li><b>Memory 🐾</b> gibt es auch einzeln, mit 20 oder 24 Karten je nach Stufe. Manchmal gehören zwei verschiedene Bilder zusammen, zum Beispiel Eichhörnchen und Nuss.</li>
+    <li><b>Memory 🐾</b> gibt es auch einzeln, mit 12 oder 18 Karten je nach Stufe. Manchmal gehören zwei verschiedene Bilder zusammen, zum Beispiel Eichhörnchen und Nuss.</li>
     <li><b>Felder:</b> ? = Bilderfrage, 🎁 = Überraschung, ⭐ = kleines Spiel, der Storch trägt nach vorn, die Pfütze schickt zwei Felder zurück.</li>
     <li><b>Falsch getippt?</b> Macht nichts, das Kind probiert weiter. Auf Anhieb richtig bringt ein Feld extra.</li>
     <li><b>Dauer:</b> etwa 5 bis 10 Minuten zu zweit.</li>
