@@ -115,6 +115,10 @@ details.gross a{color:var(--blau)}
 .frage-zeile p{margin:0;flex:1;font:700 clamp(20px,5.4vw,27px)/1.2 var(--sans);color:var(--blau)}
 .frage-zeile .rund{background:#fff3d6;border:3px solid var(--honig)}
 .rund.spricht{animation:puls .7s ease-in-out infinite}
+.hinweise{margin-top:8px;display:grid;gap:10px;justify-items:center}
+.hinweise p{margin:0;width:100%;max-width:560px;min-height:3.1em;display:grid;place-items:center;background:#fff;border:4px solid var(--linie);border-radius:18px;padding:4px 14px;font:700 clamp(20px,5.6vw,27px)/1.25 var(--sans)}
+.mehr{display:flex;align-items:center;gap:12px;min-height:58px;padding:4px 22px;border-radius:30px;background:#fff3d6;border:4px solid var(--honig);font-size:30px}.mehr:disabled{opacity:.4}
+.punkte{display:flex;gap:6px}.punkte i{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--honig)}.punkte i.an{background:var(--honig)}
 .gross-bild{width:100%;height:min(28vh,230px);margin:8px auto 0;display:grid;place-items:center}
 .gross-bild img{height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:16px;min-height:0}
 .gross-bild.schatten img{filter:brightness(0) opacity(.85)}
@@ -135,15 +139,13 @@ details.gross a{color:var(--blau)}
 .wahl button.falsch{opacity:.35;animation:wackel .4s ease;pointer-events:none}
 .wahl button.tipp{border-color:var(--honig);animation:puls 1s ease-in-out infinite}
 .wahl button.z{flex-direction:column;font:800 clamp(44px,13vw,78px)/1 var(--sans);color:var(--blau)}
-.wahl button.z small{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;max-width:80px;margin-top:4px}
-.wahl button.z small i{width:11px;height:11px;border-radius:50%;background:var(--honig)}
 .wahl button.z>span{display:block}
 @keyframes jubel{40%{transform:scale(1.07) rotate(-2deg)}}
 @keyframes wackel{25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-5px)}}
 /* Ohne großes Bild: drei Antworten auf dem Handy größer, zwei oben und eine unten */
 @media(max-width:560px) and (min-height:600px){.wahl.luftig{grid-template-columns:1fr 1fr}.wahl.luftig:not(.vier) button:nth-child(3){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}}
 /* Handy quer: Bild links, Antworten rechts, Pfeil oben rechts */
-@media(max-height:520px) and (orientation:landscape){
+@media(max-height:600px) and (orientation:landscape){
   .karte{position:relative;max-width:min(96vw,860px);padding:8px 12px}
   .frage-zeile{padding-right:84px;min-height:56px}.frage-zeile .rund{width:50px;height:50px}
   .unten-platz{position:absolute;right:10px;top:6px;height:66px;margin:0}.pfeil{width:64px;height:64px}.pfeil svg{width:32px}
@@ -170,10 +172,15 @@ details.gross a{color:var(--blau)}
 .summe.beine{display:flex;justify-content:center}.summe.beine div{flex:1;max-width:190px}.summe.beine img{width:92%;height:92%}
 .merkbild{background:#fff;border:4px solid var(--linie);border-radius:18px;overflow:hidden;aspect-ratio:1;display:grid;place-items:center}.merkbild img{width:92%;height:92%;object-fit:contain}.merkbild.foto img{border-radius:10px}
 .wahl.merk.vier{grid-template-columns:1fr 1fr;max-width:calc((100vh - 270px)*.95);margin-inline:auto}.wahl.merk.klein{grid-template-columns:repeat(4,1fr);gap:6px;max-width:400px;margin-inline:auto}.wahl.merk.klein .merkbild{border-width:2px;border-radius:12px}.merkwahl{border-top:3px dashed var(--linie);padding-top:12px}
-@media(orientation:landscape) and (max-height:560px){.wahl.merk.vier{grid-template-columns:repeat(4,1fr);max-width:none;margin-right:70px}.wahl.merk.neun{margin-right:70px}.wahl.merk.klein{grid-template-columns:repeat(4,1fr);max-width:none;margin-right:0}.merkwahl{border-top:0;padding-top:0}.rechnung{font-size:24px}.mit-bild .menge:has(+.rechnung){height:48vh}}
+@media(orientation:landscape) and (max-height:600px){.wahl.merk.vier{grid-template-columns:repeat(4,1fr);max-width:none;margin-right:70px}.wahl.merk.neun{margin-right:70px}.wahl.merk.klein{grid-template-columns:repeat(4,1fr);max-width:none;margin-right:0}.merkwahl{border-top:0;padding-top:0}.rechnung{font-size:24px}.mit-bild .menge:has(+.rechnung){height:48vh}}
 /* Neun Bilder und niedrige Bildschirme: alles bleibt ohne Rollen sichtbar */
-@media(orientation:portrait),(min-height:561px){.wahl.neun{max-width:calc((100vh - 260px)*.86);margin-inline:auto}}
-@media(max-height:720px) and (min-height:561px){.unten-platz{height:80px;margin-top:8px}#ebene .menge.viele img{max-height:29px}#ebene .menge{height:23vh}.gross-bild{height:22vh}.rechnung{font-size:24px;margin-top:3px}}
+@media(orientation:portrait),(min-height:601px){.wahl.neun{max-width:calc((100vh - 260px)*.86);margin-inline:auto}}
+@media(max-height:720px) and (min-height:601px),(max-height:600px) and (orientation:portrait){.unten-platz{height:80px;margin-top:8px}#ebene .menge.viele img{max-height:29px}#ebene .menge{height:23vh}.gross-bild{height:22vh}.rechnung{font-size:24px;margin-top:3px}}
+@media(max-height:420px) and (orientation:landscape){.mit-bild:has(.saetze){grid-template-columns:1fr 3fr}.mit-bild .gross-bild{height:min(46vh,230px)}.wahl.saetze{gap:6px}.wahl .satz button{min-height:48px}.wahl .satz [data-k]{font-size:18px;padding-block:3px}.wahl .satz .lies{width:52px}}
+/* sehr niedrig und hochkant (kleines Klapphandy) */
+@media(max-height:600px) and (orientation:portrait){.karte{border-width:5px;padding:8px 10px}.frage-zeile{min-height:54px}.frage-zeile .rund{width:50px;height:50px}.unten-platz{height:68px;margin-top:6px}.pfeil{width:64px;height:64px}.pfeil svg{width:32px}.gross-bild{height:19vh}#ebene .menge{height:20vh}#ebene .summe div{height:20vh}.wahl{margin-top:8px;gap:8px}.wahl.vier button{aspect-ratio:1.55}.wahl .satz button{min-height:54px}.wahl.merk.klein{max-width:290px}.mehr{min-height:50px;font-size:25px}}
+/* Memory mit 16 Karten: auf dem Tablet nicht höher als der Bildschirm */
+@media(min-height:601px) and (orientation:landscape){.wahl.memo.karo{max-width:calc(100vh - 270px);margin-inline:auto}}
 /* Sätze zum Lesen: links der Lautsprecher, rechts der Satz */
 .wahl.saetze{grid-template-columns:1fr;gap:9px}
 .satz{display:flex;gap:9px;align-items:stretch}
@@ -307,73 +314,100 @@ const O = {
   lehmnest: { n: 'ein Nest aus Lehm', b: 'rallye/schwalben-nestlinge', f: 1 }, dachnest: { n: 'ein Nest mit Dach', b: 'rallye/nest-elster', f: 1 }, hoehle: { n: 'eine Höhle im Baum', b: 'rallye/nest-buntspecht', f: 1 },
   blatt1: { n: 'ein frisches Herbstblatt', b: 'rallye/blatt-1-frisch', f: 1 }, blatt2: { n: 'ein angeknabbertes Blatt', b: 'rallye/blatt-2-angefressen', f: 1 }, blatt3: { n: 'ein Blatt nur aus Adern', b: 'rallye/blatt-3-skelett', f: 1 }, blatt4: { n: 'ein Blatt mit Pilzen', b: 'rallye/blatt-4-pilze', f: 1 }, blatt5: { n: 'neue Erde', b: 'rallye/blatt-5-humus', f: 1 },
   droht: { n: 'ein Hund, der droht', b: 'rallye/hund-drohend', f: 1 }, freut: { n: 'ein freundlicher Hund', b: 'rallye/hund-freundlich', f: 1 }, bangt: { n: 'ein Hund mit Angst', b: 'rallye/hund-aengstlich', f: 1 }, spielt: { n: 'ein Hund, der spielen will', b: 'rallye/hund-spielen', f: 1 },
-  wiese: { n: 'eine bunte Wiese', b: 'rallye/wiese-sommer', f: 1 }, rasen: { n: 'ein kurzer Rasen', b: 'rallye/wiese-kurzmahd', f: 1 }
+  wiese: { n: 'eine bunte Wiese', b: 'rallye/wiese-sommer', f: 1 }, rasen: { n: 'ein kurzer Rasen', b: 'rallye/wiese-kurzmahd', f: 1 },
+  /* für die Fragen aus der leichten Rallye; em: = Emoji als Bild */
+  kuh: { n: 'die Kuh', b: 'em:🐄' },
+  pferd: { n: 'das Pferd', b: 'em:🐎' },
+  schwein: { n: 'das Schwein', b: 'em:🐖' },
+  schaf: { n: 'das Schaf', b: 'em:🐑' },
+  ziege: { n: 'die Ziege', b: 'em:🐐' },
+  maus: { n: 'die Maus', b: 'em:🐁' },
+  frosch: { n: 'der Frosch', b: 'em:🐸' },
+  schnecke: { n: 'die Schnecke', b: 'em:🐌' },
+  eule: { n: 'die Eule', b: 'em:🦉' },
+  eidechse: { n: 'die Eidechse', b: 'em:🦎' },
+  ameise: { n: 'die Ameise', b: 'em:🐜' },
+  wolf: { n: 'der Wolf', b: 'rallye/leicht/wolf', f: 1 },
+  blaumeise: { n: 'die Blaumeise', b: 'rallye/leicht/blaumeise', f: 1 },
+  spatz: { n: 'der Spatz', b: 'rallye/leicht/haussperling', f: 1 },
+  taube: { n: 'die Taube', b: 'rallye/leicht/ringeltaube', f: 1 },
+  star: { n: 'der Star', b: 'rallye/leicht/star', f: 1 },
+  kraehe: { n: 'die Krähe', b: 'rallye/leicht/rabenkraehe', f: 1 },
+  buchfink: { n: 'der Buchfink', b: 'rallye/leicht/buchfink', f: 1 },
+  stieglitz: { n: 'der Stieglitz', b: 'rallye/leicht/stieglitz', f: 1 },
+  gimpel: { n: 'der Gimpel', b: 'rallye/leicht/gimpel', f: 1 },
+  snKern: { n: 'der Kernbeißer', b: 'rallye/schnabel-kernbeisser', f: 1 },
+  snEis: { n: 'der Eisvogel', b: 'rallye/schnabel-eisvogel', f: 1 },
+  snEnte: { n: 'die Ente', b: 'rallye/schnabel-stockente', f: 1 },
+  snMeise: { n: 'die Blaumeise', b: 'rallye/schnabel-blaumeise', f: 1 },
+  kopfStar: { n: 'der Star', b: 'voegel/schnabel-star.jpg', f: 1 },
+  kopfHaeher: { n: 'der Eichelhäher', b: 'voegel/schnabel-eichelhaeher.jpg', f: 1 },
+  kopfKraehe: { n: 'die Krähe', b: 'voegel/schnabel-rabenkraehe.jpg', f: 1 },
+  collie: { n: 'der Border Collie', b: 'rallye/rasse-border-collie', f: 1 },
+  husky: { n: 'der Husky', b: 'rallye/rasse-husky', f: 1 },
+  bernhardiner: { n: 'der Bernhardiner', b: 'rallye/rasse-bernhardiner', f: 1 },
+  dackel: { n: 'der Dackel', b: 'rallye/rasse-dackel', f: 1 },
+  mops: { n: 'der Mops', b: 'rallye/rasse-mops', f: 1 },
+  chihuahua: { n: 'der Chihuahua', b: 'rallye/rasse-chihuahua', f: 1 },
+  dogge: { n: 'die Dogge', b: 'rallye/rasse-dogge', f: 1 },
+  schaeferhund: { n: 'der Schäferhund', b: 'rallye/rasse-schaeferhund', f: 1 },
+  labrador: { n: 'der Labrador', b: 'rallye/rasse-labrador', f: 1 },
+  pfuetze: { n: 'eine Pfütze', b: 'nestwerk/ort-pfuetze' },
+  klee: { n: 'der Klee', b: 'sammelflug/bluete-rotklee' },
+  gaensebluemchen: { n: 'das Gänseblümchen', b: 'sammelflug/bluete-gaense' },
+  schokolade: { n: 'die Schokolade', b: 'em:🍫' },
+  moehre: { n: 'die Möhre', b: 'em:🥕' },
+  apfel: { n: 'der Apfel', b: 'em:🍎' },
+  reis: { n: 'der Reis', b: 'em:🍚' },
+  mistbiene: { n: 'die Mistbiene', b: 'rallye/bestaeuber-mistbiene', f: 1 },
+  frischlinge: { n: 'die Frischlinge', b: 'haustier/wildschwein-frischlinge.jpg', f: 1 },
+  nacht: { n: 'die Wiese in der Nacht', b: 'rallye/wiese-nacht', f: 1 }
 };
 const ding = k => T[k] || O[k];
-const bild = k => B + ding(k).b + '.webp';
+const emBild = e => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="79" font-size="80" text-anchor="middle">${e}</text></svg>`);
+const bild = k => { const b = ding(k).b; return b.startsWith('em:') ? emBild(b.slice(3)) : B + b + (/\.jpg$/.test(b) ? '' : '.webp'); };
 const gross = s => s.charAt(0).toUpperCase() + s.slice(1);
 
-/* ---------- Wissensfragen: q = Frage, ok = richtig, nein = falsch, m = Satz danach, e = nicht mehr in „Mittel“, h = ab „Mittel“, h: 2 = nur „Knifflig“, z = großes Bild, k = Aufkleber ---------- */
+/* ---------- Wissensfragen: q = Frage, ok = richtig, nein = falsch, m = Satz danach, h = Stufe (ohne = Leicht, 2 = Mittel, 3 = Knifflig), z = großes Bild ---------- */
 const WISSEN = [
-  { q: 'Was frisst das Eichhörnchen gern?', z: 'eichhoernchen', ok: 'nuss', nein: ['zaun', 'stein', 'napf'], m: 'Mmh, eine Nuss!', e: 1 },
-  { q: 'Wohin fliegt die Biene?', z: 'biene', ok: 'blume', nein: ['zaun', 'stein', 'nuss'], m: 'Sie trinkt süßen Saft aus der Blume.', e: 1 },
-  { q: 'Was frisst die Amsel gern?', z: 'amsel', ok: 'wurm', nein: ['zaun', 'tanne', 'stein'], m: 'Einen Regenwurm!', e: 1 },
-  { q: 'Woraus frisst der Hund?', z: 'hund', ok: 'napf', nein: ['nest', 'teich', 'futterhaus'], m: 'Aus dem Napf!', e: 1 },
   { q: 'Was fängt die Schwalbe?', z: 'schwalbe', ok: 'muecken', nein: ['nuss', 'tanne', 'brot'], m: 'Sie fängt Mücken in der Luft.' },
   { q: 'Was frisst die Raupe?', z: 'raupe', ok: 'blaetter', nein: ['nuss', 'stein', 'napf'], m: 'Sie knabbert Blätter.' },
   { q: 'Was fressen Vögel im Winter gern?', z: 'meise', ok: 'knoedel', nein: ['brot', 'zaun', 'napf'], m: 'Das ist gutes Vogelfutter. Brot ist nicht gut für Vögel.' },
   { q: 'Was versteckt der Eichelhäher?', z: 'haeher', ok: 'eichel', nein: ['napf', 'mohn', 'brot'], m: 'Er versteckt Eicheln.' },
-  { q: 'Wo schläft der Igel im Winter?', z: 'igel', ok: 'laub', nein: ['teich', 'nest', 'futterhaus'], m: 'Unter dem Laub ist es schön warm.', e: 1 },
-  { q: 'Wo schwimmt die Ente?', z: 'ente', ok: 'teich', nein: ['tanne', 'laub', 'napf'], m: 'Auf dem Teich!', e: 1 },
-  { q: 'Wo wohnt der Regenwurm?', z: 'regenwurm', ok: 'erde', nein: ['futterhaus', 'tanne', 'nest'], m: 'In der Erde!', e: 1 },
   { q: 'Wo klopft der Specht?', z: 'specht', ok: 'baum', nein: ['teich', 'blume', 'laub'], m: 'Am Baum. Klopf, klopf!' },
   { q: 'Wo brütet die Meise?', z: 'meise', ok: 'kasten', nein: ['teich', 'napf', 'laub'], m: 'Im Nistkasten!' },
-  { q: 'Wer schlüpft aus diesen Eiern?', z: 'nest', ok: 'jungvoegel', nein: ['katze', 'hund', 'raupe'], m: 'Vogelkinder! Sie haben Hunger.', e: 1 },
-  { q: 'Was wird aus der Raupe?', z: 'raupe', ok: 'falter', nein: ['regenwurm', 'schwalbe', 'spinne'], m: 'Ein Schmetterling!', e: 1 },
   { q: 'Wer kommt aus der Puppe?', z: 'puppe', ok: 'falter', nein: ['marienkaefer', 'huhn', 'regenwurm'], m: 'Ein Schmetterling!' },
-  { q: 'Wer kann fliegen?', ok: 'schwalbe', nein: ['hund', 'katze', 'wildschwein'], e: 1 },
   { q: 'Wer kann nicht fliegen?', ok: 'hund', nein: ['hummel', 'schwalbe', 'falter'] },
   { q: 'Wer kann nicht fliegen?', ok: 'wildschwein', nein: ['fledermaus', 'libelle', 'storch'] },
-  { q: 'Wer ist ein Vogel?', ok: 'storch', nein: ['katze', 'falter', 'hund'], e: 1 },
-  { q: 'Wer schwimmt gern auf dem Teich?', ok: 'schwan', nein: ['huhn', 'katze', 'hummel'], e: 1 },
-  { q: 'Wer hat Stacheln?', ok: 'igel', nein: ['katze', 'huhn', 'regenwurm'], e: 1 },
   { q: 'Wer hat acht Beine?', ok: 'spinne', nein: ['hund', 'huhn', 'eichhoernchen'] },
-  { q: 'Wer hat keine Beine?', ok: 'regenwurm', nein: ['hund', 'huhn', 'spinne'], e: 1 },
-  { q: 'Wer hat schwarze Punkte?', ok: 'marienkaefer', nein: ['regenwurm', 'huhn', 'libelle'], e: 1 },
   { q: 'Wer hat einen langen roten Schnabel?', ok: 'storch', nein: ['huhn', 'amsel', 'elster'] },
   { q: 'Wer hat Federn?', ok: 'huhn', nein: ['hund', 'katze', 'spinne'] },
-  { q: 'Wer legt Eier?', ok: 'huhn', nein: ['hund', 'katze', 'eichhoernchen'], e: 1 },
   { q: 'Wer macht Honig?', ok: 'biene', nein: ['spinne', 'raupe', 'falter'] },
-  { q: 'Wer webt ein Netz?', ok: 'spinne', nein: ['huhn', 'marienkaefer', 'hund'], e: 1 },
   { q: 'Wer ist in der Nacht wach?', ok: 'fledermaus', nein: ['huhn', 'biene', 'storch'] },
   { q: 'Wer fliegt im Herbst nach Afrika?', ok: 'storch', nein: ['huhn', 'hund', 'regenwurm'] },
   { q: 'Wer hält Winterschlaf?', ok: 'igel', nein: ['huhn', 'hund', 'meise'] },
-  { q: 'Wer ist am kleinsten?', ok: 'marienkaefer', nein: ['wildschwein', 'storch', 'hund'], e: 1 },
-  { q: 'Wer ist am größten?', ok: 'wildschwein', nein: ['marienkaefer', 'hummel', 'schwalbe'], e: 1 },
   { q: 'Wer springt weit durchs Gras?', ok: 'heuschrecke', nein: ['regenwurm', 'raupe', 'spinne'] },
-  { q: 'Welcher Vogel ist ganz schwarz?', ok: 'amsel', nein: ['schwan', 'rotkehlchen', 'meise'], e: 1 },
-  { q: 'Welcher Vogel ist weiß?', ok: 'schwan', nein: ['amsel', 'rotkehlchen', 'meise'], e: 1 },
   { q: 'Wer hat eine orange Brust?', ok: 'rotkehlchen', nein: ['amsel', 'schwan', 'elster'] },
-  { q: 'Wer frisst Blattläuse?', ok: 'marienkaefer', nein: ['raupe', 'biene', 'regenwurm'], h: 1 },
-  { q: 'Wer hat sechs Beine?', ok: 'biene', nein: ['spinne', 'huhn', 'regenwurm'], m: 'Die Biene ist ein Insekt. Alle Insekten haben sechs Beine.', h: 1 },
-  { q: 'Wer gehört nicht zu den Insekten?', ok: 'spinne', nein: ['biene', 'marienkaefer', 'heuschrecke'], m: 'Die Spinne hat acht Beine, Insekten haben sechs.', h: 1 },
-  { q: 'Welcher Vogel bleibt im Winter bei uns?', ok: 'meise', nein: ['storch', 'schwalbe', 'kuckuck'], h: 1 },
-  { q: 'Wer legt sein Ei in ein fremdes Nest?', ok: 'kuckuck', nein: ['meise', 'huhn', 'schwan'], h: 1 },
-  { q: 'Wer ist mit dem Hund verwandt?', z: 'hund', ok: 'fuchs', nein: ['igel', 'hase', 'eichhoernchen'], m: 'Der Fuchs! Fuchs, Wolf und Hund gehören zusammen.', h: 1 },
-  { q: 'Wer baut sein Nest aus Lehm?', ok: 'schwalbe', nein: ['schwan', 'storch', 'specht'], h: 1 },
-  { q: 'Wer findet im Dunkeln den Weg mit den Ohren?', ok: 'fledermaus', nein: ['huhn', 'schwan', 'biene'], h: 1 },
-  { q: 'Wer war früher eine Raupe?', ok: 'falter', nein: ['libelle', 'spinne', 'heuschrecke'], h: 1 },
-  { q: 'Wer wächst im Wasser auf?', ok: 'libelle', nein: ['falter', 'biene', 'heuschrecke'], m: 'Die Libelle! Als Larve lebt sie im Teich.', h: 1 },
-  { q: 'Wessen Kind heißt Frischling?', ok: 'wildschwein', nein: ['hase', 'fuchs', 'storch'], h: 1 },
-  { q: 'Wessen Kind heißt Küken?', ok: 'huhn', nein: ['hund', 'katze', 'wildschwein'], h: 1 },
-  { q: 'Wessen Kind heißt Welpe?', ok: 'hund', nein: ['huhn', 'biene', 'storch'], h: 1 },
-  { q: 'Wer trinkt als Baby Milch?', ok: 'fledermaus', nein: ['storch', 'libelle', 'huhn'], m: 'Die Fledermaus! Sie ist kein Vogel.', h: 1 },
-  { q: 'Wer kann rückwärts fliegen?', ok: 'libelle', nein: ['storch', 'huhn', 'ente'], h: 1 },
-  { q: 'Wer schmeckt mit den Füßen?', ok: 'falter', nein: ['hund', 'igel', 'storch'], h: 1 },
-  { q: 'Wer macht die Erde locker?', ok: 'regenwurm', nein: ['biene', 'katze', 'libelle'], m: 'Der Regenwurm gräbt Gänge. Das ist gut für die Pflanzen.', h: 1 },
-  { q: 'Wer frisst gern Mäuse?', ok: 'fuchs', nein: ['ente', 'biene', 'hase'], h: 1 },
+  { q: 'Wer frisst Blattläuse?', ok: 'marienkaefer', nein: ['raupe', 'biene', 'regenwurm'] },
+  { q: 'Wer hat sechs Beine?', ok: 'biene', nein: ['spinne', 'huhn', 'regenwurm'], m: 'Die Biene ist ein Insekt. Alle Insekten haben sechs Beine.' },
+  { q: 'Wer gehört nicht zu den Insekten?', ok: 'spinne', nein: ['biene', 'marienkaefer', 'heuschrecke'], m: 'Die Spinne hat acht Beine, Insekten haben sechs.' },
+  { q: 'Welcher Vogel bleibt im Winter bei uns?', ok: 'meise', nein: ['storch', 'schwalbe', 'kuckuck'] },
+  { q: 'Wer legt sein Ei in ein fremdes Nest?', ok: 'kuckuck', nein: ['meise', 'huhn', 'schwan'] },
+  { q: 'Wer ist mit dem Hund verwandt?', z: 'hund', ok: 'fuchs', nein: ['igel', 'hase', 'eichhoernchen'], m: 'Der Fuchs! Fuchs, Wolf und Hund gehören zusammen.' },
+  { q: 'Wer baut sein Nest aus Lehm?', ok: 'schwalbe', nein: ['schwan', 'storch', 'specht'] },
+  { q: 'Wer findet im Dunkeln den Weg mit den Ohren?', ok: 'fledermaus', nein: ['huhn', 'schwan', 'biene'] },
+  { q: 'Wer war früher eine Raupe?', ok: 'falter', nein: ['libelle', 'spinne', 'heuschrecke'] },
+  { q: 'Wer wächst im Wasser auf?', ok: 'libelle', nein: ['falter', 'biene', 'heuschrecke'], m: 'Die Libelle! Als Larve lebt sie im Teich.' },
+  { q: 'Wessen Kind heißt Frischling?', ok: 'wildschwein', nein: ['hase', 'fuchs', 'storch'] },
+  { q: 'Wessen Kind heißt Küken?', ok: 'huhn', nein: ['hund', 'katze', 'wildschwein'] },
+  { q: 'Wessen Kind heißt Welpe?', ok: 'hund', nein: ['huhn', 'biene', 'storch'] },
+  { q: 'Wer trinkt als Baby Milch?', ok: 'fledermaus', nein: ['storch', 'libelle', 'huhn'], m: 'Die Fledermaus! Sie ist kein Vogel.' },
+  { q: 'Wer kann rückwärts fliegen?', ok: 'libelle', nein: ['storch', 'huhn', 'ente'] },
+  { q: 'Wer schmeckt mit den Füßen?', ok: 'falter', nein: ['hund', 'igel', 'storch'] },
+  { q: 'Wer macht die Erde locker?', ok: 'regenwurm', nein: ['biene', 'katze', 'libelle'], m: 'Der Regenwurm gräbt Gänge. Das ist gut für die Pflanzen.' },
+  { q: 'Wer frisst gern Mäuse?', ok: 'fuchs', nein: ['ente', 'biene', 'hase'] },
   { q: 'Wen darf man streicheln, wenn man vorher fragt?', ok: 'hund', nein: ['wildschwein', 'spinne', 'fuchs'], m: 'Den Hund. Aber immer zuerst fragen!' },
-  /* Knifflig: Ökologie und Verhalten */
+  /* Mittel: Ökologie und Verhalten */
   ...[
     ['Wer hilft im Garten gegen Blattläuse?', '', 'larve', 'raupe regenwurm heuschrecke', 'Die Larve vom Marienkäfer! Sie frisst viele hundert Blattläuse.'],
     ['Was wird aus dieser Larve?', 'larve', 'marienkaefer', 'falter libelle heuschrecke', 'Ein Marienkäfer! Vorher wird sie noch eine Puppe.'],
@@ -416,9 +450,75 @@ const WISSEN = [
     ['Wer frisst nur Pflanzen?', '', 'hase', 'fuchs spinne igel', 'Der Hase! Er frisst Gras, Kräuter und Knospen.'],
     ['Wer frisst Eicheln, Würmer und auch Mäuse?', '', 'wildschwein', 'hase schwan heuschrecke', 'Das Wildschwein! Es ist ein Allesfresser.'],
     ['Wer braucht alte, tote Bäume im Wald?', '', 'specht', 'gans schwan hase', 'Der Specht! Im toten Holz findet er Käferlarven.']
-  ].map(([q, z, ok, nein, m]) => ({ q, z, ok, nein: nein.split(' '), m, h: 2 }))
+  ].map(([q, z, ok, nein, m]) => ({ q, z, ok, nein: nein.split(' '), m, h: 2 })),
+  /* Knifflig: aus der leichten Rallye, von Micha am 30.12.2026 durchgesehen */
+  ...[
+    ['Wer legt keine Eier?', '', 'igel', 'ente storch falter', 'Der Igel! Igelkinder kommen lebend zur Welt und trinken Milch.'],
+    ['Welcher Schnabel knackt harte Kerne?', '', 'snKern', 'snEis snEnte snMeise', 'Der Kernbeißer! Sein Schnabel ist stark wie eine Zange.'],
+    ['Wessen Nest liegt am Boden?', '', 'ente', 'storch specht elster', 'Die Ente! Das braune Weibchen ist dort gut getarnt.'],
+    ['Wer passt in keine Baumhöhle?', '', 'storch', 'specht meise star', 'Der Storch! Sein Nest kann so schwer werden wie ein kleines Auto.'],
+    ['Wer legt die größten Eier?', '', 'storch', 'meise amsel schwalbe', 'Der Storch! Großer Vogel, großes Ei.'],
+    ['Welcher Vogel brütet gern im Kuhstall?', '', 'schwalbe', 'specht storch ente', 'Die Schwalbe! Im Stall gibt es viele Fliegen.'],
+    ['Was braucht die Schwalbe für ihr Nest?', 'schwalbe', 'pfuetze', 'brot nuss zaun', 'Eine Pfütze! Dort holt sie feuchten Lehm.'],
+    ['Wer fliegt so leise, dass die Maus nichts hört?', '', 'eule', 'storch ente huhn', 'Die Eule! Ihre Federn sind ganz weich.'],
+    ['Wem gehört dieser Kopf?', 'kopfStar', 'star', 'amsel kraehe kleiber', 'Der Star! Seine Federn glänzen und haben helle Punkte.'],
+    ['Wem gehört dieser Kopf?', 'kopfHaeher', 'haeher', 'buchfink kleiber taube', 'Der Eichelhäher! Er vergräbt im Herbst tausende Eicheln.'],
+    ['Wem gehört dieser Kopf?', 'kopfKraehe', 'kraehe', 'amsel star elster', 'Die Krähe! Ihr Schnabel ist schwarz und kräftig.'],
+    ['Wer hat die meisten Beine?', '', 'assel', 'spinne biene heuschrecke', 'Die Assel! Sie hat vierzehn Beine.'],
+    ['Wer gehört nicht dazu?', '', 'regenwurm', 'hummel libelle falter', 'Der Regenwurm! Alle anderen können fliegen.'],
+    ['Wer ist am schwersten?', '', 'hummel', 'biene marienkaefer ameise', 'Die Hummel! Sie ist dick und trägt einen Pelz.'],
+    ['Was wird aus dieser Raupe zuerst?', 'raupe2', 'puppe', 'ei falter2 nest', 'Eine Puppe! Darin verwandelt sie sich in einen Schmetterling.'],
+    ['Aus welcher Blume wird eine Pusteblume?', '', 'loewenzahn', 'mohn klee gaensebluemchen', 'Aus dem Löwenzahn! Jeder kleine Schirm trägt einen Samen.'],
+    ['Wer macht Musik, ohne den Mund aufzumachen?', '', 'heuschrecke', 'raupe regenwurm schnecke', 'Die Heuschrecke! Sie reibt Beine oder Flügel aneinander.'],
+    ['Wer beschützt die Blattläuse?', '', 'ameise', 'marienkaefer spinne libelle', 'Die Ameise! Sie bekommt dafür süßen Saft.'],
+    ['Wer sitzt still in der Blüte und wartet auf Beute?', '', 'spinne', 'biene hummel falter', 'Die Spinne! Kommt eine Fliege, packt sie zu.'],
+    ['Wer trägt Blütenstaub an den Beinen nach Hause?', '', 'hummel', 'spinne libelle marienkaefer', 'Die Hummel! Damit füttert sie ihre Larven.'],
+    ['Wo leben die meisten Libellen?', 'libelle', 'teich', 'laub zaun nest', 'Am Teich! Ihre Larven wachsen im Wasser auf.'],
+    ['Wer sucht nachts im Garten nach Käfern und Schnecken?', '', 'igel', 'hase eichhoernchen schwalbe', 'Der Igel! Darum freut sich jeder Gärtner über ihn.'],
+    ['Wessen Kind heißt Fohlen?', '', 'pferd', 'kuh ziege hund', 'Das Pferd! Ein Fohlen kann schon bald nach der Geburt stehen.'],
+    ['Wessen Kind heißt Kalb?', '', 'kuh', 'pferd schaf schwein', 'Die Kuh! Erst wenn sie ein Kalb bekommen hat, gibt sie Milch.'],
+    ['Wessen Kind heißt Lamm?', '', 'schaf', 'schwein pferd huhn', 'Das Schaf! Es erkennt sein Lamm an der Stimme.'],
+    ['Wessen Kind heißt Ferkel?', '', 'schwein', 'schaf kuh katze', 'Das Schwein! Es stammt vom Wildschwein ab.'],
+    ['Wer kaut sein Futter zweimal?', '', 'kuh', 'pferd hund schwein', 'Die Kuh! Sie holt das Gras wieder hoch und kaut noch einmal.'],
+    ['Wer kann im Stehen schlafen?', '', 'pferd', 'hund katze igel', 'Das Pferd! So kann es bei Gefahr sofort losrennen.'],
+    ['Welches Tier lebte zuerst beim Menschen?', '', 'hund', 'huhn kuh pferd', 'Der Hund! Schon vor mehr als fünfzehntausend Jahren.'],
+    ['Welcher Hund hütet Schafe?', '', 'collie', 'mops chihuahua dackel', 'Der Border Collie! Er lenkt die Schafe mit seinem Blick.'],
+    ['Welcher Hund zieht im Schnee den Schlitten?', '', 'husky', 'mops dackel chihuahua', 'Der Husky! Er hat ein dickes Fell und viel Ausdauer.'],
+    ['Welcher Hund passt in einen Dachsbau?', '', 'dackel', 'dogge bernhardiner schaeferhund', 'Der Dackel! Mit seinen kurzen Beinen kommt er gut hinein.'],
+    ['Welcher Hund suchte früher Menschen im Schnee?', '', 'bernhardiner', 'mops dackel chihuahua', 'Der Bernhardiner! Er ist groß und stark.'],
+    ['Welcher Hund hilft oft blinden Menschen?', '', 'labrador', 'chihuahua dackel mops', 'Der Labrador! Er ist ruhig und lernt gern.'],
+    ['Welcher Hund bekommt oft schlecht Luft?', '', 'mops', 'husky dackel schaeferhund', 'Der Mops! Menschen haben ihm die platte Nase angezüchtet.'],
+    ['Was darf ein Hund nie fressen?', 'hund', 'schokolade', 'moehre apfel reis', 'Schokolade! Sie ist für Hunde giftig.'],
+    ['Wer legt sich keinen Vorrat an?', '', 'igel', 'eichhoernchen haeher maus', 'Der Igel! Er frisst sich lieber dick und schläft.'],
+    ['Wer ist leicht wie ein Brief und fliegt nach Afrika?', '', 'schwalbe', 'storch ente taube', 'Die Schwalbe! Sie wiegt nur etwa zwanzig Gramm.'],
+    ['Welches Blatt ist gerade erst vom Baum gefallen?', '', 'blatt1', 'blatt2 blatt3 blatt4', 'Das frische Blatt! Später bekommt es Löcher und wird zu Erde.'],
+    ['Was kann einmal ein Baum werden?', '', 'eichel', 'mohn loewenzahn stein', 'Die Eichel! Daraus wächst eine Eiche.'],
+    ['Es gibt sehr viele Eicheln. Von wem gibt es bald mehr?', 'eichel', 'maus', 'schwalbe libelle frosch', 'Mäuse! Und danach gibt es auch mehr Eulen und Füchse.'],
+    ['Eine Spur im Schnee endet mitten im Feld. Wer war das?', '', 'amsel', 'hase fuchs katze', 'Die Amsel! Sie ist einfach weggeflogen.'],
+    ['Eine Spur im Schnee endet am Baum. Wer war das?', 'baum', 'eichhoernchen', 'hase igel wildschwein', 'Das Eichhörnchen! Es ist hinaufgeklettert.'],
+    ['Wer hört eine Maus unter dem Schnee?', '', 'fuchs', 'huhn ente hase', 'Der Fuchs! Dann springt er im hohen Bogen darauf.'],
+    ['Wer macht die kleinste Spur im Schnee?', '', 'maus', 'fuchs hase ente', 'Die Maus! Sie wohnt sogar unter dem Schnee.'],
+    ['Wer muss sich erst in der Sonne aufwärmen?', '', 'eidechse', 'hund amsel fuchs', 'Die Eidechse! Ihr Körper macht selbst kaum Wärme.'],
+    ['Wer liegt im Winter starr in seinem Versteck?', '', 'frosch', 'fuchs hase amsel', 'Der Frosch! Im Frühling wird er wieder munter.'],
+    ['Wen triffst du im Winter nicht im Garten?', '', 'libelle', 'amsel meise eichhoernchen', 'Die Libelle! Ihre Larven warten unten im Teich.'],
+    ['Wer bekommt im Winter kein dickes Fell?', '', 'ente', 'fuchs wildschwein hase', 'Die Ente! Sie hat Federn und kein Fell.'],
+    ['Wer hat eine blaue Mütze?', '', 'blaumeise', 'meise spatz amsel', 'Die Blaumeise! Sie ist kleiner als die Kohlmeise.'],
+    ['Wer hat ein rotes Gesicht?', '', 'stieglitz', 'meise taube kleiber', 'Der Stieglitz! Er frisst gern die Samen der Disteln.'],
+    ['Wer hat eine schwarze Kappe und einen roten Bauch?', '', 'gimpel', 'rotkehlchen meise stieglitz', 'Der Gimpel! So rot ist nur das Männchen.'],
+    ['Wer trägt eine schwarze Augenbinde?', '', 'kleiber', 'amsel taube rotkehlchen', 'Der Kleiber! Er sieht aus wie ein kleiner Räuber.'],
+    ['Wer trägt ein schwarzes Lätzchen?', '', 'spatz', 'taube star rotkehlchen', 'Der Spatz! Nur das Männchen hat es.'],
+    ['Wer ist über und über gepunktet?', '', 'star', 'kraehe taube amsel', 'Der Star! Im Herbst und Winter sieht man die Punkte am besten.'],
+    ['Wer hat eine rote Hose an?', '', 'specht', 'elster meise star', 'Der Buntspecht! Unter dem Schwanz ist er knallrot.'],
+    ['Wer hat blaue Federn am Flügel?', '', 'haeher', 'buchfink taube spatz', 'Der Eichelhäher! An den blauen Federn erkennst du ihn.'],
+    ['Wer gurrt?', '', 'taube', 'specht meise rotkehlchen', 'Die Taube! Beim Laufen nickt sie mit dem Kopf.'],
+    ['Wer ist mit der Krähe verwandt?', 'kraehe', 'elster', 'amsel taube star', 'Die Elster! Auch der Eichelhäher gehört zur Familie.'],
+    ['Wer pickt lieber unten am Boden?', '', 'taube', 'blaumeise kleiber specht', 'Die Taube! Für den Meisenknödel ist sie zu schwer.'],
+    ['Wer hängt gern kopfüber am Meisenknödel?', 'knoedel', 'blaumeise', 'taube amsel kraehe', 'Die Blaumeise! Sie ist klein, leicht und geschickt.'],
+    ['Vor wem haben die Vögel am Futterhaus Angst?', 'futterhaus', 'katze', 'igel hase regenwurm', 'Vor der Katze! Darum steht das Futterhaus am besten frei.'],
+    ['Was mag die Amsel im Winter besonders gern?', 'amsel', 'apfel', 'nuss eichel stein', 'Einen Apfel! Ihr Schnabel ist für Weiches gemacht.']
+  ].map(([q, z, ok, nein, m]) => ({ q, z, ok, nein: nein.split(' '), m, h: 3 }))
 ];
-/* Knifflig: Warum-Fragen mit drei Antworten, die auch vorgelesen werden. [Bild, Frage, richtig, falsch, falsch] */
+/* Mittel: Warum-Fragen mit drei Antworten, die auch vorgelesen werden. [Bild, Frage, richtig, falsch, falsch] */
 const WARUM = [
   ['schwalbe', 'Warum fliegt die Schwalbe im Herbst fort?', 'Im Winter findet sie keine Mücken.', 'Sie mag keinen Schnee.', 'Sie will Urlaub machen.'],
   ['igel', 'Warum schläft der Igel den ganzen Winter?', 'Er findet im Winter kaum Futter.', 'Er hat Angst vor dem Schnee.', 'Er ist vom Sommer so müde.'],
@@ -448,7 +548,57 @@ const WARUM = [
   ['jungvoegel', 'Ein junger Vogel mit Federn sitzt im Gras. Was machst du?', 'Ich lasse ihn sitzen. Seine Eltern füttern ihn.', 'Ich nehme ihn mit nach Hause.', 'Ich werfe ihn in die Luft.'],
   ['wildbiene', 'Womit hilfst du den Wildbienen?', 'Mit vielen heimischen Blumen.', 'Mit einem kurzen Rasen.', 'Mit einer hellen Lampe.']
 ];
-/* Knifflig: drei richtige unter sechs Bildern */
+/* Knifflig: wie oben, dazu ein Satz nach der Antwort */
+const WARUM3 = [
+  ['nest', 'Wie sieht das Ei vom Kuckuck aus?', 'Fast wie die anderen Eier im Nest.', 'Es ist knallrot.', 'Es ist riesengroß.', 'Darum merken die Pflegeeltern oft nichts.'],
+  ['huhn', 'Warum dreht die Henne ihre Eier um?', 'Alle Seiten sollen warm werden.', 'Dann glänzen sie schöner.', 'Ihr ist langweilig.', 'So wächst das Küken gut.'],
+  ['kasten', 'Warum ist das Loch im Nistkasten so klein?', 'Große Vögel passen nicht hinein.', 'Innen ist es dann heller.', 'Es sieht schöner aus.', 'So bleiben die Meisenkinder sicher.'],
+  ['meise', 'Warum hackt die Meise gegen den Spiegel?', 'Sie glaubt, da sitzt ein Gegner.', 'Sie findet sich schön.', 'Der Spiegel schmeckt gut.', 'Sie erkennt sich nicht selbst.'],
+  ['nest', 'Die Meise legt neun Eier, der Storch nur vier. Warum?', 'Viele junge Meisen sterben früh.', 'Störche können nicht zählen.', 'Meisen haben mehr Platz.', 'Nur wenige überleben das erste Jahr.'],
+  ['nest', 'Das Küken im Ei braucht Luft. Woher kommt sie?', 'Durch winzige Löcher in der Schale.', 'Das Küken hält die Luft an.', 'Die Mutter pustet sie hinein.', 'Die Schale hat tausende kleine Löcher.'],
+  ['marienkaefer', 'Es gibt keine Marienkäfer mehr. Was passiert?', 'Es gibt mehr Blattläuse.', 'Es gibt mehr Schmetterlinge.', 'Es passiert gar nichts.', 'Ein Käfer frisst viele hundert Blattläuse.'],
+  ['mistbiene', 'Diese Fliege sieht aus wie eine Biene. Wozu?', 'Ihre Feinde halten Abstand.', 'Sie will Honig stehlen.', 'Sie will im Bienenstock wohnen.', 'Sie tut nur gefährlich. Stechen kann sie nicht.'],
+  ['wiese', 'Eine Wiese wird nie mehr gemäht. Was wächst dort nach vielen Jahren?', 'Büsche und Bäume.', 'Nur noch Gras.', 'Gar nichts mehr.', 'Am Ende ist dort ein Wald.'],
+  ['libelle', 'Früh am Morgen sitzt die Libelle ganz still. Warum?', 'Sie muss sich erst aufwärmen.', 'Sie wartet auf Regen.', 'Sie hat zu viel gefressen.', 'Mit kalten Muskeln kann sie nicht fliegen.'],
+  ['frischlinge', 'Die Kinder vom Wildschwein haben Streifen. Wozu?', 'So sieht man sie im Wald schlecht.', 'So frieren sie nicht.', 'So kann man sie besser zählen.', 'Licht und Schatten im Wald sind auch gestreift.'],
+  ['katze', 'Wozu hat die Katze Schnurrhaare?', 'Zum Tasten im Dunkeln.', 'Zum Putzen.', 'Zum Schnurren.', 'Sie spürt damit, ob sie durch eine Lücke passt.'],
+  ['katze', 'Warum reibt die Katze ihren Kopf an dir?', 'Sie gibt dir ihren Duft.', 'Sie will dich wegschieben.', 'Sie hat Kopfweh.', 'Für sie gehörst du zur Familie.'],
+  ['katze', 'Warum macht die Katze einen Buckel?', 'Sie will größer aussehen.', 'Ihr ist zu warm.', 'Sie will gleich schlafen.', 'So erschreckt sie andere Tiere.'],
+  ['hund', 'Warum hechelt der Hund, wenn es heiß ist?', 'So kühlt er sich ab.', 'Er hat großen Hunger.', 'Er übt das Bellen.', 'Schwitzen kann er fast nur an den Pfoten.'],
+  ['schaf', 'Das Schaf hat die Augen an der Seite. Wozu?', 'So sieht es fast rundherum.', 'So schläft es besser.', 'So sieht es im Dunkeln.', 'Dann entdeckt es den Wolf früher.'],
+  ['wolf', 'Warum kamen die Wölfe früher zu den Menschen?', 'Dort lagen Essensreste.', 'Sie wollten am Feuer sitzen.', 'Sie hatten sich verlaufen.', 'So begann vor langer Zeit die Freundschaft mit dem Hund.'],
+  ['nacht', 'Wie finden Zugvögel in der Nacht den Weg?', 'Mit den Sternen.', 'Mit den Straßenlaternen.', 'Mit einer Landkarte.', 'Sie spüren auch das Magnetfeld der Erde.'],
+  ['blatt1', 'Warum werden die Blätter im Herbst gelb?', 'Der Baum holt das Grün zurück.', 'Die Sonne malt sie an.', 'Sie sind verrostet.', 'Das Gelb war schon vorher da, nur versteckt.'],
+  ['blatt1', 'Warum werfen viele Bäume im Herbst ihr Laub ab?', 'Sonst vertrocknen sie im Winter.', 'Das Laub ist ihnen zu schwer.', 'Der Igel hat sie darum gebeten.', 'Blätter verdunsten viel Wasser.'],
+  ['ente', 'Warum friert die Ente auf dem Eis nicht fest?', 'Ihre Füße sind selbst eiskalt.', 'Sie trägt dicke Socken.', 'Sie hüpft immer hin und her.', 'Kalte Füße tauen das Eis nicht an.'],
+  ['meise', 'Warum plustert sich die Meise bei Kälte auf?', 'Die Luft in den Federn hält warm.', 'Sie hat zu viel gefressen.', 'Sie will gleich losfliegen.', 'Das wirkt wie eine dicke Daunenjacke.'],
+  ['igel', 'Wie schnell schlägt das Herz vom Igel im Winterschlaf?', 'Ganz langsam.', 'So schnell wie deins.', 'Viel schneller als deins.', 'Es schlägt nur ein paar Mal in der Minute.'],
+  ['teich', 'Warum schwimmt das Eis oben auf dem Teich?', 'Eis ist leichter als Wasser.', 'Die Fische schieben es hoch.', 'Oben ist mehr Platz.', 'Darum können die Fische unten überleben.'],
+  ['hase', 'Der Hase hat große Hinterpfoten. Wobei hilft das im Schnee?', 'Er sinkt nicht so tief ein.', 'Er bleibt ganz trocken.', 'Er kann besser hören.', 'Sie wirken wie Schneeschuhe.'],
+  ['biene', 'Was machen die Honigbienen im Winter?', 'Sie wärmen sich gegenseitig.', 'Sie fliegen nach Afrika.', 'Sie halten Winterschlaf.', 'Die Königin sitzt in der warmen Mitte.'],
+  ['specht', 'Der Specht klemmt einen Zapfen in den Baum. Wozu?', 'So kann er ihn gut aufhacken.', 'Er schmückt den Baum.', 'Er baut eine Haustür.', 'So kommt er an die Samen.'],
+  ['futterhaus', 'Alle Vögel sind plötzlich vom Futterhaus weg. Warum?', 'Ein Sperber ist da.', 'Sie machen Mittagspause.', 'Es ist ihnen zu hell.', 'Dann hilft nur: Schnell in die Hecke!']
+];
+/* Knifflig: Wer bin ich? [Tier, vier Hinweise vom schwersten zum leichtesten] */
+const RAETSEL = [
+  ['igel', 'Ich bin nachts unterwegs.', 'Ich fresse gern Käfer.', 'Im Winter schlafe ich.', 'Ich habe Stacheln.'],
+  ['eichhoernchen', 'Ich baue mir ein rundes Nest.', 'Ich springe von Ast zu Ast.', 'Ich vergrabe Vorräte.', 'Mein Schwanz ist buschig, und ich liebe Nüsse.'],
+  ['fledermaus', 'Ich höre besser, als ich sehe.', 'Ich fange Mücken.', 'Ich kann fliegen und bin kein Vogel.', 'Ich schlafe mit dem Kopf nach unten.'],
+  ['fuchs', 'Ich wohne in einem Bau.', 'Ich fange Mäuse.', 'In Geschichten bin ich schlau.', 'Ich bin rot und habe eine weiße Schwanzspitze.'],
+  ['hase', 'Ich schlafe in einer Mulde.', 'Ich fresse Gras und Kräuter.', 'Ich renne im Zickzack.', 'Ich habe lange Ohren.'],
+  ['maus', 'Ich habe viele Kinder und viele Feinde.', 'Ich knabbere gern Samen.', 'Ich wohne in einem kleinen Loch.', 'Die Katze jagt mich.'],
+  ['storch', 'Ich bin sehr groß.', 'Ich fliege nach Afrika.', 'Ich fange Frösche und Mäuse.', 'Ich klappere mit dem roten Schnabel.'],
+  ['schwalbe', 'Ich fresse im Fliegen.', 'Ich fliege nach Afrika.', 'Mein Nest ist aus Lehm.', 'Mein Schwanz hat zwei lange Spitzen.'],
+  ['specht', 'Ich habe eine lange Zunge.', 'Ich sitze senkrecht am Stamm.', 'Ich wohne in einer Baumhöhle.', 'Ich trommle.'],
+  ['amsel', 'Ich singe abends auf dem Dach.', 'Meine Frau ist braun.', 'Ich ziehe Würmer aus dem Rasen.', 'Ich bin schwarz mit gelbem Schnabel.'],
+  ['haeher', 'Ich warne den ganzen Wald.', 'Ich kann Stimmen nachmachen.', 'Ich habe blaue Federn.', 'Ich vergrabe Eicheln.'],
+  ['kleiber', 'Ich klebe mein Loch mit Lehm zu.', 'Ich verstecke Futter in der Rinde.', 'Ich trage eine schwarze Augenbinde.', 'Ich laufe kopfüber den Baum hinunter.'],
+  ['biene', 'Ich habe viele tausend Schwestern.', 'Ich tanze, um den Weg zu zeigen.', 'Ich besuche Blüten.', 'Ich mache Honig.'],
+  ['ameise', 'Ich habe viele tausend Schwestern.', 'Ich folge einer Duftspur.', 'Ich bin sehr stark.', 'Ich wohne in einem großen Hügel.'],
+  ['libelle', 'Als Kind lebte ich im Wasser.', 'Ich kann rückwärts fliegen.', 'Ich jage am Teich.', 'Ich habe vier lange, durchsichtige Flügel.'],
+  ['spinne', 'Ich bin kein Insekt.', 'Ich fange Fliegen.', 'Ich habe acht Beine.', 'Ich spinne ein Netz.']
+];
+/* Mittel und Knifflig: drei richtige unter sechs Bildern */
 const ALLE = [
   { q: 'Wer hat sechs Beine?', ja: 'biene marienkaefer heuschrecke falter libelle hummel ohrwurm', nein: 'spinne assel regenwurm meise igel' },
   { q: 'Wer fliegt im Winter nach Süden?', ja: 'storch schwalbe kuckuck', nein: 'meise specht elster haeher kleiber' },
@@ -473,8 +623,8 @@ const STIMMT = [
   ['fuchs', 'Der Fuchs hat Federn.', 0, 'Nein, er hat ein Fell.'], ['hase', 'Der Hase hat lange Ohren.', 1, 'Damit hört er sehr gut.'],
   ['amsel', 'Die Amsel frisst Regenwürmer.', 1, 'Sie zieht sie aus der Wiese.'], ['rotkehlchen', 'Das Rotkehlchen hat eine blaue Brust.', 0, 'Nein, seine Brust ist orange.']
 ];
-/* Knifflig */
-const STIMMT3 = [
+/* Mittel */
+const STIMMT2 = [
   ['libelle', 'Die Libelle kann Menschen stechen.', 0, 'Nein, sie hat keinen Stachel.'], ['igel', 'Der Igel darf Milch trinken.', 0, 'Nein, davon wird er krank. Er braucht nur Wasser.'],
   ['fuchs', 'Der Fuchs lebt auch mitten in der Stadt.', 1, 'Dort findet er viel zu fressen.'], ['spinne', 'Spinnen sind nützlich.', 1, 'Sie fangen viele Mücken und Fliegen.'],
   ['regenwurm', 'Aus einem geteilten Regenwurm werden zwei Würmer.', 0, 'Nein, das ist ein Märchen. Höchstens das vordere Stück überlebt.'], ['biene', 'Ohne Bienen gibt es weniger Äpfel.', 1, 'Sie bestäuben die Apfelblüten.'],
@@ -485,6 +635,33 @@ const STIMMT3 = [
   ['assel', 'Die Assel ist mit den Krebsen verwandt.', 1, 'Sie atmet sogar mit Kiemen.'], ['lehmnest', 'Die Schwalbe kommt zu ihrem alten Nest zurück.', 1, 'Sie bessert es im Frühling aus.'],
   ['specht', 'Der Specht bekommt vom Klopfen Kopfweh.', 0, 'Nein, sein Kopf ist dafür gebaut.'], ['storch', 'Der Storch baut jedes Jahr ein neues Nest.', 0, 'Nein, er baut am alten Nest immer weiter.'],
   ['raupe', 'Jede Raupe frisst alle Pflanzen.', 0, 'Nein, viele Raupen mögen nur ganz bestimmte Blätter.'], ['katze', 'Katzen sind gefährlich für junge Vögel.', 1, 'Im Frühling bleiben sie am besten oft im Haus.']
+];
+/* Knifflig */
+const STIMMT3 = [
+  ['schnecke', 'Die Schnecke kann aus ihrem Haus ausziehen.', 0, 'Nein, das Haus ist an ihr festgewachsen.'],
+  ['schnecke', 'Schnecken haben tausende winzige Zähne.', 1, 'Sie sitzen auf ihrer Zunge.'],
+  ['kuh', 'Der Magen der Kuh hat vier Teile.', 1, 'So kann sie sogar hartes Gras verdauen.'],
+  ['pferd', 'Pferde laufen auf den Zehenspitzen.', 1, 'Der Huf ist ein riesiger Zehennagel.'],
+  ['katze', 'Katzen schmecken nichts Süßes.', 1, 'Sie fressen Fleisch und brauchen das nicht.'],
+  ['hund', 'Hunde sehen Farben genau wie wir.', 0, 'Nein, Rot und Grün können sie kaum unterscheiden.'],
+  ['huhn', 'Ohne Hahn legt das Huhn keine Eier.', 0, 'Nein, den Hahn braucht es nur für die Küken.'],
+  ['schwein', 'Schweine sind dumm.', 0, 'Nein, sie lernen so gut wie Hunde.'],
+  ['schwalbe', 'Schwalben können im Fliegen trinken.', 1, 'Sie streifen dabei über das Wasser.'],
+  ['storch', 'Beim Storch brütet auch der Vater.', 1, 'Die Eltern wechseln sich ab.'],
+  ['nest', 'Küken haben ein Werkzeug am Schnabel.', 1, 'Mit dem Eizahn knacken sie die Schale.'],
+  ['taube', 'Tauben können fast rundherum sehen.', 1, 'Ihre Augen sitzen seitlich am Kopf.'],
+  ['elster', 'Federn sind aus Horn, so wie deine Fingernägel.', 1, 'Auch der Schnabel ist außen aus Horn.'],
+  ['wildbiene', 'Alle Bienen leben in einem Bienenstock.', 0, 'Nein, die meisten Bienenarten leben allein.'],
+  ['marienkaefer', 'Es gibt auch gelbe Marienkäfer.', 1, 'Manche sind sogar schwarz.'],
+  ['falter', 'Manche Schmetterlinge fliegen bis nach Afrika.', 1, 'Der Distelfalter schafft diese Reise.'],
+  ['eichhoernchen', 'Das Eichhörnchen findet alle Nüsse wieder.', 0, 'Nein, aus den vergessenen wachsen neue Sträucher.'],
+  ['kuckuck', 'Der junge Kuckuck fliegt mit seinen Eltern nach Afrika.', 0, 'Nein, er fliegt ganz allein. Der Weg ist ihm angeboren.'],
+  ['frosch', 'Frösche können unter dem Eis überwintern.', 1, 'Dort atmen sie durch die Haut.'],
+  ['igel', 'Im Winterschlaf wird der Igel ganz kalt.', 1, 'Er ist dann nur noch etwa fünf Grad warm.'],
+  ['spatz', 'Spatzen baden gern im Staub.', 1, 'Das hilft gegen Milben.'],
+  ['kasten', 'Nistkästen putzt man im Herbst.', 1, 'So verschwinden Flöhe und Milben.'],
+  ['sperber', 'Der Sperber ist böse.', 0, 'Nein, auch er muss seine Kinder füttern.'],
+  ['meise', 'Eine Meise ist so schwer wie eine Tafel Schokolade.', 0, 'Nein, sie wiegt nur so viel wie ein kleiner Riegel davon.']
 ];
 /* Welcher Satz passt? [Bild, richtiger Satz, zwei falsche] */
 const SAETZE = [
@@ -502,7 +679,7 @@ const REIHEN = [
   { q: 'Was kommt zuerst? Tippe der Reihe nach!', l: ['ei', 'raupe2', 'puppe', 'falter2'], m: 'Erst das Ei, dann die Raupe, dann die Puppe, dann der Schmetterling.', k: 'falter' },
   { q: 'Was kommt zuerst? Tippe der Reihe nach!', l: ['nestleer', 'nest', 'jungvoegel'], m: 'Erst das Nest, dann die Eier, dann die Vogelkinder.', k: 'amsel' },
   ...[['marienkaefer', 'meise', 'hase', 'wildschwein'], ['biene', 'amsel', 'fuchs', 'wildschwein'], ['hummel', 'eichhoernchen', 'hund', 'wildschwein']].map(l => ({ q: 'Fang beim kleinsten Tier an! Das größte kommt zuletzt.', l, m: 'Jetzt stehen sie richtig.', k: l[1] })),
-  /* Knifflig: Nahrungsketten und Kreislauf */
+  /* ab Mittel: Nahrungsketten und Kreislauf */
   { h: 1, q: 'Wer frisst wen? Fang bei der Pflanze an!', l: ['blaetter', 'raupe', 'meise', 'sperber'], m: 'Die Raupe frisst das Blatt, die Meise frisst die Raupe, und der Sperber fängt die Meise.', k: 'meise' },
   { h: 1, q: 'Wer frisst wen? Fang bei der Pflanze an!', l: ['blatt2', 'regenwurm', 'amsel', 'sperber'], m: 'Der Regenwurm frisst das alte Blatt, die Amsel frisst den Wurm, und der Sperber fängt die Amsel.', k: 'amsel' },
   { h: 1, q: 'Wer frisst wen? Fang bei der Pflanze an!', l: ['blume', 'falter', 'spinne', 'meise'], m: 'Der Schmetterling trinkt an der Blume, die Spinne fängt ihn, und die Meise frisst die Spinne.', k: 'spinne' },
@@ -516,7 +693,6 @@ const LUPEN = { hummel: [52, 45, 330], falter: [22, 20, 330], marienkaefer: [62,
 const ZAEHLBAR = { hummel: 'Hummeln', falter: 'Schmetterlinge', biene: 'Bienen', hund: 'Hunde', huhn: 'Hühner', eichhoernchen: 'Eichhörnchen', nuss: 'Nüsse', spinne: 'Spinnen', libelle: 'Libellen' };
 const ZAHL = ['Null', 'Eins', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun', 'Zehn', 'Elf', 'Zwölf', 'Dreizehn', 'Vierzehn', 'Fünfzehn', 'Sechzehn', 'Siebzehn', 'Achtzehn', 'Neunzehn', 'Zwanzig'];
 const esSind = n => n === 0 ? 'Er hat gar keine Beine!' : n === 1 ? 'Es ist nur eins!' : `Es sind ${ZAHL[n].toLowerCase()}.`;
-const DOPPEL = ['amsel', 'rotkehlchen', 'specht', 'meise', 'haeher', 'kuckuck']; // ähnliche Vögel für „Wer sieht genauso aus?“
 const LOB = ['Super!', 'Toll!', 'Richtig!', 'Ja, genau!', 'Prima!', 'Klasse!'];
 
 /* ---------- Überraschungen ---------- */
@@ -542,8 +718,10 @@ const figBild = f => bild(FIG[f].t);
 
 /* ---------- Speicher ---------- */
 const KEY = 'mibaso.fauna.rallyeklein';
-const P = Object.assign({ v: 1, laut: true, stufe: 1, wahl: [], album: {}, spiele: 0, spiel: null }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
-if (P.v !== 2) { P.v = 2; P.stufe = 1; P.spiel = null; } // Stufen am 29.12.2026 neu geordnet
+const P = Object.assign({ v: 0, laut: true, stufe: 1, wahl: [], album: {}, spiele: 0, spiel: null }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
+/* Stufen am 30.12.2026 neu geordnet: Mittel wurde Leicht, Knifflig wurde Mittel. Ein angefangenes Spiel läuft mit denselben Fragen weiter. */
+if (P.v === 2) { P.stufe = Math.max(1, P.stufe - 1); if (P.spiel) P.spiel.stufe = Math.max(1, P.spiel.stufe - 1); } else if (P.v !== 3) { P.stufe = 1; P.spiel = null; }
+P.v = 3;
 const sichern = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { /* ohne Speicher weiter */ } };
 
 /* ---------- Vorlesen ----------
@@ -649,25 +827,23 @@ async function weiterPfeil() { const p = $('#platz'); if (p) p.innerHTML = `<but
 /* ---------- Fragen bauen ---------- */
 const stapel = {};
 function ziehe(name, liste) { if (!stapel[name] || !stapel[name].length) stapel[name] = misch(liste); return stapel[name].pop(); }
-const anzahl = () => Math.min(4, G.stufe + 2);
+const anzahl = () => 4;
 const zahlenUm = (z, min, max) => { const r = misch([-3, -2, -1, 1, 2, 3].map(x => z + x).filter(x => x >= min && x <= max)); return r.slice(0, anzahl() - 1); };
 const zufall = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const vieleBilder = (k, z) => `<img src="${bild(k)}" alt="">`.repeat(z);
 function andere(k, n, aus = Object.keys(T)) { const g = new Set([T[k].g]), r = []; for (const x of misch(aus)) { if (r.length >= n) break; if (!g.has(T[x].g)) { g.add(T[x].g); r.push(x); } } return r; }
 const BAUER = {
-  laut() { const k = ziehe('laut', Object.keys(T).filter(x => T[x].l)); return { q: 'Wer macht das?', laut: T[k].l, oben: `<div class="gross-bild"><span class="laut">${T[k].l}</span></div>`, ok: k, nein: andere(k, 3, Object.keys(T).filter(x => T[x].l)) }; },
   schatten() { const l = Object.keys(T).filter(x => T[x].s), k = ziehe('schatten', l); return { q: 'Wem gehört der Schatten?', oben: `<div class="gross-bild schatten"><img src="${bild(k)}" alt=""></div>`, ok: k, nein: andere(k, 3, l) }; },
-  wissen() { const l = WISSEN.map((w, i) => i).filter(i => { const w = WISSEN[i]; return G.stufe === 1 ? !w.h : G.stufe === 2 ? !w.e && w.h !== 2 : w.h === 2; }), w = WISSEN[ziehe('wissen' + G.stufe, l)]; return { q: w.q, oben: w.z ? `<div class="gross-bild"><img src="${bild(w.z)}" alt=""></div>` : '', ok: w.ok, nein: misch(w.nein), m: w.m, k: T[w.z] ? w.z : w.ok }; },
-  gleich() { const l = DOPPEL, k = ziehe('gleich', l); return { q: 'Wer sieht genauso aus?', oben: `<div class="gross-bild"><img src="${bild(k)}" alt=""></div>`, ok: k, nein: andere(k, 3, l) }; },
+  wissen() { const l = WISSEN.map((w, i) => i).filter(i => (WISSEN[i].h || 1) === G.stufe), w = WISSEN[ziehe('wissen' + G.stufe, l)]; return { q: w.q, oben: w.z ? `<div class="gross-bild"><img src="${bild(w.z)}" alt=""></div>` : '', ok: w.ok, nein: misch(w.nein), m: w.m, k: T[w.z] ? w.z : aufkleber(w.ok) }; },
   lupe() { const k = ziehe('lupe', Object.keys(LUPEN)), [x, y, z] = LUPEN[k]; return { q: 'Wer versteckt sich hier?', oben: `<div class="gross-bild"><span class="lupe" style="background-image:url(${bild(k)});background-size:${z}%;background-position:${x}% ${y}%"></span></div>`, ok: k, nein: andere(k, 3, Object.keys(LUPEN)) }; },
   zahl() {
-    const k = ziehe('zahl', Object.keys(ZAEHLBAR)), [min, max] = [[3, 10], [8, 20], [6, 13]][G.stufe - 1], z = zufall(min, max);
-    // Knifflig: eine zweite Tierart steht dazwischen
-    const dazu = G.stufe === 3 ? pick(Object.keys(ZAEHLBAR).filter(x => x !== k)) : '', bilder = misch([...Array(z).fill(k), ...Array(dazu ? zufall(4, 20 - z) : 0).fill(dazu)]).map(x => vieleBilder(x, 1)).join('');
+    const k = ziehe('zahl', Object.keys(ZAEHLBAR)), [min, max] = [[8, 20], [6, 13], [8, 15]][G.stufe - 1], z = zufall(min, max);
+    // ab Mittel: eine zweite Tierart steht dazwischen
+    const dazu = G.stufe > 1 ? pick(Object.keys(ZAEHLBAR).filter(x => x !== k)) : '', bilder = misch([...Array(z).fill(k), ...Array(dazu ? zufall(4, 20 - z) : 0).fill(dazu)]).map(x => vieleBilder(x, 1)).join('');
     return { q: `Wie viele ${ZAEHLBAR[k]} siehst du?`, oben: `<div class="menge${z > 6 || dazu ? ' viele' : ''}">${bilder}</div>`, zahlen: true, ok: z, nein: zahlenUm(z, 1, 20), k, m: esSind(z) };
   },
   plus() {
-    const k = ziehe('zahl', Object.keys(ZAEHLBAR)), [min, max] = [[1, 4], [1, 7], [5, 10]][G.stufe - 1], a = zufall(min, max), b = zufall(min, max), z = a + b;
+    const k = ziehe('zahl', Object.keys(ZAEHLBAR)), [min, max] = [[1, 7], [5, 10], [5, 10]][G.stufe - 1], a = zufall(min, max), b = zufall(min, max), z = a + b;
     return { q: 'Wie viele sind es zusammen?', oben: `<div class="summe${Math.max(a, b) > 9 ? ' eng' : ''}"><div>${vieleBilder(k, a)}</div><b>+</b><div>${vieleBilder(k, b)}</div></div>`, zahlen: true, ok: z, nein: zahlenUm(z, 1, 20), k, m: esSind(z) };
   },
   beine() { const k = ziehe('beine', Object.keys(BEINE)), z = BEINE[k]; return { q: `Wie viele Beine hat ${T[k].n}?`, oben: `<div class="gross-bild"><img src="${bild(k)}" alt=""></div>`, zahlen: true, ok: z, nein: misch([0, 2, 4, 6, 8].filter(x => x !== z)).slice(0, anzahl() - 1), k, m: esSind(z) }; },
@@ -679,17 +855,17 @@ const BAUER = {
     let t, z; do { t = misch(Object.keys(BEINE)).slice(0, zufall(2, 3)); z = t.reduce((n, x) => n + BEINE[x], 0); } while (z < 6 || z > 20);
     return { q: 'Wie viele Beine haben sie zusammen?', oben: `<div class="summe beine" style="--n:${t.length}">${t.map(x => `<div><img src="${bild(x)}" alt=""></div>`).join('<b>+</b>')}</div>`, zahlen: true, ok: z, nein: misch([-4, -2, 2, 4].map(x => z + x).filter(x => x > 0 && x <= 24)).slice(0, 3), k: t[0], m: esSind(z) };
   },
-  warum() { const [k, q, ok, ...nein] = WARUM[ziehe('warum', WARUM.map((_, i) => i))]; return { art: 'satz', q, laut: null, vor: 1, oben: `<div class="gross-bild klein"><img src="${bild(k)}" alt=""></div>`, ok, nein, k: T[k] ? k : { laub: 'igel', wiese: 'hummel', futterhaus: 'meise', blatt4: 'regenwurm', nest: 'amsel', jungvoegel: 'amsel', wildbiene: 'biene' }[k], m: ok }; },
-  stimmt() { const l = G.stufe === 3 ? STIMMT3 : STIMMT, [k, satz, wahr, m] = l[ziehe('stimmt' + (l === STIMMT ? '' : 3), l.map((_, i) => i))]; return { art: 'stimmt', q: 'Stimmt das?', laut: satz, titel: satz, oben: `<div class="gross-bild"><img src="${bild(k)}" alt=""></div>`, k: T[k] ? k : { kleiber: 'specht', ohrwurm: 'heuschrecke', assel: 'regenwurm', lehmnest: 'schwalbe' }[k], ok: wahr ? 'ja' : 'nein', nein: [wahr ? 'nein' : 'ja'], m }; },
+  warum() { const l = G.stufe === 3 ? WARUM3 : WARUM, [k, q, ok, n1, n2, m] = l[ziehe('warum' + G.stufe, l.map((_, i) => i))]; return { art: 'satz', q, vor: 1, oben: `<div class="gross-bild klein"><img src="${bild(k)}" alt=""></div>`, ok, nein: [n1, n2], k: aufkleber(k), m: m || ok }; },
+  stimmt() { const l = [STIMMT, STIMMT2, STIMMT3][G.stufe - 1], [k, satz, wahr, m] = l[ziehe('stimmt' + G.stufe, l.map((_, i) => i))]; return { art: 'stimmt', q: 'Stimmt das?', laut: satz, titel: satz, oben: `<div class="gross-bild"><img src="${bild(k)}" alt=""></div>`, k: aufkleber(k), ok: wahr ? 'ja' : 'nein', nein: [wahr ? 'nein' : 'ja'], m }; },
   satz() { const [k, ok, ...nein] = SAETZE[ziehe('satz', SAETZE.map((_, i) => i))]; return { art: 'satz', q: 'Welcher Satz passt zum Bild?', oben: `<div class="gross-bild"><img src="${bild(k)}" alt=""></div>`, ok, nein, k: T[k] ? k : 'amsel', m: ok }; }
 };
 const TYPEN = {
-  1: ['laut', 'schatten', 'wissen', 'wissen', 'wissen', 'wissen', 'gleich', 'lupe', 'zahl', 'zahl', 'plus', 'stimmt', 'stimmt', 'reihe'],
-  2: ['schatten', 'lupe', 'wissen', 'wissen', 'wissen', 'wissen', 'zahl', 'zahl', 'plus', 'plus', 'beine', 'stimmt', 'stimmt', 'satz', 'satz', 'satz', 'reihe'],
-  3: ['wissen', 'wissen', 'wissen', 'wissen', 'wissen', 'wissen', 'warum', 'warum', 'warum', 'warum', 'stimmt', 'stimmt', 'stimmt', 'alle', 'alle', 'reihe', 'reihe', 'zahl', 'plus', 'minus', 'beinsumme']
+  1: ['schatten', 'lupe', 'wissen', 'wissen', 'wissen', 'wissen', 'zahl', 'zahl', 'plus', 'plus', 'beine', 'stimmt', 'stimmt', 'satz', 'satz', 'satz', 'reihe'],
+  2: ['wissen', 'wissen', 'wissen', 'wissen', 'wissen', 'wissen', 'warum', 'warum', 'warum', 'warum', 'stimmt', 'stimmt', 'stimmt', 'alle', 'alle', 'reihe', 'reihe', 'zahl', 'plus', 'minus', 'beinsumme'],
+  3: ['wissen', 'wissen', 'wissen', 'wissen', 'wissen', 'wissen', 'wissen', 'wissen', 'warum', 'warum', 'warum', 'warum', 'stimmt', 'stimmt', 'stimmt', 'wer', 'wer', 'wer', 'wer', 'alle', 'reihe', 'minus', 'beinsumme']
 };
 function optHtml(k, art) {
-  if (art === 'zahl') return `<button class="z" data-k="${k}" aria-label="${k}"><span>${k}${k > 0 && k < 7 && G.stufe === 1 ? `<small>${'<i></i>'.repeat(k)}</small>` : ''}</span></button>`;
+  if (art === 'zahl') return `<button class="z" data-k="${k}" aria-label="${k}"><span>${k}</span></button>`;
   if (art === 'satz') return `<div class="satz"><button class="lies" data-lies="${k}" aria-label="Satz vorlesen">🔊</button><button data-k="${k}">${k}</button></div>`;
   if (art === 'stimmt') return `<button data-k="${k}" aria-label="${k === 'ja' ? 'Ja, das stimmt' : 'Nein, das stimmt nicht'}">${k === 'ja' ? '✓' : '✗'}</button>`;
   const d = ding(k); return `<button data-k="${k}" class="${d.f ? 'foto' : ''}" aria-label="${gross(d.n)}"><img src="${bild(k)}" alt=""></button>`;
@@ -699,6 +875,7 @@ async function stelleFrage(typ) {
   typ = typ || ziehe('typ' + G.stufe, TYPEN[G.stufe]);
   if (typ === 'reihe') return stelleReihe();
   if (typ === 'alle') return stelleAlle();
+  if (typ === 'wer') return stelleRaetsel();
   const f = BAUER[typ](), art = f.zahlen ? 'zahl' : f.art || '', frage = [f.q, f.laut];
   const wahl = art === 'stimmt' ? ['ja', 'nein'] : art === 'satz' ? misch([f.ok, ...f.nein]) : misch([f.ok, ...f.nein.slice(0, anzahl() - 1)]);
   if (art === 'zahl') wahl.sort((a, b) => a - b);
@@ -725,9 +902,12 @@ async function stelleFrage(typ) {
 }
 const dasIst = k => `Das ist ${ding(k).n}.`;
 const ruf = k => `${gross(ding(k).n)}!`;
+/* Aufkleber zu Bildern, die selbst keinen haben */
+const NAH = { laub: 'igel', wiese: 'hummel', futterhaus: 'meise', blatt4: 'regenwurm', nest: 'amsel', jungvoegel: 'amsel', wildbiene: 'biene', kleiber: 'specht', ohrwurm: 'heuschrecke', assel: 'regenwurm', lehmnest: 'schwalbe', kasten: 'meise', mistbiene: 'biene', frischlinge: 'wildschwein', wolf: 'hund', nacht: 'schwalbe', blatt1: 'regenwurm', teich: 'ente', sperber: 'meise', snKern: 'meise', blaumeise: 'meise', eichel: 'haeher', puppe: 'falter', loewenzahn: 'biene', maus: 'katze' };
+const aufkleber = k => T[k] ? k : NAH[k];
 /* Der Reihe nach antippen */
 async function stelleReihe() {
-  const r = REIHEN[ziehe('reihe' + G.stufe, REIHEN.map((_, i) => i).filter(i => !REIHEN[i].h === G.stufe < 3))], wahl = misch(r.l);
+  const r = REIHEN[ziehe('reihe' + G.stufe, REIHEN.map((_, i) => i).filter(i => !REIHEN[i].h === (G.stufe === 1)))], wahl = misch(r.l);
   const e = ebene(`${kopfzeile(r.q)}<div class="wahl ${wahl.length === 4 ? 'vier' : 'luftig'}" style="--n:${wahl.length}">${wahl.map(k => optHtml(k)).join('')}</div><div class="unten-platz" id="platz"></div>`);
   ton('karte'); hoerZu(r.q); sprich(r.q);
   let fehler = 0;
@@ -755,6 +935,26 @@ async function stelleAlle() {
   await weiterPfeil(); ebeneWeg(); return !fehler;
 }
 
+/* Wer bin ich? Vier Hinweise nacheinander; ein falscher Tipp bringt den nächsten Hinweis von selbst */
+async function stelleRaetsel() {
+  const [k, ...h] = RAETSEL[ziehe('wer', RAETSEL.map((_, i) => i))], wahl = misch([k, ...misch(RAETSEL.map(r => r[0]).filter(x => x !== k)).slice(0, 3)]), q = 'Wer bin ich?'; let n = 1, fehler = 0;
+  const e = ebene(`${kopfzeile(q)}<div class="mit-bild"><div class="hinweise"><p></p><button class="mehr" id="mehr" aria-label="Noch ein Hinweis"><span aria-hidden="true">💡</span><span class="punkte">${'<i></i>'.repeat(4)}</span></button></div><div class="wahl vier" style="--n:4">${wahl.map(x => optHtml(x)).join('')}</div></div><div class="unten-platz" id="platz"></div>`);
+  const zeige = () => { $('.hinweise p', e).textContent = h[n - 1]; $$('.punkte i', e).forEach((p, i) => p.classList.toggle('an', i < n)); $('#mehr', e).disabled = n >= 4; hoerZu([q, ...h.slice(0, n)]); };
+  const naechster = () => { if (n >= 4) return []; n++; zeige(); return ['Noch ein Hinweis!', h[n - 1]]; };
+  zeige(); $('#mehr', e).onclick = () => { ton('hop'); sprich(naechster()); };
+  ton('karte'); sprich([q, h[0]]);
+  for (;;) {
+    const b = await tippAuf('#ebene .wahl [data-k]:not(.falsch)');
+    if (b.dataset.k === k) { b.classList.add('ja'); break; }
+    fehler++; b.classList.add('falsch'); ton('oh');
+    const rest = $$('.wahl [data-k]:not(.falsch)', e), mehr = naechster(); if (rest.length === 1) rest[0].classList.add('tipp');
+    sprich([dasIst(b.dataset.k), ...(mehr.length ? mehr : ['Probier noch mal!'])]);
+  }
+  $$('.wahl [data-k], #mehr', e).forEach(b => { b.disabled = true; }); n = 4; zeige();
+  ton('gut'); if (!fehler) konfetti(26); kleben(aufkleber(k)); sprich([pick(LOB), ruf(k)]);
+  await weiterPfeil(); ebeneWeg(); return !fehler;
+}
+
 /* ---------- Kleine Spiele ---------- */
 /* Memory mit n Paaren; zusammen = zwei verschiedene Bilder, die zueinander gehören */
 async function memory(n, zusammen) {
@@ -762,7 +962,7 @@ async function memory(n, zusammen) {
   if (zusammen) paare = misch(PAARE).slice(0, n);
   else for (const k of misch(Object.keys(T))) if (paare.length < n && !paare.some(([x]) => T[x].g === T[k].g)) paare.push([k, k]);
   const karten = misch(paare.flatMap(([a, b], p) => [{ k: a, p }, { k: b, p }])), q = zusammen ? 'Was gehört zusammen?' : 'Finde immer zwei gleiche Tiere!', z = karten.length;
-  ebene(`${kopfzeile(q)}<div class="wahl memo" style="--n:${z <= 6 ? 3 : z === 24 ? 6 : z === 10 || z > 16 ? 5 : 4};--q:${z <= 6 ? 6 : Math.ceil(z / 2)}">${karten.map((c, i) => `<button data-i="${i}" class="${ding(c.k).f ? 'foto' : ''}" aria-label="Karte ${i + 1}"><span class="rueckseite">🐾</span><img src="${bild(c.k)}" alt=""></button>`).join('')}</div><div class="unten-platz" id="platz"></div>`, '#f2b51d');
+  ebene(`${kopfzeile(q)}<div class="wahl memo${z === 16 ? ' karo' : ''}" style="--n:${z <= 6 ? 3 : z === 24 ? 6 : z === 10 || z > 16 ? 5 : 4};--q:${z <= 6 ? 6 : Math.ceil(z / 2)}">${karten.map((c, i) => `<button data-i="${i}" class="${ding(c.k).f ? 'foto' : ''}" aria-label="Karte ${i + 1}"><span class="rueckseite">🐾</span><img src="${bild(c.k)}" alt=""></button>`).join('')}</div><div class="unten-platz" id="platz"></div>`, '#f2b51d');
   hoerZu(q); sprich(q);
   for (let fertig = 0; fertig < n;) {
     const auf = async () => { const b = await tippAuf('#ebene .memo button:not(.offen)'); b.classList.add('offen'); ton('hop'); return [b, karten[b.dataset.i]]; };
@@ -773,10 +973,10 @@ async function memory(n, zusammen) {
   }
 }
 const SPIELE = {
-  paare: n => memory(n || G.stufe + 3),
-  zusammen: () => memory(G.stufe + 3, true),
+  paare: n => memory(n || [5, 6, 8][G.stufe - 1]),
+  zusammen: () => memory([5, 6, 8][G.stufe - 1], true),
   async fang() {
-    const k = pick(['falter', 'hummel', 'libelle']), ziel = [6, 10, 10][G.stufe - 1], q = fangSatz(ziel, k);
+    const k = pick(['falter', 'hummel', 'libelle']), ziel = 10, q = fangSatz(ziel, k);
     ebene(`${kopfzeile(q)}<div class="himmel">${Array.from({ length: ziel + 1 }, (_, i) => `<button data-i="${i}" aria-label="Fangen"><img src="${bild(k)}" alt=""></button>`).join('')}</div><div class="sammel">${'<i></i>'.repeat(ziel)}</div><div class="unten-platz" id="platz"></div>`, '#f2b51d');
     hoerZu(q); sprich(q);
     const flieg = () => $$('#ebene .himmel button').forEach(b => { b.style.left = 4 + Math.random() * 70 + '%'; b.style.top = 3 + Math.random() * 68 + '%'; });
@@ -789,8 +989,8 @@ const SPIELE = {
       { q: 'Finde alle Vögel!', ja: ['storch', 'schwalbe', 'huhn', 'elster', 'meise', 'amsel', 'schwan', 'specht'], nein: ['hund', 'katze', 'spinne', 'falter', 'regenwurm', 'wildschwein', 'hase'] },
       { q: 'Finde alle Blumen!', ja: ['blume', 'margerite', 'mohn', 'loewenzahn', 'glocke'], nein: ['nuss', 'tanne', 'zaun', 'huhn', 'laub', 'stein', 'eichel'] },
       { q: 'Wer kann fliegen? Finde alle!', ja: ['hummel', 'falter', 'schwalbe', 'fledermaus', 'libelle', 'storch', 'biene'], nein: ['hund', 'katze', 'regenwurm', 'wildschwein', 'spinne', 'raupe', 'igel'] }
-    ]), n = G.stufe + 2, alleN = G.stufe === 1 ? 6 : 9, ja = misch(s.ja).slice(0, n), alle = misch([...ja, ...misch(s.nein).slice(0, alleN - n)]);
-    ebene(`${kopfzeile(s.q)}<div class="wahl sechs${alleN === 9 ? ' neun' : ''}">${alle.map(k => optHtml(k)).join('')}</div><div class="unten-platz" id="platz"></div>`, '#f2b51d');
+    ]), n = 4, alleN = 9, ja = misch(s.ja).slice(0, n), alle = misch([...ja, ...misch(s.nein).slice(0, alleN - n)]);
+    ebene(`${kopfzeile(s.q)}<div class="wahl sechs neun">${alle.map(k => optHtml(k)).join('')}</div><div class="unten-platz" id="platz"></div>`, '#f2b51d');
     hoerZu(s.q); sprich(s.q);
     for (let i = 0; i < n;) {
       const b = await tippAuf('#ebene .wahl button:not(.ja):not(.falsch)'), k = b.dataset.k;
@@ -801,8 +1001,8 @@ const SPIELE = {
 const fangSatz = (n, k) => `Fang ${ZAHL[n].toLowerCase()} ${ZAEHLBAR[k]}!`;
 /* Merkspiel: Bilder ansehen, eines verschwindet. Wer ist weg? */
 SPIELE.merken = async () => {
-  const n = [4, 6, 9][G.stufe - 1]; let da = misch(Object.keys(T)).slice(0, n);
-  const zeigen = (l, klein) => `<div class="wahl sechs merk${n === 4 ? ' vier' : n === 9 ? ' neun' : ''}${klein ? ' klein' : ''}">${l.map(k => `<div class="merkbild ${T[k].f ? 'foto' : ''}"><img src="${bild(k)}" alt="${gross(T[k].n)}"></div>`).join('')}</div>`;
+  const n = [6, 9, 9][G.stufe - 1]; let da = misch(Object.keys(T)).slice(0, n);
+  const zeigen = (l, klein) => `<div class="wahl sechs merk${n === 9 ? ' neun' : ''}${klein ? ' klein' : ''}">${l.map(k => `<div class="merkbild ${T[k].f ? 'foto' : ''}"><img src="${bild(k)}" alt="${gross(T[k].n)}"></div>`).join('')}</div>`;
   ebene(`${kopfzeile('Merk dir alle Tiere!')}${zeigen(da)}<div class="unten-platz" id="platz"></div>`, '#f2b51d');
   hoerZu('Merk dir alle Tiere!'); sprich('Merk dir alle Tiere!'); await warte(1500 + n * 500); await weiterPfeil();
   const weg = pick(da), rest = misch(da.filter(k => k !== weg)), wahl = misch([weg, ...andere(weg, 3, Object.keys(T).filter(k => !da.includes(k)))]);
@@ -810,7 +1010,7 @@ SPIELE.merken = async () => {
   hoerZu('Wer ist weg?'); sprich('Wer ist weg?');
   for (;;) { const b = await tippAuf('#ebene .merkwahl button:not(.falsch)'); if (b.dataset.k === weg) { b.classList.add('ja'); kleben(weg); ton('gut'); break; } b.classList.add('falsch'); ton('oh'); sprich([dasIst(b.dataset.k), 'Probier noch mal!']); }
 };
-async function kleinesSpiel() { await SPIELE[ziehe('spiel' + G.stufe, G.stufe < 3 ? Object.keys(SPIELE) : ['paare', 'zusammen', 'merken'])](); await warte(700); ton('sieg'); konfetti(); sprich('Geschafft!'); await weiterPfeil(); ebeneWeg(); }
+async function kleinesSpiel() { await SPIELE[ziehe('spiel' + G.stufe, G.stufe === 1 ? Object.keys(SPIELE) : ['paare', 'zusammen', 'merken'])](); await warte(700); ton('sieg'); konfetti(); sprich('Geschafft!'); await weiterPfeil(); ebeneWeg(); }
 
 /* ---------- Spielbrett: 30 Felder ---------- */
 const N = 30, ZIEL = N - 1;
@@ -956,7 +1156,7 @@ const ANLEITUNG = 'Tippe dein Tier an. Dann drück auf den grünen Knopf!', STUF
 async function nurMemory() {
   neuerLauf(); G = { stufe: P.stufe, spieler: [] };
   app.innerHTML = '<div class="fest"></div>';
-  const spiel = memory([6, 10, 12][P.stufe - 1], Math.random() < .35); $('#noch').insertAdjacentHTML('afterend', '<button class="rund" id="raus" aria-label="Zum Anfang" style="order:9">🏠</button>'); $('#raus').onclick = start;
+  const spiel = memory([10, 12, 12][P.stufe - 1], Math.random() < [.35, .35, .6][P.stufe - 1]); $('#noch').insertAdjacentHTML('afterend', '<button class="rund" id="raus" aria-label="Zum Anfang" style="order:9">🏠</button>'); $('#raus').onclick = start;
   try { await spiel; await warte(700); ton('sieg'); konfetti(); sprich('Geschafft!'); await weiterPfeil(); start(); } catch (e) { if (e !== STOP) throw e; }
 }
 function start() {
@@ -969,8 +1169,8 @@ function start() {
   <details class="gross"><summary>Für die Großen</summary><div>
     <p>Diese Rallye ist für Kinder gedacht, die noch nicht oder nur wenig lesen. Alles wird vorgelesen, geantwortet wird mit einem Fingertipp.</p>
     <ul><li><b>Mitspielen:</b> Jedes Kind tippt ein Tier an, bis zu vier Tiere. Wählt nur ein Kind ein Tier, spielt ein Computer-Tier mit.</li>
-    <li><b>Leicht 🐣</b> (Vorschule, Klasse 1): drei Bilder zur Auswahl, Zählen bis 10, „Stimmt das?“. <b>Mittel 🐥</b> (etwa Klasse 1 und 2): vier Bilder, Zahlen bis 20, einfache Sätze zum Lesen. <b>Knifflig 🦉</b> (etwa Klasse 2 bis 4): Fragen zu Ökologie und Verhalten, Nahrungsketten, Warum-Fragen und Rechnen bis 20. Auch hier wird alles vorgelesen, einzelne Sätze mit 🔊.</li>
-    <li><b>Memory 🐾</b> gibt es auch einzeln, mit 12, 20 oder 24 Karten je nach Stufe. Manchmal gehören zwei verschiedene Bilder zusammen, zum Beispiel Eichhörnchen und Nuss.</li>
+    <li><b>Leicht 🐣</b> (etwa Klasse 1 und 2): vier Bilder zur Auswahl, Zahlen bis 20, einfache Sätze zum Lesen. <b>Mittel 🐥</b> (etwa Klasse 2 bis 4): Fragen zu Ökologie und Verhalten, Nahrungsketten, Warum-Fragen und Rechnen bis 20. <b>Knifflig 🦉</b> (etwa ab Klasse 3): schwerere Fragen und Rätsel „Wer bin ich?“ mit Hinweisen zum Anhören. In allen Stufen wird vorgelesen, einzelne Sätze mit 🔊.</li>
+    <li><b>Memory 🐾</b> gibt es auch einzeln, mit 20 oder 24 Karten je nach Stufe. Manchmal gehören zwei verschiedene Bilder zusammen, zum Beispiel Eichhörnchen und Nuss.</li>
     <li><b>Felder:</b> ? = Bilderfrage, 🎁 = Überraschung, ⭐ = kleines Spiel, der Storch trägt nach vorn, die Pfütze schickt zwei Felder zurück.</li>
     <li><b>Falsch getippt?</b> Macht nichts, das Kind probiert weiter. Auf Anhieb richtig bringt ein Feld extra.</li>
     <li><b>Dauer:</b> etwa 5 bis 10 Minuten zu zweit.</li>
@@ -1003,17 +1203,17 @@ function alleSaetze() {
   neu(ANLEITUNG, STUFENRUF, fig.map(F => [F.gruss, `Tschüss, ${F.n}!`, `${F.n} ist dran!`, `${F.n} würfelt.`, `Der Storch nimmt ${F.n} mit.`, `Platsch! ${F.n} rutscht zurück.`, `${F.n} darf noch mal.`, `${F.n} hat Glück!`, `${F.n} muss kurz warten.`, `${F.n} hat es gewusst!`, `${F.n} bleibt hier.`, `Hurra! ${F.n} ist zuerst da!`]));
   neu('Tippe auf den Würfel!', 'Vier Tiere sind genug.', 'Ich lese wieder vor.', 'Möchtest du aufhören?', 'Jetzt feiern alle Tiere zusammen ein Fest.', 'Diesen Aufkleber findest du noch!', 'Der Storch nimmt dich mit!', 'Platsch, eine Pfütze! Zwei zurück.', 'Geschafft!');
   neu(ZAHL.slice(1, 11).map(z => z + '!'), ZAHL.map((_, i) => esSind(i)), LOB, KARTEN.map(k => k.t));
-  neu('Probier noch mal!', 'Such weiter!', 'Zähl noch einmal!', 'Schau noch einmal genau!', 'Überleg noch einmal!', 'Finde alle drei!', 'Du hast alle gefunden!', 'Merk dir alle Tiere!', 'Wer ist weg?', 'Ein paar gehen weg. Wie viele bleiben da?', 'Wie viele Beine haben sie zusammen?', 'Wer macht das?', 'Wem gehört der Schatten?', 'Wer sieht genauso aus?', 'Wer versteckt sich hier?', 'Wie viele sind es zusammen?', 'Stimmt das?', 'Welcher Satz passt zum Bild?', 'Was gehört zusammen?', 'Finde immer zwei gleiche Tiere!', 'Finde alle Vögel!', 'Finde alle Blumen!', 'Wer kann fliegen? Finde alle!');
+  neu('Probier noch mal!', 'Such weiter!', 'Zähl noch einmal!', 'Schau noch einmal genau!', 'Überleg noch einmal!', 'Finde alle drei!', 'Du hast alle gefunden!', 'Merk dir alle Tiere!', 'Wer ist weg?', 'Wer bin ich?', 'Noch ein Hinweis!', 'Ein paar gehen weg. Wie viele bleiben da?', 'Wie viele Beine haben sie zusammen?', 'Wem gehört der Schatten?', 'Wer versteckt sich hier?', 'Wie viele sind es zusammen?', 'Stimmt das?', 'Welcher Satz passt zum Bild?', 'Was gehört zusammen?', 'Finde immer zwei gleiche Tiere!', 'Finde alle Vögel!', 'Finde alle Blumen!', 'Wer kann fliegen? Finde alle!');
   Object.keys(T).forEach(k => neu(ruf(k), dasIst(k), T[k].l, T[k].m));
-  const dinge = new Set([...WISSEN.flatMap(w => [w.ok, ...w.nein]), ...PAARE.flat(), ...ALLE.flatMap(a => [...a.ja, ...a.nein]), 'blume', 'margerite', 'mohn', 'loewenzahn', 'glocke', 'nuss', 'tanne', 'zaun', 'laub', 'stein', 'eichel']);
+  const dinge = new Set([...WISSEN.flatMap(w => [w.ok, ...w.nein]), ...PAARE.flat(), ...ALLE.flatMap(a => [...a.ja, ...a.nein]), ...RAETSEL.map(x => x[0]), 'blume', 'margerite', 'mohn', 'loewenzahn', 'glocke', 'nuss', 'tanne', 'zaun', 'laub', 'stein', 'eichel']);
   Object.keys(O).filter(k => dinge.has(k)).forEach(k => neu(ruf(k), dasIst(k)));
-  neu(WISSEN.map(w => [w.q, w.m]), [...STIMMT, ...STIMMT3].map(x => [x[1], x[3]]), WARUM.map(x => x.slice(1)), ALLE.map(a => a.q), SAETZE.map(x => x.slice(1)), REIHEN.map(x => [x.q, x.m]));
-  neu(Object.values(ZAEHLBAR).map(n => `Wie viele ${n} siehst du?`), Object.keys(BEINE).map(k => `Wie viele Beine hat ${T[k].n}?`), ['falter', 'hummel', 'libelle'].map(k => [6, 10].map(n => fangSatz(n, k))));
+  neu(WISSEN.map(w => [w.q, w.m]), [...STIMMT, ...STIMMT2, ...STIMMT3].map(x => [x[1], x[3]]), [...WARUM, ...WARUM3, ...RAETSEL].map(x => x.slice(1)), ALLE.map(a => a.q), SAETZE.map(x => x.slice(1)), REIHEN.map(x => [x.q, x.m]));
+  neu(Object.values(ZAEHLBAR).map(n => `Wie viele ${n} siehst du?`), Object.keys(BEINE).map(k => `Wie viele Beine hat ${T[k].n}?`), ['falter', 'hummel', 'libelle'].map(k => fangSatz(10, k)));
   return [...s];
 }
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(zeichneBrett, 150); });
 start();
-if (SCHNELL) window.__klein = { alleSaetze, memory, nurMemory, STIMMT, STIMMT3, WARUM, ALLE, SAETZE, REIHEN, PAARE, T, O, WISSEN, LUPEN, KARTEN, BAUER, SPIELE, bild, stelleFrage, P, get G() { return G; }, set G(x) { G = x; } };
+if (SCHNELL) window.__klein = { alleSaetze, memory, nurMemory, STIMMT, STIMMT2, STIMMT3, WARUM, WARUM3, RAETSEL, ALLE, SAETZE, REIHEN, PAARE, T, O, WISSEN, LUPEN, KARTEN, BAUER, SPIELE, bild, stelleFrage, P, get G() { return G; }, set G(x) { G = x; } };
 }
 </script>
 <script data-goatcounter="https://mibaso.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
