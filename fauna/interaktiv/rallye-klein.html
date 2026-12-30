@@ -125,7 +125,10 @@ details.gross a{color:var(--blau)}
 .wahl{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:10px;margin-top:12px}
 .wahl button{position:relative;aspect-ratio:1;border-radius:22px;background:#fff;border:5px solid var(--linie);overflow:hidden;display:grid;place-items:center;transition:opacity .2s,border-color .15s}
 .wahl button img{width:90%;height:90%;object-fit:contain;min-height:0;grid-area:1/1}
-.wahl button.foto img{width:100%;height:100%;object-fit:cover}
+.wahl button.foto img{width:96%;height:96%;border-radius:12px}
+.tierwahl img,.reihe img,.feld img,.figur img,.pult .wer img,.wahl button>img,.merkbild img,.kleber img,.memo button .rueckseite{position:absolute;inset:0;margin:auto}
+.reihe span,.pult .wer,.merkbild,.gross-bild,.ueber-bild{position:relative}
+.gross-bild img,.ueber-bild img{position:absolute;inset:0;margin:auto;max-height:100%}
 .wahl button.ja{border-color:var(--gruen);box-shadow:0 0 0 5px var(--gruen);animation:jubel .5s ease 2}
 .wahl button.ja::after,.wahl button.falsch::after{position:absolute;right:4px;bottom:4px;width:40px;height:40px;border-radius:50%;color:#fff;font:800 25px/40px var(--sans);text-align:center}
 .wahl button.ja::after{content:"✓";background:var(--gruen)}
@@ -165,7 +168,7 @@ details.gross a{color:var(--blau)}
 .rechnung{margin:6px 0 0;text-align:center;font:800 30px/1.1 var(--sans);color:var(--blau)}
 .summe.eng img{width:22%;height:22%}
 .summe.beine{display:flex;justify-content:center}.summe.beine div{flex:1;max-width:190px}.summe.beine img{width:92%;height:92%}
-.merkbild{background:#fff;border:4px solid var(--linie);border-radius:18px;overflow:hidden;aspect-ratio:1;display:grid;place-items:center;padding:5px}.merkbild img{width:100%;height:100%;object-fit:contain}.merkbild.foto{padding:0}.merkbild.foto img{object-fit:cover}
+.merkbild{background:#fff;border:4px solid var(--linie);border-radius:18px;overflow:hidden;aspect-ratio:1;display:grid;place-items:center}.merkbild img{width:92%;height:92%;object-fit:contain}.merkbild.foto img{border-radius:10px}
 .wahl.merk.vier{grid-template-columns:1fr 1fr;max-width:calc((100vh - 270px)*.95);margin-inline:auto}.wahl.merk.klein{grid-template-columns:repeat(4,1fr);gap:6px;max-width:400px;margin-inline:auto}.wahl.merk.klein .merkbild{border-width:2px;border-radius:12px}.merkwahl{border-top:3px dashed var(--linie);padding-top:12px}
 @media(orientation:landscape) and (max-height:560px){.wahl.merk.vier{grid-template-columns:repeat(4,1fr);max-width:none;margin-right:70px}.wahl.merk.neun{margin-right:70px}.wahl.merk.klein{grid-template-columns:repeat(4,1fr);max-width:none;margin-right:0}.merkwahl{border-top:0;padding-top:0}.rechnung{font-size:24px}.mit-bild .menge:has(+.rechnung){height:48vh}}
 /* Neun Bilder und niedrige Bildschirme: alles bleibt ohne Rollen sichtbar */
@@ -232,7 +235,7 @@ details.gross a{color:var(--blau)}
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px;max-width:820px;margin:0 auto;padding:4px 14px calc(30px + var(--unten))}
 .album button{background:#fff;border:4px solid var(--linie);border-radius:20px;padding:6px 4px;font:600 13.5px/1.2 var(--sans);overflow:hidden;hyphens:auto}
 .album button img{width:100%;aspect-ratio:1;object-fit:contain;margin-bottom:4px}
-.album button.foto img{object-fit:cover;border-radius:12px}
+.album button.foto img{border-radius:12px}
 .album button.da{border-color:var(--honig)}
 .album button:not(.da) img{filter:grayscale(1) opacity(.22)}
 .album button:not(.da){color:var(--leise)}
@@ -276,16 +279,16 @@ const T = {
   marienkaefer: { n: 'der Marienkäfer', b: 'rallye/tier-marienkaefer', g: 'kaefer', m: 'Der Marienkäfer frisst Blattläuse.' },
   raupe: { n: 'die Raupe', b: 'rallye/tier-raupe', g: 'raupe', m: 'Aus der Raupe wird ein Schmetterling.' },
   heuschrecke: { n: 'die Heuschrecke', b: 'rallye/tier-heuschrecke', g: 'heu', m: 'Die Heuschrecke kann weit springen.', s: 1 },
-  fuchs: { n: 'der Fuchs', b: 'rallye/klein-fuchs', g: 'fuchs', m: 'Der Fuchs hat einen buschigen Schwanz.', f: 1 },
-  hase: { n: 'der Hase', b: 'rallye/hase', g: 'hase', m: 'Der Hase hat lange Ohren und kann sehr schnell rennen.', f: 1 },
-  ente: { n: 'die Ente', b: 'rallye/schnabel-stockente', g: 'ente', l: 'Quak, quak, quak!', m: 'Die Ente hat einen breiten Schnabel.', f: 1 },
+  fuchs: { n: 'der Fuchs', b: 'rallye/ganz-fuchs', g: 'fuchs', m: 'Der Fuchs hat einen buschigen Schwanz.', f: 1 },
+  hase: { n: 'der Hase', b: 'rallye/ganz-hase', g: 'hase', m: 'Der Hase hat lange Ohren und kann sehr schnell rennen.', f: 1 },
+  ente: { n: 'die Ente', b: 'rallye/ganz-ente', g: 'ente', l: 'Quak, quak, quak!', m: 'Die Ente hat einen breiten Schnabel.', f: 1 },
   schwan: { n: 'der Schwan', b: 'rallye/zug-hoeckerschwan', g: 'ente', m: 'Der Schwan hat einen langen Hals.', f: 1 },
   gans: { n: 'die Gans', b: 'rallye/zug-graugans', g: 'ente', m: 'Gänse fliegen gern zusammen in einer Reihe.', f: 1 },
-  amsel: { n: 'die Amsel', b: 'rallye/zug-amsel', g: 'amsel', m: 'Die Amsel zieht Regenwürmer aus der Wiese.', f: 1 },
-  rotkehlchen: { n: 'das Rotkehlchen', b: 'rallye/zug-rotkehlchen', g: 'rotk', m: 'Das Rotkehlchen singt auch im Winter.', f: 1 },
-  specht: { n: 'der Specht', b: 'rallye/zug-buntspecht', g: 'specht', l: 'Klopf, klopf, klopf!', m: 'Der Specht klopft mit dem Schnabel an den Baum.', f: 1 },
-  meise: { n: 'die Meise', b: 'rallye/zug-kohlmeise', g: 'meise', m: 'Die Meise brütet gern im Nistkasten.', f: 1 },
-  haeher: { n: 'der Eichelhäher', b: 'rallye/zug-eichelhaeher', g: 'haeher', m: 'Der Eichelhäher versteckt Eicheln im Boden.', f: 1 },
+  amsel: { n: 'die Amsel', b: 'rallye/ganz-amsel', g: 'amsel', m: 'Die Amsel zieht Regenwürmer aus der Wiese.', f: 1 },
+  rotkehlchen: { n: 'das Rotkehlchen', b: 'rallye/ganz-rotkehlchen', g: 'rotk', m: 'Das Rotkehlchen singt auch im Winter.', f: 1 },
+  specht: { n: 'der Specht', b: 'rallye/ganz-buntspecht', g: 'specht', l: 'Klopf, klopf, klopf!', m: 'Der Specht klopft mit dem Schnabel an den Baum.', f: 1 },
+  meise: { n: 'die Meise', b: 'rallye/ganz-kohlmeise', g: 'meise', m: 'Die Meise brütet gern im Nistkasten.', f: 1 },
+  haeher: { n: 'der Eichelhäher', b: 'rallye/ganz-eichelhaeher', g: 'haeher', m: 'Der Eichelhäher versteckt Eicheln im Boden.', f: 1 },
   kuckuck: { n: 'der Kuckuck', b: 'rallye/zug-kuckuck', g: 'kuckuck', l: 'Kuckuck, kuckuck!', m: 'Der Kuckuck legt sein Ei in ein fremdes Nest.', f: 1 }
 };
 /* Dinge */
@@ -299,7 +302,7 @@ const O = {
   baum: { n: 'ein Baumstamm', b: 'kaltekost/ort-rinde' }, kasten: { n: 'ein Nistkasten', b: 'kaltekost/ort-hoehle' }, erde: { n: 'Erde', b: 'garten/beet-1' }, futterhaus: { n: 'ein Futterhaus', b: 'garten/futter-3' },
   puppe: { n: 'eine Puppe', b: 'rallye/verw-voll-3-puppe' }, ei: { n: 'ein Blatt mit Eiern', b: 'rallye/verw-voll-1-ei' }, raupe2: { n: 'die Raupe', b: 'rallye/verw-voll-2-raupe' },
   falter2: { n: 'der Schmetterling', b: 'rallye/verw-voll-4-falter' }, nestleer: { n: 'ein leeres Nest', b: 'garten/nest-1' },
-  sperber: { n: 'der Sperber', b: 'kaltekost/sperber' }, bussard: { n: 'der Mäusebussard', b: 'rallye/schnabel-maeusebussard', f: 1 }, eisvogel: { n: 'der Eisvogel', b: 'rallye/schnabel-eisvogel', f: 1 }, kleiber: { n: 'der Kleiber', b: 'rallye/zug-kleiber', f: 1 },
+  sperber: { n: 'der Sperber', b: 'kaltekost/sperber' }, bussard: { n: 'der Mäusebussard', b: 'rallye/schnabel-maeusebussard', f: 1 }, eisvogel: { n: 'der Eisvogel', b: 'rallye/schnabel-eisvogel', f: 1 }, kleiber: { n: 'der Kleiber', b: 'rallye/ganz-kleiber', f: 1 },
   assel: { n: 'die Assel', b: 'rallye/tier-assel' }, ohrwurm: { n: 'der Ohrwurm', b: 'rallye/tier-ohrwurm' }, larve: { n: 'die Larve vom Marienkäfer', b: 'rallye/tier-marienkaeferlarve' }, wildbiene: { n: 'die Wildbiene', b: 'rallye/tier-wildbiene' }, nachtfalter: { n: 'der Nachtfalter', b: 'rallye/nachtfalter' },
   lehmnest: { n: 'ein Nest aus Lehm', b: 'rallye/schwalben-nestlinge', f: 1 }, dachnest: { n: 'ein Nest mit Dach', b: 'rallye/nest-elster', f: 1 }, hoehle: { n: 'eine Höhle im Baum', b: 'rallye/nest-buntspecht', f: 1 },
   blatt1: { n: 'ein frisches Herbstblatt', b: 'rallye/blatt-1-frisch', f: 1 }, blatt2: { n: 'ein angeknabbertes Blatt', b: 'rallye/blatt-2-angefressen', f: 1 }, blatt3: { n: 'ein Blatt nur aus Adern', b: 'rallye/blatt-3-skelett', f: 1 }, blatt4: { n: 'ein Blatt mit Pilzen', b: 'rallye/blatt-4-pilze', f: 1 }, blatt5: { n: 'neue Erde', b: 'rallye/blatt-5-humus', f: 1 },
@@ -509,7 +512,7 @@ const REIHEN = [
 /* Memory „Was gehört zusammen?“ */
 const PAARE = [['eichhoernchen', 'nuss'], ['hund', 'napf'], ['biene', 'blume'], ['raupe', 'falter'], ['ente', 'teich'], ['igel', 'laub'], ['specht', 'baum'], ['meise', 'kasten'], ['schwalbe', 'muecken'], ['amsel', 'wurm'], ['haeher', 'eichel'], ['storch', 'wiese']];
 /* Suchlupe: Ausschnitt x/y in Prozent, z = Vergrößerung */
-const LUPEN = { hummel: [52, 45, 330], falter: [22, 20, 330], marienkaefer: [62, 45, 330], katze: [84, 34, 300], huhn: [98, 4, 330], eichhoernchen: [18, 22, 300], storch: [66, 8, 330], hund: [66, 14, 300], wildschwein: [96, 62, 300], libelle: [8, 52, 330], fuchs: [70, 70, 300], igel: [70, 25, 300] };
+const LUPEN = { hummel: [52, 45, 330], falter: [22, 20, 330], marienkaefer: [62, 45, 330], katze: [84, 34, 300], huhn: [98, 4, 330], eichhoernchen: [18, 22, 300], storch: [66, 8, 330], hund: [66, 14, 300], wildschwein: [96, 62, 300], libelle: [8, 52, 330], fuchs: [98, 58, 300], igel: [70, 25, 300] };
 const ZAEHLBAR = { hummel: 'Hummeln', falter: 'Schmetterlinge', biene: 'Bienen', hund: 'Hunde', huhn: 'Hühner', eichhoernchen: 'Eichhörnchen', nuss: 'Nüsse', spinne: 'Spinnen', libelle: 'Libellen' };
 const ZAHL = ['Null', 'Eins', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun', 'Zehn', 'Elf', 'Zwölf', 'Dreizehn', 'Vierzehn', 'Fünfzehn', 'Sechzehn', 'Siebzehn', 'Achtzehn', 'Neunzehn', 'Zwanzig'];
 const esSind = n => n === 0 ? 'Er hat gar keine Beine!' : n === 1 ? 'Es ist nur eins!' : `Es sind ${ZAHL[n].toLowerCase()}.`;
