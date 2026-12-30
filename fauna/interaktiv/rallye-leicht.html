@@ -17,7 +17,7 @@
   --text:#22303f;--leise:#5d6b78;--linie:#d9cfb8;
   --serif:Georgia,"Times New Roman",serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --pult:150px;
+  --pult:194px;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -162,6 +162,19 @@ html.tafel .titelbild{max-width:470px}
 /* Pult unten */
 .pult{position:fixed;left:0;right:0;bottom:0;z-index:30;pointer-events:none}
 .pult .in{max-width:640px;margin:0 auto;padding:0 8px calc(8px + env(safe-area-inset-bottom));pointer-events:auto}
+/* Spur: was das Computer-Tier in diesem Zug getan hat */
+.spur{display:flex;flex-wrap:wrap;gap:4px 5px;align-items:center;font:600 14px/1.25 var(--sans);color:var(--blau)}
+.spur:empty{display:none}
+.spur b{font-weight:700}
+.spur i{font-style:normal;background:#fff;border:1px solid var(--linie);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.spur i.ok{border-color:var(--ok);background:var(--ok-hell)}.spur i.nein{border-color:var(--bad);background:var(--bad-hell)}
+.spur i:last-child{box-shadow:0 0 0 2px var(--honig)}
+.pult .spur{background:var(--papier);border:1px solid var(--linie);border-radius:14px;padding:5px 9px;margin:10px 0 6px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.karte>.spur{padding:9px 14px;background:#f1f4f8;border-bottom:1px solid var(--linie);border-radius:18px 18px 0 0}
+/* Der Knopf füllt sich, bis das Computer-Tier von selbst weitermacht */
+.btn.auto{position:relative;overflow:hidden}
+.btn.auto::after{content:'';position:absolute;left:0;bottom:0;height:5px;width:100%;background:rgba(255,255,255,.75);transform-origin:left;animation:fuelle var(--auto) linear both}
+@keyframes fuelle{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .rudi-zeile{display:flex;align-items:flex-end;gap:4px;margin-bottom:-6px;position:relative;z-index:1}
 .rudi-zeile svg{width:66px;flex:none;margin-bottom:6px}
 .rudi-zeile p{margin:0;background:var(--papier);border:1px solid var(--linie);border-radius:16px 16px 16px 4px;padding:8px 12px;font:15px/1.35 var(--serif);box-shadow:0 2px 8px rgba(0,0,0,.1);flex:1;min-height:42px;transition:opacity .2s}
@@ -185,6 +198,7 @@ html.tafel .titelbild{max-width:470px}
 /* Karten-Ebene */
 #menue{z-index:55}
 .ebene.blitz{visibility:hidden}
+.ebene.ruhig,.ebene.ruhig .karte{animation:none}
 .menue-ebene .karte-inhalt h3.zug-titel{margin:18px 0 0;font-size:18px}
 .menue-ebene .karte-inhalt button.zeile.zug{align-items:flex-start}
 .menue-ebene .karte-inhalt button.zeile.zug .gr{font-size:22px;line-height:1.2}
@@ -464,7 +478,7 @@ footer.fuss div{margin:3px 0}
 <body>
 <div id="app"></div>
 <div id="toast" aria-live="polite"></div>
-<script src="daten-rallye-leicht.js?v=1"></script>
+<script src="daten-rallye-leicht.js?v=2"></script>
 <script>
 {
 'use strict';
@@ -702,9 +716,19 @@ function neuerLauf() { L.an = false; pauseEnde(); offeneKarten.forEach(r => r())
 // Computerzüge (Menü): '' wie gewohnt, 'zuschauen' langsam und mit „Weiter“, 'flink' blitzschnell
 const zugArt = () => (G && G.spieler && G.spieler.some(s => !s.mensch) && P.einst.zug) || '';
 const kiDran = () => { const sp = akteur(); return !!(sp && !sp.mensch); };
+const kiZug = () => !!(G && G.spieler && !G.spieler[G.dran].mensch && G.spur && G.spur.k === G.dran && G.spur.t.length && !G.fertig);
 const blitz = () => zugArt() === 'flink' && kiDran();
 const zuschauen = () => zugArt() === 'zuschauen' && kiDran();
-const tempo = ms => SCHNELL ? Math.min(ms, 15) : blitz() ? Math.min(ms, 60) : Math.round(ms * (P.einst.tempo === 'flott' ? .55 : 1) * (zuschauen() ? 1.7 : 1));
+// Computer-Tiere ziehen mit Absicht langsamer als Menschen, damit man jeden Schritt verfolgen kann
+const tempo = ms => SCHNELL ? Math.min(ms, 15) : blitz() ? Math.min(ms, 60) : Math.round(ms * (kiDran() ? 1.6 : 1) * (P.einst.tempo === 'flott' ? .55 : 1));
+const leseZeit = (text, min) => tempo(Math.max(min, String(text).length * 32));
+/* Spur eines Computerzugs: kleine Marken, die bis zum nächsten Computerzug stehen bleiben */
+function spurHTML() {
+  const s = G && G.spur; if (!s || !s.t.length || !G.spieler[s.k]) return '';
+  return `<b>${esc(G.spieler[s.k].name)}</b>` + s.t.map(([t, c]) => `<i${c ? ` class="${c}"` : ''}>${t}</i>`).join('');
+}
+function zeigeSpur() { const e = $('#spur'); if (e) e.innerHTML = spurHTML(); }
+function spurPlus(text, art = '') { const sp = G.spieler[G.dran]; if (!sp || sp.mensch || !G.spur || G.spur.k !== G.dran) return; G.spur.t.push([text, art]); if (G.spur.t.length > 9) G.spur.t.shift(); zeigeSpur(); }
 async function warte(ms) { const l = L; await new Promise(r => setTimeout(r, ms)); while (PAUSE && l.an) await PAUSE.p; if (!l.an) throw STOP; }
 function toast(html) { const box = $('#toast'), t = document.createElement('div'); t.className = 'toast'; t.innerHTML = html; box.appendChild(t); while (box.children.length > 2) box.firstChild.remove(); setTimeout(() => t.remove(), 3200); }
 function sag(text) { const p = $('#rudi-text'); if (!p) return; p.innerHTML = text; p.classList.remove('neu'); void p.offsetWidth; p.classList.add('neu'); }
@@ -724,7 +748,7 @@ function toastsWeg() { const box = $('#toast'); if (box) box.innerHTML = ''; }
 function ebene(html, opts = {}) {
   schliesseEbene(); toastsWeg();
   const e = document.createElement('div'); e.className = 'ebene' + (opts.klasse ? ' ' + opts.klasse : ''); e.id = 'ebene';
-  e.innerHTML = `<div class="karte" role="dialog" aria-modal="true" style="${opts.farbe ? '--kc:' + opts.farbe : ''}">${html}</div>`;
+  e.innerHTML = `<div class="karte" role="dialog" aria-modal="true" style="${opts.farbe ? '--kc:' + opts.farbe : ''}">${kiZug() ? `<div class="spur">${spurHTML()}</div>` : ''}${html}</div>`;
   if (blitz()) { e.classList.add('blitz'); setTimeout(() => e.classList.remove('blitz'), 1500); }
   document.body.appendChild(e);
   return e;
@@ -742,6 +766,7 @@ function warteAuf(sel, auto) {
     // Beim Zuschauen wartet auch eine Computerkarte, bis jemand auf „Weiter“ tippt
     if (auto && zugArt() === 'zuschauen') auto = 0;
     if (!auto) { const e = $('#ebene'); if (e) e.classList.remove('blitz'); }
+    if (auto > 400) $$(sel).forEach(b => { if (b.id === 'weiter') { b.classList.add('auto'); b.style.setProperty('--auto', auto + 'ms'); } });
     if (auto) setTimeout(async () => { while (PAUSE && l.an) await PAUSE.p; ende('auto'); }, auto);
   });
 }
@@ -874,8 +899,9 @@ function spielAnsicht() {
   app.innerHTML = `<div class="spielkopf"><div class="in"><button class="menuknopf" id="menu" aria-label="Menü">☰<small>Menü</small></button><div class="spielerleiste" id="leiste"></div></div></div>
   <div class="brett-huelle"><div class="brett" id="brett"></div><p class="fuss">Die leichte Fauna-Rallye · bio.mibaso.de · Bilder: Michael Baur<br>${speicherOk ? 'Das Spiel wird nach jedem Zug auf diesem Gerät gesichert.' : 'Hier kann der Spielstand nicht gesichert werden.'}</p></div>
   <div class="pult"><div class="in"><div class="rudi-zeile">${RUDI}<p id="rudi-text"></p></div>
+    <div class="spur" id="spur"></div>
     <div class="pult-unten"><div class="wer" id="wer"></div><button class="streich" id="st" data-w="streich" hidden title="Einen Streich spielen">😜<span>Streich</span></button><div class="rechts"><button class="wuerfel" id="wuerfel" aria-label="Würfeln" disabled>${'<i></i>'.repeat(9)}</button><span class="wuerfel-text" id="wtext">&nbsp;</span></div></div></div></div>`;
-  zeichneBrett(); zeigeWuerfel(1); status();
+  zeichneBrett(); zeigeWuerfel(1); status(); zeigeSpur();
   $('#menu').onclick = spielMenue;
   requestAnimationFrame(() => folge(G.dran, false));
   spielSchleife();
@@ -885,7 +911,7 @@ function status() {
   const lz = $('#leiste'); lz.dataset.n = G.spieler.length;
   lz.innerHTML = G.spieler.map((sp, k) => `<div class="schip${k === G.dran ? ' dran' : ''}" style="--fc:${FIG[sp.fig].farbe}" title="${esc(sp.name)}: Feld ${sp.pos}, ${sp.nuesse} ${sp.nuesse === 1 ? 'Nuss' : 'Nüsse'}">${figPortrait(sp)}<span class="voll">${esc(sp.name)}${sp.weg ? ' 📵' : ''}<small>Feld ${sp.pos} · 🌰 ${sp.nuesse}${sp.frei ? ' · 🎟️ ' + sp.frei : ''}</small></span><span class="knapp" aria-hidden="true"><b>${sp.pos}</b><small>🌰${sp.nuesse}${sp.frei ? ' 🎟️' + sp.frei : ''}</small></span></div>`).join('');
   const sp = G.spieler[G.dran];
-  $('#wer').innerHTML = `${figPortrait(sp)}<div style="min-width:0"><b>${esc(sp.name)}${sp.mensch ? '' : ' 🤖'}</b><small>🌰 ${sp.nuesse} Nüsse${sp.frei ? ` · 🎟️ ${sp.frei} Freikarten` : ''}${sp.schild ? ' · 🦔 Schutz' : ''}${sp.doppelt ? ' · ×2' : ''}${sp.verkehrt ? ' · 🙃' : ''}</small></div>`;
+  $('#wer').innerHTML = `${figPortrait(sp)}<div style="min-width:0"><b>${esc(sp.name)}${sp.mensch ? '' : ' 🤖'}</b><small>🌰 ${sp.nuesse} ${sp.nuesse === 1 ? 'Nuss' : 'Nüsse'}${sp.frei ? ` · 🎟️ ${sp.frei} Freikarten` : ''}${sp.schild ? ' · 🦔 Schutz' : ''}${sp.doppelt ? ' · ×2' : ''}${sp.verkehrt ? ' · 🙃' : ''}</small></div>`;
   setzeFiguren();
 }
 const AUGEN = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
@@ -909,12 +935,15 @@ async function spielSchleife() {
 }
 async function zug() {
   const sp = G.spieler[G.dran];
+  if (sp.mensch) { if (G.spur && G.spur.k === G.dran) G.spur = null; } else G.spur = { k: G.dran, t: [] };
+  zeigeSpur();
   spielSichern(); status(); folge(G.dran);
   await zwischenfall(sp);
   if (G.fertig) return;
   if (sp.aus > 0) {
     sp.aus--; sag(`${esc(sp.name)} setzt diesmal aus${sp.ausGrund ? ` (${esc(sp.ausGrund)})` : ''}. ${pick(['Bis gleich!', 'Die anderen ziehen weiter.', 'Kurze Pause.'])}`); log(`${sp.name} setzt aus.`);
     if (!sp.aus) sp.ausGrund = '';
+    spurPlus('💤 setzt aus');
     await warte(tempo(1500)); return weiter();
   }
   if (sp.pos >= ZIEL()) {
@@ -934,6 +963,7 @@ async function zug() {
   if (G.fertig) return;
   await schubsen(sp);
   fuehrungPruefen();
+  if (!sp.mensch) await warte(tempo(500));
   if (sp.nochmal) { sp.nochmal = 0; sag(`${esc(sp.name)} darf noch einmal würfeln!`); await warte(tempo(700)); return; }
   weiter();
 }
@@ -964,8 +994,8 @@ async function wuerfle(sp, nochmal) {
   const w = 1 + Math.floor(Math.random() * 6);
   knopf.classList.add('rollt');
   const t0 = Date.now();
-  while (Date.now() - t0 < (SCHNELL || blitz() ? 0 : 650)) { zeigeWuerfel(1 + Math.floor(Math.random() * 6)); await warte(70); }
-  knopf.classList.remove('rollt'); zeigeWuerfel(w); txt.textContent = 'Eine ' + w;
+  while (Date.now() - t0 < (SCHNELL || blitz() ? 0 : sp.mensch ? 650 : 1000)) { zeigeWuerfel(1 + Math.floor(Math.random() * 6)); await warte(70); }
+  knopf.classList.remove('rollt'); zeigeWuerfel(w); txt.textContent = 'Eine ' + w; spurPlus('🎲 ' + w);
   await warte(tempo(500));
   return w;
 }
@@ -978,6 +1008,7 @@ async function gehe(sp, n, opt = {}) {
   await warte(tempo(750));
   for (let i = 0; i < n && sp.pos < ZIEL(); i++) {
     sp.pos++; setzeFiguren(); hupf(k); ton('hop'); folge(k);
+    if (!sp.mensch && n > 1) { const x = $('#wtext'); if (x) x.textContent = `${i + 1} von ${n}`; }
     const neueZone = sp.pos % PRO_ZONE === 0 && sp.pos < ZIEL() ? zoneVon(sp.pos) : null;
     await warte(schritt());
     if (neueZone && !G.gesehen[neueZone]) { G.gesehen[neueZone] = 1; zielWeg(); await zonenGruss(neueZone, sp); if (sp.pos < ziel) zeigeZiel(ziel, sp); }
@@ -1000,6 +1031,8 @@ function hupf(k) { const el = $('#fig' + k); if (!el) return; el.classList.remov
 async function vor(sp, n, grund, opt) {
   if (n <= 0) return;
   if (grund) log(`${sp.name}: ${grund}, ${n} vor.`);
+  spurPlus((sp === G.spieler[G.dran] ? '' : esc(sp.name) + ' ') + '⏩ ' + n, 'ok');
+  if (kiDran()) { sag(`${esc(sp.name)} darf ${n} ${n === 1 ? 'Feld' : 'Felder'} vor.`); await warte(tempo(400)); }
   await gehe(sp, n, opt);
 }
 async function zurueck(sp, n, grund) {
@@ -1008,6 +1041,8 @@ async function zurueck(sp, n, grund) {
   if (sp.fig === 'fiete') n = Math.ceil(n / 2);
   const k = G.spieler.indexOf(sp), boden = torVon(sp.pos), ziel = Math.max(boden, sp.pos - n);
   let weg = 0;
+  if (ziel < sp.pos) spurPlus((sp === G.spieler[G.dran] ? '' : esc(sp.name) + ' ') + '⏪ ' + (sp.pos - ziel), 'nein');
+  if (ziel < sp.pos && kiDran() && sp === G.spieler[G.dran]) { sag(`${esc(sp.name)} muss ${sp.pos - ziel} ${sp.pos - ziel === 1 ? 'Feld' : 'Felder'} zurück.`); await warte(tempo(400)); }
   if (ziel < sp.pos) { zeigeZiel(ziel, sp); folge(k); await warte(tempo(450)); }
   for (let i = 0; i < n && sp.pos > boden; i++) { sp.pos--; weg++; setzeFiguren(); hupf(k); ton('hop'); folge(k); await warte(rueckSchritt()); }
   zielWeg();
@@ -1022,7 +1057,7 @@ async function springe(sp, ziel) {
   zeigeZiel(ziel, sp);
   if (el && !SCHNELL && !ruhig) el.classList.add('springt');
   sp.pos = ziel; setzeFiguren(); folge(k);
-  await warte(SCHNELL || blitz() ? 10 : 950);
+  await warte(SCHNELL || blitz() ? 10 : kiDran() ? 1500 : 950);
   if (el) el.classList.remove('springt');
   zielWeg(); hupf(k); landung(sp); status();
 }
@@ -1044,8 +1079,8 @@ function fuehrungPruefen() {
 }
 
 /* ---------- Bewegung sichtbar machen ---------- */
-const schritt = () => SCHNELL ? 10 : blitz() ? 40 : P.einst.tempo === 'flott' ? 260 : 380;
-const rueckSchritt = () => SCHNELL ? 10 : blitz() ? 40 : P.einst.tempo === 'flott' ? 220 : 320;
+const schritt = () => SCHNELL ? 10 : blitz() ? 40 : kiDran() ? (P.einst.tempo === 'flott' ? 380 : 650) : P.einst.tempo === 'flott' ? 260 : 380;
+const rueckSchritt = () => SCHNELL ? 10 : blitz() ? 40 : kiDran() ? (P.einst.tempo === 'flott' ? 320 : 560) : P.einst.tempo === 'flott' ? 220 : 320;
 function zeigeZiel(i, sp) { zielWeg(); const f = $('#f' + i); if (!f) return; f.style.setProperty('--vc', FIG[sp.fig].farbe); f.classList.add('vorschau'); }
 function zielWeg() { $$('#brett .feld.vorschau').forEach(f => f.classList.remove('vorschau')); }
 function landung(sp) { const f = $('#f' + Math.min(sp.pos, ZIEL())); if (!f || SCHNELL) return; f.classList.remove('gelandet'); void f.offsetWidth; f.classList.add('gelandet'); setTimeout(() => f.classList.remove('gelandet'), 700); }
@@ -1104,11 +1139,12 @@ async function legeStein(sp, o, gratis) {
   zeichneSteine(f); ton('plumps'); status();
   sag(pick([`Plumps! ${esc(sp.name)} legt ${esc(o.name)} einen Stein auf Feld ${f}.`, `Hehe! Auf Feld ${f} liegt jetzt ein Stein. Pass bloß auf, ${esc(o.name)}!`, `${esc(sp.name)} rollt einen Stein auf Feld ${f}. Wer da drüberläuft, stolpert!`]));
   log(`${sp.name} legt ${o.name} einen Stein auf Feld ${f}.`);
+  spurPlus('🪨 Stein für ' + esc(o.name));
   await warte(tempo(1700));
 }
 async function wirfEichel(sp, o, gratis, weit = 3) {
   if (!gratis) { sp.nuesse -= 2; status(); }
-  sp.st.streich++;
+  sp.st.streich++; spurPlus('🌰 Wurf auf ' + esc(o.name));
   let trifft = true;
   if (!gratis) {
     const erg = await stelleFrage(sp, ziehe(pools.normal(zoneVon(sp.pos))), { kopf: [D.figuren[sp.fig], FIG[sp.fig].farbe, 'Eichelwurf auf ' + o.name, 'Erst zielen, dann werfen', '🌰 Wurf'], plus: 0, minus: 0, info: `✓ Treffer: ${o.name} ${o.schild ? 'hat aber den Igel-Schutz 🦔' : 'muss ' + (o.fig === 'fiete' ? Math.ceil(weit / 2) : weit) + ' zurück'} · ✗ daneben` });
@@ -1166,6 +1202,7 @@ function kiZiel(sp, art) {
 /* ---------- Felder ---------- */
 async function feldWirkt(sp) {
   const f = G.felder[sp.pos];
+  spurPlus({ ziel: '🏆 Ziel', frage: '❓ Frage', ereignis: '❗ Karte', spiel: '★ Spiel', abk: '⤴️ Abkürzung', falle: '⚠️ Falle', nuss: '🌰 Nuss', tor: '🏕️ Rastplatz' }[f.typ] || '');
   if (f.typ === 'ziel') return zielFrage(sp);
   if (f.typ === 'frage') return frageFeld(sp, f);
   if (f.typ === 'ereignis') return ereignis(sp);
@@ -1195,7 +1232,7 @@ async function frageFeld(sp, f) {
       <div class="modus"><button data-w="normal"><span class="gr">🌼</span>Leicht<small>✓ 2 vor<br>✗ 1 zurück</small></button>
       <button data-w="profi" class="profi"><span class="gr">🔥</span>Knifflig<small>✓ 4 vor<br>✗ 2 zurück</small></button></div></div>`, { farbe: Z.farbe });
     modus = await warteAuf('.modus button');
-  } else modus = Math.random() < FIG[sp.fig].profi ? 'profi' : 'normal';
+  } else { modus = Math.random() < FIG[sp.fig].profi ? 'profi' : 'normal'; sag(`${esc(sp.name)} landet auf einem Fragefeld und wählt <b>${modus === 'profi' ? '🔥 Knifflig' : '🌼 Leicht'}</b>.`); await warte(tempo(1200)); }
   const profi = modus === 'profi', scherz = !profi && Math.random() < .14;
   if (scherz) { sag(pick(['Moment! Rudi hat eine Scherzfrage.'])); await warte(tempo(900)); }
   const item = scherz ? ziehe(SPASS) : ziehe(profi ? pools.profi(z) : pools.normal(z));
@@ -1277,7 +1314,7 @@ async function stelleFrage(sp, item, o) {
       if (jf) jf.onclick = () => ende('frei');
     });
   } else {
-    await warte(tempo(1500 + Math.random() * 900));
+    await warte(leseZeit(item.f + q.opts.map(x => x.label).join('') + (item.typ === 'rf' ? 'x'.repeat(70) : ''), 2200));
     let acc = FIG[sp.fig].acc + (G.ki === 'pfiffig' ? .14 : G.ki === 'gemuetlich' ? -.12 : 0) - (o.minus >= 2 || o.ziel || o.falle ? .12 : 0);
     const kz = $('.ki-zeile');
     if (o.joker && o.falle && sp.frei > 0) {
@@ -1297,8 +1334,9 @@ async function stelleFrage(sp, item, o) {
       const kand = q.opts.filter(x => x.ok === ok && !weg.has(x.k));
       wahl = (kand.length ? pick(kand) : q.opts.find(x => x.ok)).k;
       const b = knoepfe().find(x => x.dataset.w === wahl); if (b) b.classList.add('gewaehlt');
+      if (kz) kz.textContent = `${sp.name} wählt …`;
+      await warte(tempo(1000));
       if (kz) kz.remove();
-      await warte(tempo(700));
     }
   }
   $$('#joker button').forEach(b => b.disabled = true);
@@ -1313,7 +1351,7 @@ async function stelleFrage(sp, item, o) {
   const gew = q.opts.find(x => x.k === wahl), ok = !!(gew && gew.ok);
   knoepfe().forEach(b => { b.disabled = true; const x = q.opts.find(y => y.k === b.dataset.w); if (x && x.ok) b.classList.add('ok'); else if (b.dataset.w === wahl) b.classList.add('nein'); });
   if (q.bilder && q.namenVerdeckt) knoepfe().forEach(b => { const x = q.opts.find(y => y.k === b.dataset.w); b.querySelector('.nm').textContent = x.label; });
-  ton(ok ? 'gut' : 'schlecht');
+  ton(ok ? 'gut' : 'schlecht'); spurPlus(ok ? '✓ richtig' : '✗ falsch', ok ? 'ok' : 'nein');
   if (ok && mensch && q.album) sammle(q.album);
   let fb = q.fb;
   if (gew && gew.fb) fb = ok ? gew.fb : gew.fb + ' ' + (q.opts.find(x => x.ok).fb || '');
@@ -1323,13 +1361,14 @@ async function stelleFrage(sp, item, o) {
     ${mensch ? '' : `<p class="klein" style="margin-top:8px"><b>${esc(sp.name)}:</b> „${esc(ok ? pick(['Hab ich doch gewusst!', 'Na bitte!', 'Klarer Fall.', 'Ha!']) : pick(['Mist!', 'Das war knapp daneben.', 'Na sowas.', 'Nächstes Mal!']))}“</p>`}</div>${weiterKnopf()}`;
   log(`${sp.name} antwortet ${ok ? 'richtig' : 'falsch'}.`);
   setTimeout(() => { const w = $('#weiter'); if (w) w.scrollIntoView({ block: 'nearest', behavior: ruhig ? 'auto' : 'smooth' }); }, 60);
-  await warteAuf('#weiter', mensch ? 0 : tempo(2800 + (fb ? 1200 : 0)));
+  await warteAuf('#weiter', mensch ? 0 : tempo(2300 + (fb + (ok ? '' : q.richtig)).length * 28));
   schliesseEbene();
   return { ok };
 }
 
 /* Ereigniskarte ziehen */
 async function ereignis(sp) {
+  if (!sp.mensch) { sag(`${esc(sp.name)} zieht eine Karte.`); await warte(tempo(900)); }
   let k = null;
   while (!k) {
     if (!Array.isArray(G.stapel) || !G.stapel.length) G.stapel = misch(KARTEN.flatMap(x => Array(x.gewicht || 2).fill(x.id)));
@@ -1342,6 +1381,7 @@ async function ereignis(sp) {
 }
 // Karte umdrehen und zeigen: Ereigniskarte oder Zwischenfall
 async function zeigeKarte(k, mensch, zw) {
+  spurPlus((zw ? '😄 ' : k.em ? k.em + ' ' : '') + esc(k.titel));
   const bildchen = k.bild === 'rudi' ? RUDI : k.bild ? `<img src="${bild(k.bild)}" alt="">` : `<span class="em">${k.em}</span>`, folgt = wirkText(k.e);
   ebene(`<div class="karte-inhalt"><div class="ereigniskarte"><div class="ekarte${zw ? ' zw' : ''}" id="ekarte">
       <div class="seite rueckseite">${zw ? '?!' : '!'}</div>
@@ -1352,7 +1392,7 @@ async function zeigeKarte(k, mensch, zw) {
   await warte(tempo(500)); $('#ekarte').classList.add('offen');
   await warte(SCHNELL || blitz() ? 10 : 650);
   $('#weiter').disabled = false;
-  await warteAuf('#weiter', mensch ? 0 : tempo(4200));
+  await warteAuf('#weiter', mensch ? 0 : leseZeit(k.titel + k.text + folgt.replace(/<[^>]+>/g, ''), 3200));
   schliesseEbene();
 }
 // Zwischenfälle: ab der zweiten Runde ab und zu, höchstens einer pro Runde, keiner doppelt
@@ -1457,7 +1497,7 @@ async function falle(sp, f) {
 
 /* ---------- Minispiele ---------- */
 async function minispiel(sp, z) {
-  const arten = ['memo', 'memo', 'weg', 'weg', 'zaehl', 'sort', 'wer', 'reihe', 'blitz'], art = pick(arten.filter(a => a !== G.letztesSpiel)); G.letztesSpiel = art;
+  const arten = ['memo', 'memo', 'weg', 'weg', 'zaehl', 'sort', 'wer', 'reihe', 'blitz'], art = pick(arten.filter(a => a !== G.letztesSpiel && (sp.mensch || !['memo', 'blitz'].includes(a)))); G.letztesSpiel = art;
   sag(`Minispiel! ${esc({ blitz: 'Blitzrunde', sort: 'Sortieren', wer: 'Wer bin ich?', reihe: 'Reihenfolge', memo: 'Memory', weg: 'Wer ist weg?', zaehl: 'Zähl mal' }[art])}.`);
   await warte(tempo(600));
   const n = await ({ blitz: blitzrunde, sort: sortiersprint, wer: werBinIch, reihe: reihenfolge, memo: memory, weg: werIstWeg, zaehl: zaehlMal })[art](sp, z);
@@ -1504,7 +1544,7 @@ async function blitzrunde(sp, z) {
 }
 async function sortiersprint(sp, z) {
   const sets = pools.sort(z).length ? pools.sort(z) : D.sortier[z];
-  const s = pick(sets), karten = misch(s.karten).slice(0, 6);
+  const s = pick(sets), karten = misch(s.karten).slice(0, sp.mensch ? 6 : 4);
   let r = 0;
   for (let i = 0; i < karten.length; i++) {
     const k = karten[i];
@@ -1514,12 +1554,12 @@ async function sortiersprint(sp, z) {
       ${sp.mensch ? '' : `<div class="ki-zeile">${esc(sp.name)} sortiert <span class="punkte"><i></i><i></i><i></i></span></div>`}<div id="rueck"></div></div>`, { farbe: '#c98a0c' });
     let wahl;
     if (sp.mensch) wahl = await warteAuf('#ebene .opt');
-    else { await warte(tempo(900)); const ok = Math.random() < FIG[sp.fig].acc + .05; wahl = ok ? k.w : pick(s.bins.filter(b => b.k !== k.w)).k; }
+    else { await warte(tempo(1200)); const ok = Math.random() < FIG[sp.fig].acc + .05; wahl = ok ? k.w : pick(s.bins.filter(b => b.k !== k.w)).k; }
     const ok = wahl === k.w; if (ok) r++;
     $$('#ebene .opt').forEach(b => { b.disabled = true; if (b.dataset.w === k.w) b.classList.add('ok'); else if (b.dataset.w === wahl) b.classList.add('nein'); });
     ton(ok ? 'gut' : 'schlecht');
     if (!ok && k.fb) { $('#rueck').innerHTML = `<div class="rueck nein"><p style="margin:0">${esc(k.fb)}</p></div>${weiterKnopf()}`; await warteAuf('#weiter', sp.mensch ? 0 : tempo(2600)); }
-    else await warte(sp.mensch ? 450 : tempo(700));
+    else await warte(sp.mensch ? 450 : tempo(900));
   }
   const n = Math.floor(r / 2) + (r === karten.length ? 1 : 0);
   sp.st.r += r; sp.st.f += karten.length - r;
@@ -1543,7 +1583,7 @@ async function werBinIch(sp, z) {
   while (true) {
     male();
     if (sp.mensch) { const w = await warteAuf('#ebene .opt, #mehr'); if (w === 'mehr') { gezeigt++; continue; } wahl = w; break; }
-    await warte(tempo(1300));
+    await warte(tempo(2000));
     const sicher = Math.random() < FIG[sp.fig].acc - .35 + gezeigt * .13;
     if (sicher || gezeigt >= x.hinweise.length) { wahl = Math.random() < FIG[sp.fig].acc - .1 + gezeigt * .1 ? x.id : pick(andere).id; break; }
     gezeigt++;
@@ -1587,35 +1627,43 @@ async function memory(sp) {
   sp.st.r++; if (n >= 4) konfetti();
   return spielErgebnis(sp, titel, `Geschafft in ${versuche} Versuchen!`, n);
 }
+/* Ein Computer-Tier überlegt sichtbar und tippt dann auf eine Antwort */
+async function kiWahl(sp, richtig, alle, bonus) {
+  $('#rueck').innerHTML = `<div class="ki-zeile">${esc(sp.name)} überlegt <span class="punkte"><i></i><i></i><i></i></span></div>`;
+  await warte(tempo(2600));
+  const w = Math.random() < FIG[sp.fig].acc + bonus ? richtig : pick(alle.filter(x => x !== richtig));
+  const b = $$('#ebene .opt').find(x => x.dataset.w === String(w)); if (b) b.classList.add('gewaehlt');
+  $('#rueck').innerHTML = `<div class="ki-zeile">${esc(sp.name)} wählt …</div>`;
+  await warte(tempo(1000));
+  return w;
+}
 /* Sechs Tiere merken, eines verschwindet */
 async function werIstWeg(sp) {
   const titel = 'Wer ist weg?', alle = misch(D.memo), da = alle.slice(0, 6), weg = pick(da), wahl = misch([weg, ...alle.slice(6, 9)]);
   const zeig = l => `<div class="memo merk">${l.map(k => `<div class="mk auf"><span class="vorn">${pic(tierBild(k))}<small>${esc(tierName(k))}</small></span></div>`).join('')}</div>`;
-  if (!sp.mensch) { const ok = Math.random() < FIG[sp.fig].acc; if (ok) sp.st.r++; else sp.st.f++; return spielErgebnis(sp, titel, ok ? `${esc(sp.name)} hat gut aufgepasst` : `${esc(sp.name)} hat nicht aufgepasst`, ok ? 3 : 0); }
-  ebene(`${spielKopf(sp, titel, 'Merk dir alle sechs!')}<div class="karte-inhalt">${zeig(da)}${weiterKnopf('Fertig')}</div>`, { farbe: '#c98a0c' });
-  await warteAuf('#weiter');
+  ebene(`${spielKopf(sp, titel, sp.mensch ? 'Merk dir alle sechs!' : esc(sp.name) + ' merkt sich alle sechs')}<div class="karte-inhalt">${zeig(da)}${weiterKnopf('Fertig')}</div>`, { farbe: '#c98a0c' });
+  await warteAuf('#weiter', sp.mensch ? 0 : tempo(2800));
   ebene(`${spielKopf(sp, titel, esc(sp.name) + ' rät')}<div class="karte-inhalt">${zeig(misch(da.filter(k => k !== weg)))}<p class="frage" style="margin-top:14px">Wer ist weg?</p>
     <div class="opts bilder vier">${wahl.map(k => `<button class="opt" data-w="${k}">${pic(tierBild(k))}<span class="nm">${esc(tierName(k))}</span></button>`).join('')}</div><div id="rueck"></div></div>`, { farbe: '#c98a0c' });
-  const w = await warteAuf('#ebene .opt'), ok = w === weg;
+  const w = sp.mensch ? await warteAuf('#ebene .opt') : await kiWahl(sp, weg, wahl, 0), ok = w === weg;
   $$('#ebene .opt').forEach(b => { b.disabled = true; if (b.dataset.w === weg) b.classList.add('ok'); else if (b.dataset.w === w) b.classList.add('nein'); });
-  ton(ok ? 'gut' : 'schlecht'); if (ok) { sp.st.r++; sammle(tierName(weg)); } else sp.st.f++;
-  $('#rueck').innerHTML = weiterKnopf(); await warteAuf('#weiter'); schliesseEbene();
-  return ok ? spielErgebnis(sp, titel, 'Gut gemerkt!', 3) : spielErgebnis(sp, titel, 'Es war: ' + esc(tierName(weg)), 0);
+  ton(ok ? 'gut' : 'schlecht'); if (ok) { sp.st.r++; if (sp.mensch) sammle(tierName(weg)); } else sp.st.f++;
+  $('#rueck').innerHTML = weiterKnopf(); await warteAuf('#weiter', sp.mensch ? 0 : tempo(2200)); schliesseEbene();
+  return ok ? spielErgebnis(sp, titel, sp.mensch ? 'Gut gemerkt!' : `${esc(sp.name)} hat gut aufgepasst`, 3) : spielErgebnis(sp, titel, 'Es war: ' + esc(tierName(weg)), 0);
 }
 /* Durcheinander zählen */
 async function zaehlMal(sp) {
   const titel = 'Zähl mal!', arten = misch(Object.keys(D.zaehl)).slice(0, 3), n = 5 + Math.floor(Math.random() * 5);
-  if (!sp.mensch) { const ok = Math.random() < FIG[sp.fig].acc + .1; if (ok) sp.st.r++; else sp.st.f++; return spielErgebnis(sp, titel, ok ? `${esc(sp.name)} hat richtig gezählt` : `${esc(sp.name)} hat sich verzählt`, ok ? 3 : 0); }
   const rest = 20 - n - 2, a = Math.max(3, Math.floor(rest * (.35 + Math.random() * .3)));
   const feld = misch([...Array(n).fill(arten[0]), ...Array(a).fill(arten[1]), ...Array(rest - a).fill(arten[2]), '', '']);
   const von = n - Math.floor(Math.random() * 4), zahlen = [0, 1, 2, 3].map(i => von + i);
   ebene(`${spielKopf(sp, titel, esc(sp.name) + ' zählt')}<div class="karte-inhalt"><p class="frage">Wie viele ${esc(D.zaehl[arten[0]])}?</p>
     <div class="wimmel">${feld.map(k => `<span>${k ? `<img src="${bild(tierBild(k))}" alt="" style="transform:rotate(${Math.round(Math.random() * 60 - 30)}deg)${Math.random() < .5 ? ' scaleX(-1)' : ''}">` : ''}</span>`).join('')}</div>
     <div class="zahlen">${zahlen.map(x => `<button class="opt" data-w="${x}">${x}</button>`).join('')}</div><div id="rueck"></div></div>`, { farbe: '#c98a0c' });
-  const w = +await warteAuf('#ebene .opt'), ok = w === n;
+  const w = +(sp.mensch ? await warteAuf('#ebene .opt') : await kiWahl(sp, n, zahlen, .1)), ok = w === n;
   $$('#ebene .opt').forEach(b => { b.disabled = true; if (+b.dataset.w === n) b.classList.add('ok'); else if (+b.dataset.w === w) b.classList.add('nein'); });
   ton(ok ? 'gut' : 'schlecht'); if (ok) sp.st.r++; else sp.st.f++;
-  $('#rueck').innerHTML = weiterKnopf(); await warteAuf('#weiter'); schliesseEbene();
+  $('#rueck').innerHTML = weiterKnopf(); await warteAuf('#weiter', sp.mensch ? 0 : tempo(2200)); schliesseEbene();
   return spielErgebnis(sp, titel, ok ? 'Richtig gezählt!' : `Es waren ${n}`, ok ? 3 : 0);
 }
 async function reihenfolge(sp, z) {
@@ -1623,10 +1671,15 @@ async function reihenfolge(sp, z) {
   let lage = Array(n).fill(null);
   const pool = misch(it.karten.map((k, i) => i));
   if (!sp.mensch) {
-    ebene(`${spielKopf(sp, 'Reihenfolge', esc(sp.name) + ' legt')}<div class="karte-inhalt"><p class="frage">${esc(it.f)}</p><div class="ki-zeile">${esc(sp.name)} legt die Karten <span class="punkte"><i></i><i></i><i></i></span></div></div>`, { farbe: '#c98a0c' });
-    await warte(tempo(2000));
-    const ok = Math.random() < FIG[sp.fig].acc - .1;
-    ebene(`${spielKopf(sp, 'Reihenfolge', '')}<div class="karte-inhalt"><h2>${ok ? '✓ Alles richtig gelegt!' : '✗ Durcheinander geraten'}</h2><p>${esc(it.karten.map(k => k.lab).join(' → '))}</p>${weiterKnopf()}</div>`, { farbe: '#c98a0c' });
+    const ok = Math.random() < FIG[sp.fig].acc - .1, legt = it.karten.map((k, i) => i);
+    if (!ok) { const a = Math.floor(Math.random() * (n - 1)); [legt[a], legt[a + 1]] = [legt[a + 1], legt[a]]; }
+    const reihe = (bis, fertig) => `<p class="frage">${esc(it.f)}</p><div class="slots">${legt.map((k, i) => i < bis ? `<div class="slot voll${fertig ? k === i ? ' ok' : ' nein' : ''}">${pic(it.karten[k].img)}<span>${i + 1}. ${esc(it.karten[k].lab)}</span></div>` : `<div class="slot">${i + 1}</div>`).join('')}</div>`;
+    for (let i = 0; i <= n; i++) {
+      ebene(`${spielKopf(sp, 'Reihenfolge', esc(sp.name) + ' legt')}<div class="karte-inhalt">${reihe(i)}<div class="ki-zeile">${esc(sp.name)} legt die Karten <span class="punkte"><i></i><i></i><i></i></span></div></div>`, { farbe: '#c98a0c', klasse: i ? 'ruhig' : '' });
+      await warte(tempo(i ? 900 : 1500));
+    }
+    ton(ok ? 'gut' : 'schlecht');
+    ebene(`${spielKopf(sp, 'Reihenfolge', '')}<div class="karte-inhalt">${reihe(n, true)}<div class="rueck ${ok ? 'ok' : 'nein'}"><div class="kopfz"><span>${ok ? '✓ Alles richtig gelegt!' : '✗ Durcheinander geraten'}</span><span>${ok ? '+3' : ''}</span></div>${ok ? '' : `<p><b>${esc(it.karten.map(k => k.lab).join(' → '))}</b></p>`}</div>${weiterKnopf()}</div>`, { farbe: '#c98a0c', klasse: 'ruhig' });
     if (ok) sp.st.r++; else sp.st.f++;
     await warteAuf('#weiter', tempo(3000)); schliesseEbene(); return ok ? 3 : 0;
   }
@@ -1771,9 +1824,9 @@ function spielMenue() {
       <button class="zeile" id="m-ton">${P.einst.ton ? '🔊 Ton ist an' : '🔇 Ton ist aus'}</button>
       <button class="zeile" id="m-tempo">${P.einst.tempo === 'flott' ? '🐇 Tempo: flott' : '🐢 Tempo: gemütlich'}</button>
       ${G.spieler.some(s => !s.mensch) ? `<h3 class="zug-titel">Computerzüge</h3>
-      <button class="zeile zug${P.einst.zug === 'zuschauen' ? ' an' : ''}" id="m-zuschauen" aria-pressed="${P.einst.zug === 'zuschauen'}"><span class="gr">🐢</span><span>Dem Computer zuschauen<small>Der Computer zieht langsam, zeigt seine Frage samt Antwort und wartet, bis du auf „Weiter“ tippst.</small></span><span class="haken">✓ an</span></button>
+      <button class="zeile zug${P.einst.zug === 'zuschauen' ? ' an' : ''}" id="m-zuschauen" aria-pressed="${P.einst.zug === 'zuschauen'}"><span class="gr">👆</span><span>Dem Computer zuschauen<small>Nach jeder Karte wartet der Computer, bis du auf „Weiter“ tippst.</small></span><span class="haken">✓ an</span></button>
       <button class="zeile zug${P.einst.zug === 'flink' ? ' an' : ''}" id="m-flink" aria-pressed="${P.einst.zug === 'flink'}"><span class="gr">⏩</span><span>Computerzüge überspringen<small>Die Computer ziehen blitzschnell, du siehst nur, wo sie landen.</small></span><span class="haken">✓ an</span></button>
-      <p class="klein" style="margin:6px 0 0">Noch einmal antippen schaltet den Knopf wieder aus. Dann läuft alles wie gewohnt.</p>` : ''}
+      <p class="klein" style="margin:6px 0 0">Noch einmal antippen schaltet den Knopf wieder aus. Dann ziehen die Computer-Tiere langsam und von selbst.</p>` : ''}
       ${ON && ON.rolle === 'host' ? `<p class="klein" style="margin-top:12px">🌐 Online im Raum <b>${esc(ON.code)}</b> · ${G.spieler.filter(istOnlineSitz).map(s => esc(s.name) + (ON.netz.verbunden(s.geraet) ? ' ✓' : ' 📵')).join(', ') || 'keine Gäste'}</p>` : ''}
       <h3 style="margin-top:16px;font-size:18px">Was bisher geschah</h3><ul class="verlauf">${verlauf.map(t => `<li>${esc(t)}</li>`).join('') || '<li>Noch nichts.</li>'}</ul></div>`);
     $('#m-weiter').onclick = zu;
@@ -1895,6 +1948,8 @@ function start() {
       <p class="klein">Etwa ${min} Minuten · ${w.zonen.length * PRO_ZONE + 1} Felder</p></section>
     <section class="abschnitt einstellung"><b>Wie schlau sind die Computer-Tiere?</b>
       <div class="chips">${[['gemuetlich', '🐌 Gemütlich'], ['normal', '🦔 Normal'], ['pfiffig', '🦊 Pfiffig']].map(([k, t]) => `<button data-ki="${k}" aria-pressed="${P.einst.ki === k}">${t}</button>`).join('')}</div></section>
+    <section class="abschnitt einstellung"><b>Wie ziehen die Computer-Tiere?</b>
+      <div class="chips">${[['', '🐢 Langsam'], ['zuschauen', '👆 Warten auf „Weiter“'], ['flink', '⏩ Blitzschnell']].map(([k, t]) => `<button data-zug="${k}" aria-pressed="${(P.einst.zug || '') === k}">${t}</button>`).join('')}</div></section>
     <section class="abschnitt einstellung"><b>Ton</b><div class="chips"><button id="ton" aria-pressed="${P.einst.ton}">${P.einst.ton ? '🔊 an' : '🔇 aus'}</button></div></section>
     <div class="startknopf"><button class="btn honig gross" id="los" ${ok ? '' : 'disabled'}>🎲 Neues Spiel starten</button></div>
     <div class="menue-liste"><button id="regeln">📜 Spielregeln</button><button id="album">📖 Tier-Album · ${Object.keys(P.album).filter(n => ALBUM[n]).length}/${Object.keys(ALBUM).length}</button><button id="tafel">🏆 Ehrentafel</button></div>
@@ -1910,6 +1965,7 @@ function start() {
     $('#alle').onclick = () => { w.zonen = ZONEN_REIHE.slice(); sichern(); male(); };
     $('#kurz').onclick = () => { const k = misch(ZONEN_REIHE).slice(0, 3); w.zonen = ZONEN_REIHE.filter(z => k.includes(z)); sichern(); male(); };
     $$('[data-ki]').forEach(b => b.onclick = () => { P.einst.ki = b.dataset.ki; sichern(); male(); });
+    $$('[data-zug]').forEach(b => b.onclick = () => { P.einst.zug = b.dataset.zug; sichern(); male(); });
     $('#ton').onclick = () => { P.einst.ton = !P.einst.ton; sichern(); if (P.einst.ton) ton('gut'); male(); };
     $('#los').onclick = async () => {
       if (!ok) return;
@@ -2225,7 +2281,7 @@ function spiegelTeile() {
     t.brett = JSON.stringify({ zonen: G.zonen, felder: G.felder });
     t.lage = JSON.stringify({ spieler: G.spieler, dran: G.dran, runde: G.runde, steine: G.steine, akteur: G.akteur != null ? G.akteur : null, fertig: G.fertig, zug: zugArt() });
     const wk = $('#wuerfel'), st = $('#st');
-    t.pult = JSON.stringify({ rudi: ($('#rudi-text') || {}).innerHTML || '', wer: ($('#wer') || {}).innerHTML || '', st: st ? st.hidden : true, wk: wk ? wk.className : '', wd: wk ? wk.disabled : true, wi: wk ? wk.innerHTML : '', wt: ($('#wtext') || {}).textContent || '' });
+    t.pult = JSON.stringify({ spur: ($('#spur') || {}).innerHTML || '', rudi: ($('#rudi-text') || {}).innerHTML || '', wer: ($('#wer') || {}).innerHTML || '', st: st ? st.hidden : true, wk: wk ? wk.className : '', wd: wk ? wk.disabled : true, wi: wk ? wk.innerHTML : '', wt: ($('#wtext') || {}).textContent || '' });
     const fx = { f: [], fig: [] };
     $$('.feld.vorschau, .feld.blink, .feld.gelandet', brett).forEach(f => fx.f.push([f.id, ['vorschau', 'blink', 'gelandet'].filter(c => f.classList.contains(c)).join(' '), f.style.getPropertyValue('--vc')]));
     $$('.figur', brett).forEach(f => { const c = ['springt', 'wackel'].filter(x => f.classList.contains(x)).join(' '); if (c) fx.fig.push([f.id, c]); });
@@ -2339,6 +2395,7 @@ function gastSpielAnsicht() {
   app.innerHTML = `<div class="spielkopf"><div class="in"><button class="menuknopf" id="menu" aria-label="Menü">☰<small>Menü</small></button><div class="spielerleiste" id="leiste"></div></div></div>
   <div class="brett-huelle"><div class="brett" id="brett"></div><p class="fuss">Die leichte Fauna-Rallye · online im Raum ${esc(ON.code)} · Das Spiel läuft auf dem Gerät des Gastgebers.</p></div>
   <div class="pult"><div class="in"><div class="rudi-zeile">${RUDI}<p id="rudi-text"></p></div>
+    <div class="spur" id="spur"></div>
     <div class="pult-unten"><div class="wer" id="wer"></div><button class="streich" id="st" data-w="streich" hidden title="Einen Streich spielen">😜<span>Streich</span></button><div class="rechts"><button class="wuerfel" id="wuerfel" aria-label="Würfeln" disabled>${'<i></i>'.repeat(9)}</button><span class="wuerfel-text" id="wtext">&nbsp;</span></div></div></div></div>`;
   $('#menu').onclick = gastMenue;
   ON.ansicht = 'brett';
@@ -2371,6 +2428,7 @@ function gastBild(t, voll) {
     if (t.pult || t.lage || neuAnsicht) {
       const p = JSON.parse(a.pult || '{}'), wk = $('#wuerfel'), st = $('#st'), rt = $('#rudi-text');
       if (rt && rt.innerHTML !== p.rudi) { rt.innerHTML = p.rudi || ''; rt.classList.remove('neu'); void rt.offsetWidth; rt.classList.add('neu'); }
+      const sr = $('#spur'); if (sr && sr.innerHTML !== (p.spur || '')) sr.innerHTML = p.spur || '';
       if (p.wer != null && $('#wer').innerHTML !== p.wer) $('#wer').innerHTML = p.wer;
       const mein = meinZug();
       if (st) st.hidden = p.st || !mein;

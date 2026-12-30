@@ -27,7 +27,7 @@ const T = {
   _snKern: ['Kernbeißer', 'schnabel-kernbeisser'], _snEis: ['Eisvogel', 'schnabel-eisvogel'], _snBuss: ['Bussard', 'schnabel-maeusebussard'], _snEnte: ['Ente', 'schnabel-stockente'], _snMeise: ['Blaumeise', 'schnabel-blaumeise'], _snSpecht: ['Specht', 'schnabel-buntspecht'],
   _nestElster: ['Elster', 'nest-elster'], _nestAmsel: ['Amsel', 'nest-amsel'], _nestFink: ['Buchfink', 'nest-buchfink'], _nestSpecht: ['Specht', 'nest-buntspecht'], _nestSchwalbe: ['Schwalbe', 'nestwerk/nest-schwalbe'],
   _spielt: ['will spielen', 'hund-spielen'], _droht: ['droht', 'hund-drohend'], _bangt: ['hat Angst', 'hund-aengstlich'], _freut: ['freut sich', 'hund-freundlich'],
-  _chi: ['Chihuahua', 'rasse-chihuahua'], _dogge: ['Dogge', 'rasse-dogge'], _dackel: ['Dackel', 'rasse-dackel'], _husky: ['Husky', 'rasse-husky'], _mops: ['Mops', 'rasse-mops'], _bernh: ['Bernhardiner', 'rasse-bernhardiner'], _collie: ['Border Collie', 'rasse-border-collie'], _schaeferhund: ['Schäferhund', 'rasse-schaeferhund'],
+  _chi: ['Chihuahua', 'rasse-chihuahua'], _dogge: ['Dogge', 'rasse-dogge'], _dackel: ['Dackel', 'rasse-dackel'], _husky: ['Husky', 'rasse-husky'], _malteser: ['Malteser', 'rasse-malteser'], _labrador: ['Labrador', 'rasse-labrador'], _mops: ['Mops', 'rasse-mops'], _bernh: ['Bernhardiner', 'rasse-bernhardiner'], _collie: ['Border Collie', 'rasse-border-collie'], _schaeferhund: ['Schäferhund', 'rasse-schaeferhund'],
   _sonne: ['Sonnenblume', 'em:🌻'], _apfel: ['Apfel', 'em:🍎'], _schoko: ['Schokolade', 'em:🍫'], _pommes: ['Pommes', 'em:🍟'], _bonbon: ['Bonbon', 'em:🍬'], _moehre: ['Möhre', 'em:🥕'], _wasser: ['Wasser', 'em:💧'], _gift: ['Gift', 'em:☠️'], _eis: ['Eis', 'em:🍦'], _wurst: ['Wurst', 'em:🌭'], _erdnuss: ['Erdnuss ohne Salz', 'em:🥜'], _auto: ['Auto', 'em:🚗']
 };
 const J = n => 'durchsjahr/' + n + '.jpg';
@@ -37,6 +37,8 @@ let nr = 0;
 const B = (f, ja, nein, fb, bild, v) => ({ id: 'l' + (++nr), typ: 'bildwahl', f, opts: [ja, ...nein.split(' ')].map(opt), r: 0, fb: fb || '', bild: bildVon(bild), verdeckt: v });
 const W = (f, ja, n1, n2, fb, bild) => ({ id: 'l' + (++nr), typ: 'mc', f, a: [ja, n1, n2], r: 0, fb: fb || '', bild: bildVon(bild) });
 const S = (f, ja, fb, bild) => ({ id: 'l' + (++nr), typ: 'mc', stimmt: 1, f, a: ['👍 Stimmt', '👎 Stimmt nicht'], r: ja ? 0 : 1, fb, bild: bildVon(bild) });
+/* Vier Fotos A bis D in einem Bild: Frage | richtiges Feld | Satz danach | Bild */
+const F4 = (f, r, fb, bild) => ({ id: 'l' + (++nr), typ: 'bild4', f, r, fb, bild });
 /* Suchlupe: Ausschnitt x/y in Prozent, z = Vergrößerung in Prozent. Schatten: nur der Umriss. */
 const LU = (k, x, y, z, nein, fb) => ({ id: 'l' + (++nr), typ: 'mc', f: 'Wer ist das?', a: [T[k][0], ...nein.split(' ').map(n => T[n][0])], r: 0, fb: fb || '', lupe: [T[k][1], x, y, z], aufloesung: T[k][1], tier: T[k][0] });
 const SCH = (k, nein) => ({ id: 'l' + (++nr), typ: 'mc', f: 'Wessen Schatten ist das?', a: [T[k][0], ...nein.split(' ').map(n => T[n][0])], r: 0, fb: '', schatten: T[k][1], aufloesung: T[k][1], tier: T[k][0] });
@@ -48,14 +50,11 @@ const fragen = {
   vogel: [
     B('Wer legt keine Eier?', 'igel', 'ente storch falter', 'Igelkinder kommen lebend zur Welt und trinken Milch.'),
     B('Wer ist kein Vogel?', 'fledermaus', 'schwalbe elster huhn', 'Sie hat Fell und keine Federn.'),
-    B('Wer trommelt am Baum?', 'specht', 'ente storch schwalbe', 'Das heißt: Hier wohne ich!'),
     B('Wer klappert mit dem Schnabel?', 'storch', 'amsel elster ente', 'So begrüßen sich Störche.'),
     B('Wer brütet oben auf dem Schornstein?', 'storch', 'ente rotkehlchen specht'),
-    B('Wer schwimmt am besten?', 'ente', 'huhn specht amsel', 'Sie hat Schwimmhäute zwischen den Zehen.'),
     B('Wer zieht Würmer aus dem Rasen?', 'amsel', 'schwalbe storch blaumeise', 'Sie zieht sie mit dem Schnabel heraus.'),
     B('Was braucht die Schwalbe für ihr Nest?', '_pfuetze', '_brot _stein _zaun', 'Dort holt sie feuchten Lehm.', J(27)),
     B('Wer hat einen gelben Schnabel?', 'amsel', 'elster kraehe rotkehlchen', 'Das Männchen ist schwarz, der Schnabel leuchtet gelb.'),
-    B('Wer hat den längsten Schwanz?', 'elster', 'rotkehlchen spatz blaumeise'),
     B('Wer legt die größten Eier?', 'storch', 'meise amsel schwalbe', 'Großer Vogel, großes Ei.'),
     B('Wer fliegt nur ein kurzes Stück?', 'huhn', 'schwalbe storch taube', 'Hühner laufen und scharren lieber.'),
     W('Was bekommen die Küken?', 'Raupen', 'Brot', 'Milch', 'Raupen sind weich und machen stark.', J('04')),
@@ -70,16 +69,30 @@ const fragen = {
     S('Alle Vögel können fliegen.', 0, 'Nein. Strauß und Pinguin können es nicht.', 'schwalbe'),
     S('Der Kuckuck baut ein eigenes Nest.', 0, 'Nein. Er legt sein Ei in ein fremdes Nest.', '_leernest'),
     SCH('schwalbe', 'fledermaus storch'), SCH('storch', 'huhn schwan'), SCH('fledermaus', 'schwalbe falter'),
-    LU('huhn', 92, 5, 330, 'ente storch'), LU('storch', 66, 8, 330, 'schwan ente')
+    LU('huhn', 92, 5, 330, 'ente storch'), LU('storch', 66, 8, 330, 'schwan ente'),
+    B('Wer baut gern in so einem Kasten?', 'meise', 'storch ente elster', 'Im Wald nimmt sie eine Baumhöhle.', '_kasten'),
+    B('Wer passt in keine Baumhöhle?', 'storch', 'specht meise star', 'Sein Nest kann so schwer wie ein Auto werden.'),
+    B('Wer füttert seine Kinder mit Milch?', 'fledermaus', 'huhn ente schwalbe', 'Sie ist ein Säugetier.'),
+    B('Wessen Küken laufen schon am ersten Tag?', 'huhn', 'amsel specht schwalbe', 'Amselkinder sind anfangs nackt und blind.'),
+    B('Wem gehört dieser Kopf?', 'star', 'amsel kraehe kleiber', 'Glänzend, mit gelbem Schnabel und Punkten.', 'voegel/schnabel-star.jpg'),
+    B('Wem gehört dieser Kopf?', 'elster', 'kleiber haeher taube', '', 'voegel/schnabel-elster.jpg'),
+    W('Vier Füße. Welcher ist zum Paddeln da?', 'Der ganz rechts', 'Der ganz links', 'Der zweite von links', 'Schwimmhäute wirken wie ein Paddel.', 'voegel/fussformen.jpg'),
+    W('Welche Feder hält am besten warm?', 'Die flauschige rechts', 'Die lange links', 'Die mittlere', 'In den Daunen steckt viel Luft.', 'voegel/federtypen.jpg'),
+    W('Wie viele Kinder muss die Schwalbe füttern?', '5', '4', '6', '', J(28)),
+    W('Warum schwimmen die Küken alle hinterher?', 'Sie folgen ihrer Mutter', 'Sie spielen Eisenbahn', 'Sie wollen schlafen', 'Gleich nach dem Schlüpfen merken sie sich, wem sie folgen.', 'voegel/entenkueken.jpg'),
+    W('Wo findet die Schwalbe die meisten Fliegen?', 'Im Kuhstall', 'In der Garage', 'Auf dem Dach', 'Darum baut sie ihr Nest gern im Stall.', J(26)),
+    W('Warum ist die Schwalbe so aufgeregt?', 'Das Tor ist zu', 'Die Sonne scheint', 'Die Blumen blühen', 'Ohne offenen Spalt kommt sie nicht zu ihrem Nest.', J(38)),
+    W('Was soll die Meisen hier vertreiben?', 'Die Vogelscheuche', 'Die Kirschen', 'Die Sonne', 'Die Meisen merken schnell: Die tut nichts.', J(17)),
+    S('Bei manchen Vögeln brütet auch der Vater.', 1, 'Ja, zum Beispiel beim Storch.', 'storch'),
+    S('Schwalben können im Fliegen trinken.', 1, 'Ja. Sie streifen dabei über das Wasser.', J(42)),
+    LU('elster', 30, 25, 300, 'amsel kraehe')
   ],
   /* ---------- Sommer: Wiese und Krabbeltiere ---------- */
   wiese: [
     B('Wer hat acht Beine?', 'spinne', 'biene marienkaefer heuschrecke'),
-    B('Wer macht Honig?', 'biene', 'falter marienkaefer libelle'),
     B('Wer war früher eine Raupe?', 'falter', 'spinne heuschrecke regenwurm'),
     B('Wer springt am weitesten?', 'heuschrecke', 'raupe marienkaefer regenwurm', 'Sie hat lange Sprungbeine.'),
     B('Wer hat gar keine Beine?', 'regenwurm', 'raupe assel ohrwurm'),
-    B('Wer trägt sein Haus mit sich herum?', 'schnecke', 'regenwurm raupe spinne'),
     B('Wer frisst Blattläuse?', 'marienkaefer', 'biene falter regenwurm', 'Darum ist er im Garten so beliebt.'),
     B('Wer spinnt ein Netz?', 'spinne', 'ameise heuschrecke marienkaefer'),
     B('Wer wohnt in der Erde?', 'regenwurm', 'libelle falter heuschrecke', 'Er gräbt Gänge und macht die Erde locker.'),
@@ -98,7 +111,23 @@ const fragen = {
     S('Libellen können stechen.', 0, 'Nein. Sie haben keinen Stachel.', 'libelle'),
     S('Schmetterlinge haben vier Flügel.', 1, 'Ja, zwei auf jeder Seite.', 'falter'),
     SCH('libelle', 'biene heuschrecke'), SCH('falter', 'biene fledermaus'), SCH('heuschrecke', 'spinne libelle'), SCH('spinne', 'assel heuschrecke'),
-    LU('hummel', 52, 45, 330, 'katze raupe'), LU('falter', 22, 20, 330, 'marienkaefer libelle'), LU('marienkaefer', 62, 45, 330, 'falter hummel'), LU('raupe', 45, 50, 380, 'frosch heuschrecke')
+    LU('hummel', 52, 45, 330, 'katze raupe'), LU('falter', 22, 20, 330, 'marienkaefer libelle'), LU('marienkaefer', 62, 45, 330, 'falter hummel'), LU('raupe', 45, 50, 380, 'frosch heuschrecke'),
+    B('Wer hat die meisten Beine?', 'assel', 'spinne biene heuschrecke', 'Eine Assel hat vierzehn Beine.'),
+    B('Wer kann weder stechen noch piksen?', 'falter', 'biene hummel igel'),
+    B('Was gehört nicht zum Schmetterling?', '_nest', '_ei _raupe2 _puppe', 'Erst ist er Ei, dann Raupe, dann Puppe.'),
+    B('Was wird aus dieser Raupe zuerst?', '_puppe', '_ei _falter2 _nest', 'In der Puppe verwandelt sie sich.', '_raupe2'),
+    B('Wer fliegt schon, wenn es noch kalt ist?', 'hummel', 'libelle heuschrecke biene', 'Der dicke Pelz hält sie warm.'),
+    W('Warum sind viele Raupen grün?', 'Auf dem Blatt sieht man sie kaum', 'Sie sind noch nicht reif', 'Sie frieren', 'So finden die Vögel sie nicht so leicht.', 'raupe'),
+    W('Was trägt die Hummel an den Beinen?', 'Blütenstaub', 'Honig', 'Kleine Eier', 'Den bringt sie ihren Larven als Futter.', 'sammelflug/biene-hummel-pollen.webp'),
+    W('Was macht der Regenwurm mit altem Laub?', 'Er zieht es in die Erde', 'Er baut ein Dach', 'Er wirft es weg', 'Dort frisst er es und macht guten Boden daraus.', 'regenwurm'),
+    W('Womit macht die Heuschrecke Musik?', 'Mit Beinen und Flügeln', 'Mit dem Mund', 'Mit den Fühlern', 'Sie reibt sie aneinander.', 'heuschrecke'),
+    W('Wie viele Igelkinder laufen hier mit?', '5', '6', '4', '', J(55)),
+    W('Was ist hier gefährlich für den Igel?', 'Das Netz', 'Die Erdbeeren', 'Die Käfer', 'Er kann sich darin verfangen.', J(64)),
+    W('Der Sommer ist heiß. Was hilft dem Igel?', 'Eine flache Schale Wasser', 'Ein Teller Milch', 'Eine Sonnenbrille', 'Milch macht Igel krank.', J(67)),
+    W('Warum sitzt die Spinne still in der Blüte?', 'Sie wartet auf Beute', 'Sie trinkt Nektar', 'Sie schläft', 'Kommt eine Fliege, packt sie zu.', 'karla'),
+    S('Die Spinne ist ein Insekt.', 0, 'Nein. Insekten haben sechs Beine, Spinnen acht.', 'spinne'),
+    S('Schnecken können aus ihrem Haus ausziehen.', 0, 'Nein. Das Haus ist fest mit ihnen verwachsen.', 'schnecke'),
+    LU('libelle', 8, 45, 330, 'falter raupe'), LU('biene', 50, 85, 330, 'spinne falter')
   ],
   /* ---------- Auf dem Hof ---------- */
   haustier: [
@@ -106,10 +135,6 @@ const fragen = {
     B('Wessen Kind heißt Fohlen?', 'pferd', 'kuh ziege hund'),
     B('Wessen Kind heißt Lamm?', 'schaf', 'schwein pferd huhn'),
     B('Wessen Kind heißt Ferkel?', 'schwein', 'schaf kuh katze'),
-    B('Wessen Kind heißt Welpe?', 'hund', 'huhn schaf pferd'),
-    B('Von wem kommt die Wolle?', 'schaf', 'kuh schwein huhn'),
-    B('Wer fängt auf dem Hof die Mäuse?', 'katze', 'kuh schaf huhn'),
-    B('Wer kräht am Morgen?', 'hahn', 'kuh hund katze'),
     B('Welches Tier ist mit dem Hausschwein verwandt?', 'wildschwein', 'igel schaf hund', 'Das Hausschwein stammt vom Wildschwein ab.'),
     B('Von wem stammt der Hund ab?', 'wolf', 'fuchs katze wildschwein', 'Alle Hunde, auch der kleinste Dackel.'),
     B('Wer frisst nur Pflanzen?', 'schaf', 'hund katze fuchs'),
@@ -119,7 +144,6 @@ const fragen = {
     B('Welcher Hund friert am schnellsten?', '_chi', '_husky _bernh _schaeferhund', 'Er ist klein und hat ein dünnes Fell.'),
     B('Welcher Hund zieht im Schnee den Schlitten?', '_husky', '_mops _dackel _chi', 'Er hat ein dickes Fell und viel Ausdauer.'),
     B('Welcher Hund passt in einen Dachsbau?', '_dackel', '_dogge _bernh _schaeferhund', 'Kurze Beine und schmal: Dafür wurde er gezüchtet.'),
-    B('Was frisst das Pferd gern?', '_moehre', '_wurst _schoko _eis'),
     W('Darfst du einen fremden Hund streicheln?', 'Erst den Besitzer fragen', 'Ja, immer', 'Nur ganz schnell', '', 'hund'),
     W('Der Hund frisst gerade. Was tust du?', 'Ihn in Ruhe lassen', 'Ihn streicheln', 'Den Napf wegziehen', 'Beim Fressen will er nicht gestört werden.', 'garten/hund-1'),
     W('Was tun Hühner gern im Sand?', 'Baden', 'Schwimmen', 'Eier vergraben', 'Der Staub hilft gegen Milben im Gefieder.', 'huhn'),
@@ -127,7 +151,21 @@ const fragen = {
     S('Schweine sind dumm.', 0, 'Nein. Sie lernen so gut wie Hunde.', 'haustier/hausschwein-stroh.jpg'),
     S('Kühe geben Milch, sobald sie groß sind.', 0, 'Nein. Erst wenn sie ein Kalb bekommen haben.', 'kuh'),
     SCH('katze', 'hund wildschwein'), SCH('hund', 'katze wildschwein'), SCH('huhn', 'schwan ente'), SCH('wildschwein', 'hund katze'),
-    LU('katze', 84, 34, 300, 'hund fuchs'), LU('wildschwein', 96, 62, 300, 'hund igel'), LU('hund', 66, 14, 300, 'katze wildschwein')
+    LU('katze', 84, 34, 300, 'hund fuchs'), LU('wildschwein', 96, 62, 300, 'hund igel'), LU('hund', 66, 14, 300, 'katze wildschwein'),
+    B('Wer gibt keine Milch?', 'huhn', 'kuh ziege schaf', 'Hühner sind Vögel.'),
+    B('Wer hat Hufe?', 'pferd', 'hund katze huhn'),
+    B('Wessen Kind heißt Zicklein?', 'ziege', 'schaf kuh pferd'),
+    B('Was darf ein Hund nie fressen?', '_schoko', '_moehre _apfel _wasser', 'Schokolade ist für Hunde giftig.', 'garten/hund-1'),
+    B('Welcher Hund muss oft gekämmt werden?', '_malteser', '_dogge _dackel _mops', 'Sein Fell wächst immer weiter.'),
+    B('Welcher Hund führt oft blinde Menschen?', '_labrador', '_chi _dackel _mops', 'Er ist groß genug, ruhig und lernt gern.'),
+    B('Welches Tier lebte zuerst beim Menschen?', 'hund', 'huhn kuh pferd', 'Schon vor mehr als 15 000 Jahren.', 'steinzeit-lager'),
+    W('Wer ist hier der Wolf?', 'Der linke', 'Der rechte', 'Beide', 'Rechts steht ein Schäferhund.', 'haustier/wolf-und-hund.jpg'),
+    W('Die Katze hebt den Schwanz steil hoch. Was heißt das?', 'Hallo, schön dich zu sehen!', 'Ich habe Angst!', 'Geh weg!', '', 'katze'),
+    W('Die Katze macht einen Buckel. Warum?', 'Sie will größer aussehen', 'Ihr ist zu warm', 'Sie will schlafen', 'So erschreckt sie andere Tiere.', 'katze'),
+    W('Warum wälzt sich das Schwein im Schlamm?', 'Das kühlt', 'Es sucht Gold', 'Es will uns ärgern', 'Und es schützt vor Sonnenbrand und Mücken.', 'schwein'),
+    W('Wobei half der Hund den Menschen zuerst?', 'Bei der Jagd', 'Beim Kochen', 'Beim Pflügen', '', 'jaeger-hund'),
+    S('Hunde sehen Farben genau wie wir.', 0, 'Nein. Rot und Grün können sie kaum unterscheiden.', 'hund'),
+    S('Ohne Hahn legt ein Huhn keine Eier.', 0, 'Nein. Nur für Küken braucht es den Hahn.', 'huhn')
   ],
   /* ---------- Herbst ---------- */
   zug: [
@@ -137,7 +175,6 @@ const fragen = {
     B('Wer versteckt Eicheln im Boden?', 'haeher', 'schwalbe ente storch', 'Der Eichelhäher! Der Name verrät ihn.'),
     B('Wo schläft der Igel im Winter?', '_laub', '_teich _nest _futterhaus', 'Im Laub ist es trocken und geschützt.'),
     B('Wer frisst im Wald gern Eicheln?', 'wildschwein', 'schwalbe biene falter'),
-    B('Was frisst das Eichhörnchen?', '_nuss', '_brot _stein _bonbon'),
     B('Was frisst die Schwalbe nie?', '_nuss', 'biene falter nachtfalter', 'Sie fängt nur Insekten in der Luft.', 'schwalbe'),
     W('Wer fliegt in der Luft wie ein großes V?', 'Wildgänse', 'Hühner', 'Spechte', 'Das spart Kraft. Vorne wechseln sie sich ab.'),
     W('Was wächst aus einer Eichel?', 'Eine Eiche', 'Eine Tanne', 'Ein Pilz', '', '_eichel'),
@@ -153,7 +190,21 @@ const fragen = {
     S('Eichhörnchen finden alle Nüsse wieder.', 0, 'Nein. Aus den vergessenen wachsen neue Sträucher.', 'eich'),
     S('Viele Zugvögel fliegen auch nachts.', 1, 'Ja. Dann ist die Luft kühl und ruhig.', 'wiese-nacht'),
     SCH('eich', 'katze fuchs'), SCH('fledermaus', 'falter libelle'), SCH('schwalbe', 'ente libelle'),
-    LU('eich', 18, 22, 300, 'wildschwein igel'), LU('igel', 28, 45, 330, 'wildschwein maus'), LU('fuchs', 12, 75, 330, 'katze eich', 'Weiße Schwanzspitze: der Fuchs!')
+    LU('eich', 18, 22, 300, 'wildschwein igel'), LU('igel', 28, 45, 330, 'wildschwein maus'), LU('fuchs', 12, 75, 330, 'katze eich', 'Weiße Schwanzspitze: der Fuchs!'),
+    B('Wer reist am weitesten?', 'storch', 'meise amsel kleiber', 'Bis zu 10 000 Kilometer weit.'),
+    B('Was kann einmal ein Baum werden?', '_eichel', '_mohn _loewenzahn _stein'),
+    B('Wer hilft, dass aus Laub Erde wird?', 'regenwurm', 'libelle schwalbe eich', '', '_blatt3'),
+    B('Wem gehört dieser Kopf?', 'haeher', 'buchfink kleiber taube', 'Er vergräbt im Herbst tausende Eicheln.', 'voegel/schnabel-eichelhaeher.jpg'),
+    W('Die Meise frisst jetzt mehr Samen. Warum?', 'Es gibt weniger Raupen', 'Samen sind bunter', 'Raupen sind zu schnell', 'Im Sommer frisst sie lieber Insekten.', J('07')),
+    W('Der Igel frisst im Herbst besonders viel. Wozu?', 'Das Fett reicht durch den Winter', 'Er will größer werden', 'Ihm ist langweilig', 'Im Winterschlaf frisst er nichts.', J(57)),
+    W('Warum warten die Schwalben am Meer?', 'Es stürmt zu stark', 'Das Wasser ist zu salzig', 'Sie wollen angeln', 'Über dem Meer können sie nirgends rasten.', J(43)),
+    W('Was finden die Schwalben in der Oase?', 'Wasser und Insekten', 'Schnee', 'Ihr altes Nest', 'Hier können sie sich in der Wüste ausruhen.', J(48)),
+    W('Warum fliegt die Schwalbe zu den Rindern?', 'Dort gibt es viele Fliegen', 'Sie will reiten', 'Sie trinkt Milch', '', J(34)),
+    W('Welche Früchte wachsen an der Buche?', 'Bucheckern', 'Kastanien', 'Eicheln', 'Viele Tiere fressen sich daran satt.', 'kaltekost/ort-buche.webp'),
+    W('Wie viele Vögel suchen hier Futter?', '4', '3', '5', 'Kohlmeise, Blaumeise, Kleiber und Sumpfmeise.', J('08')),
+    S('Schwalben finden oft ihr altes Nest wieder.', 1, 'Ja, sogar nach der Reise aus Afrika.', 'schwalbe'),
+    S('Alle Vögel fliegen im Herbst fort.', 0, 'Nein. Meise, Spatz und Specht bleiben hier.', 'spatz'),
+    LU('haeher', 10, 5, 330, 'taube kleiber')
   ],
   /* ---------- Winter ---------- */
   winter: [
@@ -161,11 +212,9 @@ const fragen = {
     B('Wer schläft mit dem Kopf nach unten?', 'fledermaus', 'igel eich hase'),
     B('Wer hoppelt auch im Winter herum?', 'hase', 'igel fledermaus falter'),
     B('Wen siehst du an Weihnachten bestimmt nicht?', 'schwalbe', 'amsel hase specht', 'Sie ist jetzt in Afrika.'),
-    B('Wer hat das wärmste Fell?', 'fuchs', 'regenwurm frosch eidechse'),
     B('Wer singt auch im Winter?', 'rotkehlchen', 'storch schwalbe ente', 'Es verteidigt auch im Winter sein Revier.'),
     B('Wer gehört nicht dazu?', 'hase', 'igel fledermaus', 'Die anderen beiden halten Winterschlaf.'),
     B('Wer liegt starr im Versteck, wenn es friert?', 'frosch', 'fuchs hase amsel', 'Er wird erst im Frühling wieder munter.'),
-    B('Womit hilfst du Vögeln bei Schnee?', '_futterhaus', '_brot _stein _auto'),
     W('Was macht die Meise gegen die Kälte?', 'Sie plustert sich auf', 'Sie zieht eine Mütze an', 'Sie taucht im Teich', 'Die Luft im Gefieder hält warm wie eine Daunenjacke.', 'winter/meise-aufgeplustert.jpg'),
     W('Du findest im Januar einen schlafenden Igel.', 'Schlafen lassen', 'Aufwecken', 'Ins Bett legen', 'Aufwachen kostet ihn viel Kraft.', J(59)),
     W('Was muss man hier wissen?', 'Im Laub schläft ein Igel', 'Laub ist giftig', 'Die Gabel ist zu klein', 'Laubhaufen erst im Frühling wegräumen.', J(72)),
@@ -180,7 +229,21 @@ const fragen = {
     S('Hasen legen Eier.', 0, 'Nein, nicht einmal zu Ostern.', 'hase'),
     S('Fledermäuse fressen sich vor dem Winterschlaf dick.', 1, 'Ja. Davon leben sie dann viele Monate.', 'fledermaus'),
     SCH('eich', 'igel hase'), SCH('katze', 'eich hund'),
-    LU('fuchs', 90, 62, 330, 'hase igel'), LU('hase', 62, 33, 330, 'fuchs eich'), LU('meise', 40, 55, 330, 'amsel specht'), LU('katze', 5, 65, 330, 'wildschwein eich')
+    LU('fuchs', 90, 62, 330, 'hase igel'), LU('hase', 62, 33, 330, 'fuchs eich'), LU('meise', 40, 55, 330, 'amsel specht'), LU('katze', 5, 65, 330, 'wildschwein eich'),
+    B('Wen triffst du im Winter nicht im Garten?', 'libelle', 'amsel meise eich', 'Ihre Larven warten unten im Teich.'),
+    B('Wer frisst im Winter seine Vorräte?', 'haeher', 'igel fledermaus schwalbe'),
+    W('Woran merkst du: Der Frühling kommt?', 'Schneeglöckchen blühen', 'Das Laub fällt', 'Die Schwalben ziehen fort', '', J(12)),
+    W('Warum zittert die Meise in der Nacht?', 'Zittern macht warm', 'Sie hat Angst', 'Sie träumt', 'Die Muskeln arbeiten wie eine kleine Heizung.', J(10)),
+    W('Wie lange schläft der Igel ungefähr?', 'Fünf Monate', 'Fünf Tage', 'Fünf Stunden', 'Von November bis ins Frühjahr.', 'winter/igel-winterschlaf.jpg'),
+    W('Was stört den Igel in diesem Winter?', 'Die Nässe', 'Der Schnee', 'Die Hitze', 'Ein nasses Nest hält nicht warm.', J(74)),
+    W('Der Igel ist aufgewacht. Was braucht er jetzt?', 'Futter und Wasser', 'Noch mehr Schnee', 'Einen Vorrat Nüsse', 'Er hat im Winter viel Gewicht verloren.', J(50)),
+    W('Warum liegt die Eidechse in der Sonne?', 'Sie muss sich aufwärmen', 'Sie will braun werden', 'Sie wartet auf Regen', 'Ihr Körper macht selbst kaum Wärme.', 'winter/eidechse-sonne.jpg'),
+    W('Warum duckt sich der Hase in den Schnee?', 'So sieht ihn der Fuchs schlecht', 'Er ist krank', 'Er sucht Ostereier', 'Er bleibt liegen, bis es fast zu spät ist.', 'faehrte/hase.jpg'),
+    W('Wo wohnt das Eichhörnchen im Winter?', 'In einem runden Nest im Baum', 'In einem Loch im Boden', 'Im Laubhaufen', 'Das Nest heißt Kobel.', 'faehrte/eich.jpg'),
+    S('Honigbienen halten Winterschlaf.', 0, 'Nein. Sie wärmen sich im Stock gegenseitig.', 'biene'),
+    S('Eisbären jagen Pinguine.', 0, 'Nein. Eisbären leben im Norden, Pinguine im Süden.'),
+    S('Rehe und Hirsche bekommen ein Winterfell.', 1, 'Ja. Im Frühling fällt es wieder aus.'),
+    LU('amsel', 12, 6, 330, 'star kraehe')
   ],
   /* ---------- Am Futterhaus ---------- */
   futterhaus: [
@@ -204,12 +267,24 @@ const fragen = {
     W('Dieser Vogel ist krank. Was hilft den anderen?', 'Das Futterhaus putzen', 'Mehr Brot', 'Laute Musik', 'Im schmutzigen Futterhaus stecken sie sich an.', J(21)),
     W('Wo hängt ein Nistkasten gut?', 'Hoch am Baum', 'Unten im Gras', 'Im Keller', 'Dort kommt die Katze nicht so leicht hin.', '_kasten'),
     W('Wie viele Meisen sitzen hier?', '5', '4', '6', '', J('09')),
-    W('Wer sitzt hier?', 'Ein Rotkehlchen', 'Ein Storch', 'Eine Elster', '', 'foto-rotkehlchen'),
-    W('Wer hängt hier am Knödel?', 'Ein Specht', 'Eine Ente', 'Eine Amsel', '', 'foto-buntspecht'),
     S('Brot ist gutes Vogelfutter.', 0, 'Nein. Es quillt auf und schimmelt schnell.', '_brot'),
     S('Vögel brauchen auch im Winter Wasser.', 1, 'Ja, wenn alles gefroren ist, sogar besonders.', J(24)),
     S('Eine Meise ist so schwer wie eine Tafel Schokolade.', 0, 'Nein. Sie wiegt nur so viel wie ein Riegel davon.', 'meise'),
-    LU('rotkehlchen', 45, 30, 330, 'amsel spatz'), LU('haeher', 42, 42, 380, 'specht elster', 'An den blauen Federn erkennst du den Eichelhäher.'), LU('stieglitz', 18, 8, 330, 'taube meise'), LU('specht', 85, 12, 330, 'amsel taube'), LU('star', 55, 45, 330, 'taube meise')
+    LU('rotkehlchen', 45, 30, 330, 'amsel spatz'), LU('haeher', 42, 42, 380, 'specht elster', 'An den blauen Federn erkennst du den Eichelhäher.'), LU('stieglitz', 18, 8, 330, 'taube meise'), LU('specht', 85, 12, 330, 'amsel taube'), LU('star', 55, 45, 330, 'taube meise'),
+    B('Wer hat eine schwarze Kappe und einen roten Bauch?', 'gimpel', 'rotkehlchen meise stieglitz', '', '', 1),
+    B('Wer trägt eine schwarze Augenbinde?', 'kleiber', 'amsel taube rotkehlchen', 'Wie ein kleiner Räuber!', '', 1),
+    B('Wer hat leuchtend gelbe Flügelstreifen?', 'stieglitz', 'spatz star elster', '', '', 1),
+    B('Wer trägt ein schwarzes Lätzchen?', 'spatz', 'taube star rotkehlchen', 'Nur das Männchen hat es.', '', 1),
+    B('Wer hängt gern kopfüber am Knödel?', 'blaumeise', 'taube amsel kraehe', 'Sie ist klein, leicht und sehr geschickt.', '_knoedel'),
+    B('Wer pickt lieber unten am Boden?', 'taube', 'blaumeise kleiber specht', 'Sie ist zu groß und schwer für den Knödel.'),
+    B('Wem gehört dieser Kopf?', 'kleiber', 'blaumeise rotkehlchen buchfink', '', 'voegel/schnabel-kleiber.jpg'),
+    B('Wem gehört dieser Kopf?', 'kraehe', 'amsel star elster', 'Der Schnabel ist schwarz und kräftig.', 'voegel/schnabel-rabenkraehe.jpg'),
+    W('Was holt sich der Eichelhäher hier?', 'Eine Nuss', 'Eine Beere', 'Einen Wurm', '', 'fp-eichelhaeher'),
+    W('Was mag die Amsel im Winter?', 'Äpfel', 'Harte Kerne', 'Rinde', 'Ihr Schnabel ist für Weiches gemacht.', 'fp-amsel'),
+    W('Wann haben Vögel im Winter am meisten Hunger?', 'Früh am Morgen', 'Am Mittag', 'Um Mitternacht', 'Hinter ihnen liegt eine lange, kalte Nacht.', J(10)),
+    S('Salzige Erdnüsse sind gut für Vögel.', 0, 'Nein. Salz macht sie krank.', '_erdnuss'),
+    S('Rotkehlchen fressen gern am Boden.', 1, 'Ja. Streu ihnen Futter an eine geschützte Stelle.', 'rotkehlchen'),
+    LU('gimpel', 25, 40, 330, 'star taube'), LU('taube', 20, 22, 330, 'kleiber spatz')
   ]
 };
 /* Knifflig: hier muss man nachdenken, schätzen oder genau hinsehen */
@@ -230,7 +305,23 @@ const profi = {
     W('Wie viele Raupen holen Meiseneltern am Tag?', 'Viele hundert', 'Etwa zehn', 'Zwei oder drei', 'Neun Schnäbel wollen gefüttert werden!', J('04')),
     W('Der Pfütze fehlt etwas. Was braucht die Schwalbe?', 'Feuchten Matsch', 'Blumen', 'Fische', 'Aus trockener Erde kann sie kein Nest bauen.', J(39)),
     W('Warum jagen die Schwalben den Falken?', 'Gemeinsam vertreiben sie ihn', 'Sie wollen mit ihm spielen', 'Sie wollen ihn fressen', 'Zusammen sind sie mutig.', J(37)),
-    S('Federn bestehen aus Horn, so wie Fingernägel.', 1, 'Ja, und auch der Schnabel ist aus Horn.', 'elster')
+    S('Federn bestehen aus Horn, so wie Fingernägel.', 1, 'Ja, und auch der Schnabel ist aus Horn.', 'elster'),
+    W('Warum hilft ein enges Loch im Nistkasten?', 'Große Vögel passen nicht hinein', 'Es sieht schöner aus', 'Es wird innen heller', 'So bleiben Meisenkinder sicher.', '_kasten'),
+    W('Der Kleiber macht das Loch kleiner. Womit?', 'Mit Lehm', 'Mit Nägeln', 'Mit Blättern', 'So passt nur noch er selbst hindurch.', 'voegel/nest-kleiber.jpg'),
+    W('Der Specht zieht aus. Wer freut sich?', 'Meise, Star und Fledermaus', 'Ente und Schwan', 'Niemand', 'Sie ziehen in die alte Höhle ein.', 'nest-buntspecht'),
+    W('Meisen legen 9 Eier, Störche nur 4. Warum?', 'Viele junge Meisen sterben früh', 'Störche können nicht zählen', 'Meisen haben mehr Platz', 'Nur wenige überleben das erste Jahr.', J('03')),
+    W('Warum trägt die Meise den Kot aus dem Nest?', 'So bleibt es sauber', 'Sie baut damit', 'Sie spielt damit', 'Und Feinde riechen das Nest nicht so leicht.', J('04')),
+    W('Das Küken im Ei braucht Luft. Woher kommt sie?', 'Durch winzige Löcher', 'Es hält die Luft an', 'Die Mutter pustet', 'Die Schale hat tausende Poren.', '_nest'),
+    W('Warum dreht die Henne ihre Eier um?', 'Alle Seiten sollen warm werden', 'Damit sie glänzen', 'Weil ihr langweilig ist', '', 'huhn'),
+    W('5 Junge und 2 Eltern. Wie viele Flügel?', '14', '7', '10', '7 Vögel mit je 2 Flügeln.', J(28)),
+    W('Welcher Fuß gehört zu einem Jäger?', 'Der dritte von links', 'Der ganz links', 'Der ganz rechts', 'Mit den Krallen packt der Greifvogel seine Beute.', 'voegel/fussformen.jpg'),
+    W('Eulen haben ganz weiche Federn. Wozu?', 'So fliegen sie lautlos', 'So können sie schwimmen', 'So rutschen sie nicht aus', 'Die Maus hört sie nicht kommen.', 'eule'),
+    W('Dieser Schnabel ist dünn. Was frisst der Vogel?', 'Insekten und Würmer', 'Harte Nüsse', 'Mäuse', 'Für harte Kerne wäre der Schnabel zu schwach.', 'voegel/schnabel-rotkehlchen.jpg'),
+    B('Wer holt Larven unter der Rinde hervor?', 'specht', 'huhn ente schwalbe', 'Dafür hat er eine lange Zunge.', '_baum'),
+    B('Wessen Nest liegt am Boden?', 'ente', 'storch specht elster', 'Darum ist sie so gut getarnt.'),
+    S('Vogelküken haben ein Werkzeug am Schnabel.', 1, 'Ja, den Eizahn. Damit knacken sie die Schale.', '_nest'),
+    S('Tauben sehen fast rundherum.', 1, 'Ja. Ihre Augen sitzen seitlich am Kopf.', 'taube'),
+    S('Eine Vogelfeder kann nachwachsen.', 1, 'Ja. Einmal im Jahr wird das Gefieder erneuert.', 'elster')
   ],
   wiese: [
     B('Wer kann auch rückwärts fliegen?', 'libelle', 'storch schwan ente', 'Sie bewegt jeden Flügel einzeln.'),
@@ -249,7 +340,24 @@ const profi = {
     W('Wie weit fliegen Bienen für ein Glas Honig?', 'Mehr als einmal um die Erde', 'Einmal ums Haus', 'Bis zum nächsten Dorf', 'Zusammengezählt über 40 000 Kilometer.', 'biene'),
     W('Zwei Igel laufen nachts im Kreis. Warum?', 'Er will ihr gefallen', 'Sie haben sich verlaufen', 'Sie üben für ein Rennen', 'Das geht oft stundenlang so.', J(52)),
     S('Schnecken haben tausende winzige Zähne.', 1, 'Ja, auf ihrer Zunge. Die ist rau wie eine Feile.', 'schnecke'),
-    S('Alle Bienen leben in einem Bienenstock.', 0, 'Nein. Die meisten Bienenarten leben allein.', 'tier-wildbiene')
+    S('Alle Bienen leben in einem Bienenstock.', 0, 'Nein. Die meisten Bienenarten leben allein.', 'tier-wildbiene'),
+    W('Es gibt keine Marienkäfer mehr. Was passiert?', 'Es gibt mehr Blattläuse', 'Es gibt keine Blattläuse', 'Gar nichts', 'Ein Käfer frisst viele tausend Blattläuse.', 'marienkaefer'),
+    W('Ameisen beschützen Blattläuse. Warum?', 'Sie bekommen süßen Saft', 'Sie sind verwandt', 'Sie mögen grüne Tiere', 'Ameisen melken die Blattläuse sogar.', 'ameise'),
+    W('Diese Fliege sieht aus wie eine Biene. Wozu?', 'Feinde halten Abstand', 'Sie will Honig stehlen', 'Sie will im Stock wohnen', 'Sie tut nur gefährlich. Stechen kann sie nicht.', 'bestaeuber-mistbiene'),
+    W('Manche Blüten öffnen sich nachts. Für wen?', 'Für Nachtfalter', 'Für Igel', 'Für niemanden', 'Im Dunkeln duften sie besonders stark.', 'nachtfalter'),
+    W('Eine Wiese wird nie mehr gemäht. Was kommt?', 'Büsche und Bäume', 'Nur noch Gras', 'Gar nichts mehr', 'Nach vielen Jahren ist dort ein Wald.', '_wiese'),
+    W('Wie zeigt die Biene den anderen den Weg?', 'Sie tanzt', 'Sie summt ein Lied', 'Sie malt eine Karte', 'Der Tanz verrät Richtung und Entfernung.', 'biene'),
+    W('Der Falter klappt die Flügel zu. Wozu?', 'Er sieht aus wie ein welkes Blatt', 'Er will schneller fallen', 'Ihm ist zu warm', 'Von unten sind die Flügel dunkel.', 'falter'),
+    W('Früh am Morgen sitzt die Libelle still. Warum?', 'Sie muss sich erst aufwärmen', 'Sie wartet auf Regen', 'Sie hat zu viel gefressen', 'Kalte Muskeln können nicht fliegen.', 'libelle'),
+    B('Wer lebt als Kind im Wasser?', 'libelle', 'falter biene heuschrecke', 'Manche Larven leben dort mehrere Jahre.', '_teich'),
+    B('Wer hat sein Skelett außen?', 'marienkaefer', 'igel frosch amsel', 'Sein harter Panzer gibt ihm Halt.'),
+    B('Wer atmet durch die Haut?', 'regenwurm', 'igel biene amsel', 'Darum mag er es immer schön feucht.'),
+    F4('Wo könnte ein Hummelvolk wohnen?', 'A', 'Viele Hummeln ziehen in alte Mauselöcher.', 'lebensraum-01-hummel-nest'),
+    F4('Wo leben die meisten Käfer?', 'A', 'Totes Holz steckt voller Leben.', 'lebensraum-03-kaefer-totholz'),
+    F4('Wo leben die meisten Libellen?', 'A', 'Sie brauchen Wasser und Pflanzen am Ufer.', 'lebensraum-07-libellen'),
+    F4('Wo kannst du Glühwürmchen finden?', 'B', 'Sie leuchten nur, wo es richtig dunkel ist.', 'lebensraum-08-gluehwuermchen'),
+    S('Nur die Weibchen der Bienen können stechen.', 1, 'Ja. Die Männchen haben keinen Stachel.', 'biene'),
+    S('Es gibt auch gelbe und schwarze Marienkäfer.', 1, 'Ja. Es gibt bei uns viele verschiedene Arten.', 'marienkaefer')
   ],
   haustier: [
     B('Wer kaut sein Futter zweimal?', 'kuh', 'pferd hund schwein', 'Sie holt das Gras wieder hoch und kaut noch einmal.'),
@@ -267,7 +375,22 @@ const profi = {
     W('3 Hunde und 2 Hühner. Wie viele Beine?', '16', '20', '14', '12 + 4 = 16'),
     W('Warum hechelt der Hund, wenn es heiß ist?', 'Er kühlt sich ab', 'Er hat Hunger', 'Er will bellen', 'Schwitzen kann er fast nur an den Pfoten.', 'hund'),
     W('Warum schnüffelt der Hund an jedem Baum?', 'Er riecht, wer da war', 'Er sucht Eicheln', 'Er zählt die Bäume', 'Für ihn ist das wie Zeitung lesen.', 'hund'),
-    S('Alle Hunderassen stammen vom Wolf ab.', 1, 'Ja, vom Dackel bis zur Dogge.', 'hunderassen')
+    S('Alle Hunderassen stammen vom Wolf ab.', 1, 'Ja, vom Dackel bis zur Dogge.', 'hunderassen'),
+    W('Warum kamen Wölfe früher ans Lager?', 'Dort lagen Essensreste', 'Sie mochten das Feuer', 'Sie hatten sich verlaufen', 'So begann die Freundschaft mit dem Menschen.', 'steinzeit-lager'),
+    W('Schafe haben die Augen seitlich. Wozu?', 'So sehen sie Feinde rundherum', 'So schlafen sie besser', 'So sehen sie im Dunkeln', 'Jäger wie die Katze schauen nach vorn.', 'schaf'),
+    W('Warum leben Schafe in einer Herde?', 'Zusammen sind sie sicherer', 'Sie können nicht zählen', 'Sie mögen kein Gras', 'Viele Augen entdecken den Wolf schneller.', 'schaf'),
+    W('Katzenaugen leuchten in der Nacht. Warum?', 'Sie werfen Licht zurück', 'Sie haben eine Lampe', 'Sie sind heiß', 'So sieht die Katze auch im Dunkeln gut.', 'katze'),
+    W('Warum reibt die Katze ihren Kopf an dir?', 'Sie gibt dir ihren Duft', 'Sie will dich schieben', 'Sie hat Kopfweh', 'Für sie gehörst du jetzt zur Familie.', 'katze'),
+    W('Wildschwein und Hausschwein: Was ist anders?', 'Das Hausschwein hat weniger Borsten', 'Das Hausschwein hat mehr Beine', 'Das Wildschwein ist rosa', 'Im Stall braucht es kein dickes Fell.', 'wildschwein'),
+    W('Woran sieht man, dass ein Huhn schlecht fliegt?', 'Schwerer Körper, kurze Flügel', 'Es hat keine Federn', 'Es hat zu viele Beine', '', 'huhn'),
+    W('4 Hühner legen 5 Tage lang je ein Ei. Wie viele?', '20', '9', '16', '4 × 5 = 20', 'huhn'),
+    W('2 Kühe, 1 Huhn, 1 Bäuerin. Wie viele Beine?', '12', '10', '16', '8 + 2 + 2 = 12'),
+    B('Welcher Hund ist am schwersten?', '_bernh', '_husky _collie _schaeferhund', 'Er kann so viel wiegen wie ein Erwachsener.'),
+    B('Welcher Hund bekommt oft schlecht Luft?', '_mops', '_husky _dackel _schaeferhund', 'Die platte Nase ist angezüchtet.'),
+    B('Wer kann auch nachts gut jagen?', 'katze', 'huhn schaf kuh', 'Sie hört und sieht im Dunkeln sehr gut.'),
+    S('Pferde laufen auf den Zehenspitzen.', 1, 'Ja. Der Huf ist ein riesiger Zehennagel.', 'pferd'),
+    S('Katzen schmecken nichts Süßes.', 1, 'Ja. Als Fleischfresser brauchen sie das nicht.', 'katze'),
+    S('Der Magen der Kuh hat vier Teile.', 1, 'Ja. So kann sie sogar hartes Gras verdauen.', 'kuh')
   ],
   zug: [
     B('Wer pflanzt aus Versehen Bäume?', 'haeher', 'ente schwalbe fuchs', 'Aus vergessenen Eicheln wachsen Eichen.'),
@@ -285,7 +408,21 @@ const profi = {
     W('Was wirbelt der Mähdrescher für die Schwalbe auf?', 'Insekten', 'Regenwürmer', 'Brot', 'Darum fliegen Schwalben gern hinterher.', J(44)),
     W('Was ist für Igel nachts am gefährlichsten?', 'Autos', 'Eulen', 'Regen', 'Einrollen hilft gegen Autos leider nicht.', J(62)),
     S('Störche fressen auch Heuschrecken.', 1, 'Ja, in Afrika sogar riesige Mengen.', 'storch'),
-    S('Junge Kuckucke fliegen mit ihren Eltern nach Afrika.', 0, 'Nein, ganz allein. Der Weg ist ihnen angeboren.')
+    S('Junge Kuckucke fliegen mit ihren Eltern nach Afrika.', 0, 'Nein, ganz allein. Der Weg ist ihnen angeboren.'),
+    W('Warum fliegen sie so dicht zusammen?', 'Der Greifvogel kann keinen auswählen', 'Sie haben Angst im Dunkeln', 'Es ist so wenig Platz', 'Im Gewimmel verliert er den Überblick.', J(36)),
+    W('Meise bleibt, Schwalbe geht. Woran liegt das?', 'Am Futter', 'An der Größe', 'An der Farbe', 'Meisen fressen auch Samen, Schwalben nur Insekten.', 'schwalbe'),
+    W('Warum werden die Blätter gelb und rot?', 'Der Baum holt das Grün zurück', 'Die Sonne malt sie an', 'Sie rosten', 'Das Gelb war schon vorher da, nur versteckt.', '_blatt1'),
+    W('Es gibt sehr viele Eicheln. Wovon gibt es bald mehr?', 'Mäuse', 'Schwalben', 'Libellen', 'Und danach auch mehr Eulen und Füchse.', '_eichel'),
+    W('Gimpel aus dem Norden kommen zu uns. Warum?', 'Hier ist der Winter milder', 'Hier gibt es mehr Schnee', 'Sie haben sich verflogen', 'Für sie sind wir der warme Süden.', 'gimpel'),
+    W('Ein Storch fliegt 200 km am Tag. Und in 5 Tagen?', '1000 km', '205 km', '500 km', '5 × 200 = 1000', 'winter/stoerche-zug.jpg'),
+    W('Von 10 Schwalben rasten 3. Dafür kommen 2. Wie viele fliegen?', '9', '7', '15', '10 − 3 + 2 = 9', J(31)),
+    W('Welches Gebirge liegt auf dem Weg nach Süden?', 'Die Alpen', 'Der Harz', 'Der Schwarzwald', 'Viele Vögel fliegen durch die Täler und über Pässe.', J(32)),
+    W('Was passiert in Afrika mit den alten Federn?', 'Sie fallen aus, neue wachsen', 'Sie werden angemalt', 'Sie bleiben für immer', 'Mit frischen Federn geht es wieder heim.', J(35)),
+    W('Im Oktober wiegt ein Igel nur 200 Gramm. Reicht das?', 'Nein, er ist zu leicht', 'Ja, das reicht gut', 'Er ist sogar zu dick', 'Etwa 500 Gramm braucht er für den Winter.', 'igel'),
+    W('Ein Baum steht voller Beeren. Was hat er davon?', 'Vögel verbreiten seine Samen', 'Er wird davon warm', 'Gar nichts', 'Die Samen fallen später mit dem Kot heraus.', 'amsel'),
+    S('Eichhörnchen riechen Nüsse unter der Erde.', 1, 'Ja. So finden sie viele wieder.', 'eich'),
+    S('Auch manche Schmetterlinge fliegen nach Afrika.', 1, 'Ja. Der Distelfalter schafft diese Reise.', 'falter'),
+    S('Jeder Zugvogel lernt den Weg von den Eltern.', 0, 'Nein. Vielen ist die Richtung angeboren.', 'schwalbe')
   ],
   winter: [
     B('Eine Spur endet mitten im Feld. Wer war das?', 'amsel', 'hase fuchs katze', 'Ein Vogel! Er ist weggeflogen.', 'winter/spuren-schnee.jpg'),
@@ -303,6 +440,20 @@ const profi = {
     W('Wo wartet der Marienkäfer auf den Frühling?', 'In einer trockenen Ritze', 'Im Bienenstock', 'In Afrika', 'Oft sitzen viele dicht beieinander.', 'marienkaefer'),
     W('Warum bleibt im Garten ein alter Stängel stehen?', 'Darin überwintern Insekten', 'Er blüht im Winter', 'Er hält den Zaun', 'Drinnen schlafen zum Beispiel junge Wildbienen.', 'tier-wildbiene'),
     S('Ein Zitronenfalter kann draußen Frost überleben.', 1, 'Ja. Er hat ein Frostschutzmittel im Körper.'),
+    W('Warum rollt sich der Igel zum Schlafen ein?', 'So verliert er weniger Wärme', 'So kann er wegrollen', 'So wird er kleiner', 'Eine Kugel hat wenig Oberfläche.', 'winter/igel-winterschlaf.jpg'),
+    W('Maus und Bär im Schnee: Wer kühlt schneller aus?', 'Die Maus', 'Der Bär', 'Beide gleich schnell', 'Kleine Körper verlieren schneller Wärme.', 'maus'),
+    W('Tiere in kalten Ländern haben oft kleine …', 'Ohren', 'Pfoten', 'Zähne', 'Über große Ohren geht viel Wärme verloren.', 'fuchs'),
+    W('Abends wiegt die Meise mehr als morgens. Warum?', 'Nachts verbraucht sie Fett', 'Nachts verliert sie Federn', 'Morgens ist sie nass', 'Darum braucht sie früh am Tag Futter.', 'winter/meise-aufgeplustert.jpg'),
+    W('Warum liegt das Eis oben auf dem Teich?', 'Eis ist leichter als Wasser', 'Die Fische schieben es hoch', 'Oben ist mehr Platz', 'So können die Fische unten überleben.', '_teich'),
+    W('Große Hinterpfoten helfen dem Hasen im Schnee. Wobei?', 'Er sinkt weniger ein', 'Er bleibt trocken', 'Er hört besser', 'Sie wirken wie Schneeschuhe.', 'hase'),
+    W('Der Igel schläft 20 Wochen. Wie viele Monate sind das?', 'Etwa 5', 'Etwa 2', 'Etwa 10', 'Ein Monat hat gut vier Wochen.', J(71)),
+    W('Der Teich ist zu. Warum nicht auf das Eis klopfen?', 'Es schreckt die Fische auf', 'Das Eis wird dicker', 'Die Fische klopfen zurück', 'Das kostet sie Kraft, die sie bis zum Frühling brauchen.', '_teich'),
+    W('Was machen Honigbienen im Winter?', 'Sie kuscheln sich zusammen', 'Sie fliegen nach Afrika', 'Sie sammeln Schnee', 'Die Königin sitzt in der warmen Mitte.', 'biene'),
+    B('Wer frisst auch im Winter Mäuse?', 'fuchs', 'hase eich igel', 'Der Igel schläft ja.'),
+    B('Wer schläft im Winter in Höhlen und Kellern?', 'fledermaus', 'hase amsel fuchs', 'Dort ist es kühl, aber es friert nicht.'),
+    S('Manche Tiere werden im Winter weiß.', 1, 'Ja, zum Beispiel Hermelin und Schneehase.'),
+    S('Frösche können unter dem Eis überwintern.', 1, 'Ja. Dort atmen sie durch die Haut.', 'frosch'),
+    S('Im Winterschlaf wird der Igel ganz kalt.', 1, 'Ja. Nur etwa 5 Grad warm ist er dann.', 'igel')
   ],
   futterhaus: [
     B('Wer läuft kopfüber den Baum hinunter?', 'kleiber', 'taube ente amsel', 'Das kann bei uns kein anderer Vogel so gut.'),
@@ -319,43 +470,64 @@ const profi = {
     W('Eine Feder fällt aus. Ist die Meise krank?', 'Nein, eine neue wächst nach', 'Ja, sehr', 'Ja, sie ist zu alt', 'Einmal im Jahr wechseln Vögel ihr Gefieder.', J('06')),
     W('Was frisst dieser Vogel?', 'Andere Vögel', 'Körner', 'Gras', 'Der Sperber: Sein Hakenschnabel verrät den Jäger.', 'sperber'),
     S('Spatzen baden gern im Staub.', 1, 'Ja. Das hilft gegen Plagegeister im Gefieder.', 'spatz'),
-    S('Ein Specht bekommt vom Klopfen Kopfweh.', 0, 'Nein. Sein Kopf ist dafür gebaut.', 'specht')
+    S('Ein Specht bekommt vom Klopfen Kopfweh.', 0, 'Nein. Sein Kopf ist dafür gebaut.', 'specht'),
+    B('Wem gehört dieser Kopf?', 'spatz', 'buchfink kernbeisser star', 'Graue Kappe, schwarzes Lätzchen.', 'voegel/schnabel-haussperling.jpg'),
+    B('Wem gehört dieser Kopf?', 'buchfink', 'rotkehlchen gimpel spatz', '', 'voegel/schnabel-buchfink.jpg'),
+    B('Wer ist mit der Krähe verwandt?', 'elster', 'amsel taube star', 'Auch der Eichelhäher ist ein Rabenvogel.', 'kraehe'),
+    B('Wer frisst keine Körner?', 'sperber', 'buchfink taube spatz', 'Er kommt nur wegen der Vögel.'),
+    W('6 Meisen fressen je 4 Kerne. Wie viele sind das?', '24', '10', '20', '6 × 4 = 24', '_sonne'),
+    W('12 Kerne für 3 Vögel. Wie viele bekommt jeder?', '4', '3', '9', '12 : 3 = 4', '_sonne'),
+    W('Das Rotkehlchen hat große Augen. Wozu?', 'Es sucht auch im Halbdunkel Futter', 'Es sieht damit unter Wasser', 'Es erschreckt damit Katzen', 'Es singt schon, bevor die Sonne aufgeht.', 'voegel/schnabel-rotkehlchen.jpg'),
+    W('Gäbe es ohne Feinde unendlich viele Meisen?', 'Nein, das Futter reicht nicht', 'Ja, unendlich viele', 'Nein, es gäbe keine mehr', 'Auch Nistplätze sind knapp.', 'meise'),
+    W('Die Krähe kommt, die Meise fliegt. Warum?', 'Der Stärkere frisst zuerst', 'Die Meise ist satt', 'Die Krähe singt zu schön', '', 'kraehe'),
+    W('Warum putzt man das Futterhaus?', 'Im Kot stecken Krankheiten', 'Damit es glänzt', 'Sonst wird es zu schwer', 'Noch besser ist ein Haus, in dem die Vögel nicht im Futter stehen.', 'garten/futter-2'),
+    W('Warum sind Sonnenblumenkerne so gut für Vögel?', 'Sie enthalten viel Fett', 'Sie sind so leicht', 'Sie schmecken nach Zucker', 'Fett gibt Wärme und Kraft.', '_sonne'),
+    W('Im Sommer brauchen Meisenkinder etwas anderes:', 'Weiche Insekten', 'Harte Kerne', 'Meisenknödel', 'Darin steckt viel Eiweiß zum Wachsen.', '_kueken'),
+    W('Welcher Garten hilft Vögeln am meisten?', 'Einer mit Hecken und Wildblumen', 'Einer mit viel Kies', 'Einer mit kurzem Rasen', 'Dort finden sie Futter und Verstecke.', '_wiese'),
+    S('Spatzen verstehen den Warnruf der Meise.', 1, 'Ja. Viele Vögel hören aufeinander.', 'spatz'),
+    S('Der Sperber ist böse.', 0, 'Nein. Auch er muss seine Jungen füttern.', 'sperber'),
+    S('Nistkästen putzt man im Herbst.', 1, 'Ja. So verschwinden Flöhe und Milben.', '_kasten')
   ]
 };
 const sortier = {
   vogel: [
     SORT('Legt es Eier?', '🥚 Ja', '🍼 Nein', 'huhn falter frosch storch spinne', 'igel hund fledermaus hase', { fledermaus: 'Sie bekommt lebende Junge und gibt Milch.', spinne: 'Auch Spinnen legen Eier.', falter: 'Daraus schlüpfen die Raupen.', frosch: 'Froschlaich sind viele kleine Eier.' }),
-    SORT('Ist das ein Vogel?', '🐦 Vogel', '✋ Kein Vogel', 'schwalbe huhn schwan ente elster', 'fledermaus libelle hummel falter', { fledermaus: 'Sie hat Fell, keine Federn.' })
+    SORT('Wohnt es in einer Höhle?', '🕳️ Ja', '🌳 Nein', 'specht meise star kleiber blaumeise', 'storch elster amsel ente', { star: 'Er nimmt gern alte Spechthöhlen.' })
   ],
   wiese: [
     SORT('Kann es fliegen?', '🕊️ Fliegt', '👣 Fliegt nicht', 'hummel falter libelle marienkaefer nachtfalter', 'raupe regenwurm spinne assel', { marienkaefer: 'Die Flügel liegen unter den roten Deckeln.' }),
-    SORT('Wie viele Beine?', '🐝 Sechs', '❌ Nicht sechs', 'biene heuschrecke marienkaefer libelle ameise', 'spinne regenwurm huhn assel', { spinne: 'Sie hat acht Beine.', assel: 'Sie hat vierzehn Beine!' })
+    SORT('Wie viele Beine?', '🐝 Sechs', '❌ Nicht sechs', 'biene heuschrecke marienkaefer libelle ameise', 'spinne regenwurm huhn assel', { spinne: 'Sie hat acht Beine.', assel: 'Sie hat vierzehn Beine!' }),
+    SORT('Ist das ein Insekt?', '🐜 Insekt', '✋ Kein Insekt', 'hummel ameise marienkaefer libelle raupe', 'spinne assel regenwurm schnecke', { raupe: 'Sie wird einmal ein Schmetterling.', assel: 'Sie ist mit den Krebsen verwandt.' })
   ],
   haustier: [
     SORT('Wo lebt es?', '🏠 Beim Menschen', '🌲 Wild', 'hund kuh huhn schaf pferd', 'fuchs wildschwein eich storch wolf'),
-    SORT('Fell oder Federn?', '🐻 Fell', '🐥 Federn', 'hund katze fuchs eich fledermaus', 'huhn ente elster eule', { fledermaus: 'Auch die Fledermaus hat ein Fell.' })
+    SORT('Fell oder Federn?', '🐻 Fell', '🐥 Federn', 'hund katze fuchs eich fledermaus', 'huhn ente elster eule', { fledermaus: 'Auch die Fledermaus hat ein Fell.' }),
+    SORT('Was frisst es?', '🌿 Nur Pflanzen', '🍖 Auch Tiere', 'kuh pferd schaf ziege hase', 'hund katze fuchs schwein huhn', { schwein: 'Schweine fressen fast alles.', huhn: 'Hühner picken auch Würmer und Käfer.' })
   ],
   zug: [
     SORT('Was macht es im Winter?', '✈️ Fliegt fort', '🏡 Bleibt hier', 'storch schwalbe', 'meise specht elster kraehe spatz', { schwalbe: 'Sie braucht fliegende Insekten.' }),
-    SORT('Was frisst es?', '🌿 Pflanzen', '🍖 Tiere', 'hase raupe schaf kuh pferd', 'spinne libelle sperber schwalbe', { libelle: 'Sie fängt Mücken im Flug.' })
+    SORT('Was frisst es?', '🌿 Pflanzen', '🍖 Tiere', 'hase raupe schaf kuh pferd', 'spinne libelle sperber schwalbe', { libelle: 'Sie fängt Mücken im Flug.' }),
+    SORT('Legt es einen Vorrat an?', '🌰 Ja', '✋ Nein', 'eich haeher maus kleiber biene', 'igel schwalbe storch fledermaus', { biene: 'Ihr Vorrat ist der Honig.', igel: 'Er frisst sich lieber dick.' })
   ],
   winter: [
     SORT('Was tut es im Winter?', '😴 Ruht versteckt', '🐾 Ist unterwegs', 'igel fledermaus frosch marienkaefer eidechse', 'fuchs hase amsel meise', { marienkaefer: 'Er sitzt starr in einer Ritze.', frosch: 'Er liegt starr in seinem Versteck.' }),
-    SORT('Wann ist es wach?', '☀️ Am Tag', '🌙 In der Nacht', 'schwalbe biene huhn falter meise', 'fledermaus igel eule nachtfalter')
+    SORT('Wann ist es wach?', '☀️ Am Tag', '🌙 In der Nacht', 'schwalbe biene huhn falter meise', 'fledermaus igel eule nachtfalter'),
+    SORT('Triffst du es im Winter draußen?', '👀 Ja', '🙈 Nein', 'amsel specht hase meise fuchs', 'igel schwalbe frosch fledermaus libelle', { schwalbe: 'Sie ist in Afrika.' })
   ],
   futterhaus: [
     SORT('Gutes Vogelfutter?', '👍 Ja', '👎 Nein', '_nuss _knoedel _sonne _apfel _erdnuss', '_brot _schoko _pommes _bonbon', { _brot: 'Brot quillt im Bauch auf.' }),
-    SORT('Hilft das den Vögeln?', '👍 Ja', '👎 Nein', '_hecke _wasser _kasten _wiese _futterhaus', 'katze _auto _gift _brot', { _hecke: 'Dort sind sie sicher.', _wiese: 'Dort finden sie Raupen und Samen.' })
+    SORT('Hilft das den Vögeln?', '👍 Ja', '👎 Nein', '_hecke _wasser _kasten _wiese _futterhaus', 'katze _auto _gift _brot', { _hecke: 'Dort sind sie sicher.', _wiese: 'Dort finden sie Raupen und Samen.' }),
+    SORT('Was frisst es am liebsten?', '🌻 Körner', '🍎 Weiches', 'buchfink spatz gimpel stieglitz kernbeisser', 'amsel rotkehlchen star', { star: 'Er mag Obst und Fettfutter.' })
   ]
 };
 const REIHE = (f, l, fb) => ({ id: 'r' + (++nr), f, fb: fb || '', karten: l.split(' ').map(k => ({ lab: T[k][0], img: T[k][1] })) });
 const alleReihen = {
-  vogel: [REIHE('Was kommt zuerst?', '_leernest _nest _kueken'), REIHE('Von klein nach groß', 'marienkaefer meise huhn storch')],
-  wiese: [REIHE('Was kommt zuerst?', '_ei _raupe2 _puppe _falter2', 'In der Puppe wird die Raupe zum Schmetterling.'), REIHE('Wenig Beine → viele Beine', 'regenwurm huhn frosch biene spinne', '0, 2, 4, 6 und 8 Beine')],
-  haustier: [REIHE('Von klein nach groß', 'maus huhn schaf pferd'), REIHE('Kleiner Hund → großer Hund', '_chi _dackel _schaeferhund _dogge')],
-  zug: [REIHE('Was passiert mit dem Blatt?', '_blatt1 _blatt2 _blatt3 _blatt5', 'Kleine Tiere und Pilze machen daraus Erde.'), REIHE('Langsam → schnell', 'schnecke huhn hase')],
-  winter: [REIHE('Leicht → schwer', 'marienkaefer rotkehlchen igel wildschwein'), REIHE('Wer frisst wen? Beginne mit der Pflanze', '_loewenzahn hase fuchs')],
-  futterhaus: [REIHE('Wer frisst wen? Beginne mit dem Kleinsten', 'raupe blaumeise sperber', 'Die Meise frisst die Raupe, der Sperber die Meise.'), REIHE('Von klein nach groß', 'blaumeise amsel kraehe storch')]
+  vogel: [REIHE('Was kommt zuerst?', '_leernest _nest _kueken'), REIHE('Von klein nach groß', 'marienkaefer meise huhn storch'), REIHE('Kleines Ei → großes Ei', 'blaumeise amsel huhn storch')],
+  wiese: [REIHE('Was kommt zuerst?', '_ei _raupe2 _puppe _falter2', 'In der Puppe wird die Raupe zum Schmetterling.'), REIHE('Wenig Beine → viele Beine', 'regenwurm huhn frosch biene spinne', '0, 2, 4, 6 und 8 Beine'), REIHE('Wer frisst wen? Beginne mit der Pflanze', '_klee heuschrecke frosch storch', 'Die Heuschrecke frisst Klee, der Frosch die Heuschrecke, der Storch den Frosch.')],
+  haustier: [REIHE('Von klein nach groß', 'maus huhn schaf pferd'), REIHE('Kleiner Hund → großer Hund', '_chi _dackel _schaeferhund _dogge'), REIHE('Leicht → schwer', 'huhn katze schaf kuh')],
+  zug: [REIHE('Was passiert mit dem Blatt?', '_blatt1 _blatt2 _blatt3 _blatt5', 'Kleine Tiere und Pilze machen daraus Erde.'), REIHE('Langsam → schnell', 'schnecke huhn hase'), REIHE('Wer frisst wen? Beginne mit der Pflanze', '_eichel maus fuchs')],
+  winter: [REIHE('Leicht → schwer', 'marienkaefer rotkehlchen igel wildschwein'), REIHE('Wer frisst wen? Beginne mit der Pflanze', '_loewenzahn hase fuchs'), REIHE('Kleine Spur → große Spur', 'maus katze wolf')],
+  futterhaus: [REIHE('Wer frisst wen? Beginne mit dem Kleinsten', 'raupe blaumeise sperber', 'Die Meise frisst die Raupe, der Sperber die Meise.'), REIHE('Von klein nach groß', 'blaumeise amsel kraehe storch'), REIHE('Leicht → schwer', 'blaumeise amsel elster storch')]
 };
 /* Wer bin ich? Vier kurze Hinweise, vom schwersten zum leichtesten */
 const R = (k, gruppe, ...hinweise) => ({ id: 'w' + k, name: T[k][0], bild: T[k][1], hinweise, gruppe, fb: '' });
@@ -384,13 +556,23 @@ const raetselListe = [
   R('regenwurm', 'klein', 'Ich atme durch die Haut.', 'Ich mache die Erde locker.', 'Vögel fressen mich gern.', 'Ich habe keine Beine.'),
   R('falter', 'klein', 'Ich schmecke mit den Füßen.', 'Ich habe einen Rüssel.', 'Ich habe bunte Flügel.', 'Früher war ich eine Raupe.'),
   R('libelle', 'klein', 'Als Kind lebte ich im Wasser.', 'Ich kann rückwärts fliegen.', 'Ich jage am Teich.', 'Ich habe vier lange, durchsichtige Flügel.'),
-  R('heuschrecke', 'klein', 'Meine Kinder sehen fast aus wie ich.', 'Ich sitze gern im Gras.', 'Ich mache Musik ohne Mund.', 'Ich springe sehr weit.')
+  R('heuschrecke', 'klein', 'Meine Kinder sehen fast aus wie ich.', 'Ich sitze gern im Gras.', 'Ich mache Musik ohne Mund.', 'Ich springe sehr weit.'),
+  R('raupe', 'klein', 'Ich wachse und häute mich.', 'Ich fresse fast den ganzen Tag.', 'Vögel füttern mich ihren Kindern.', 'Bald werde ich ein Schmetterling.'),
+  R('assel', 'klein', 'Ich bin mit den Krebsen verwandt.', 'Ich mag es feucht und dunkel.', 'Ich fresse altes Laub.', 'Ich habe vierzehn Beine.'),
+  R('ameise', 'klein', 'Wir sind viele tausend Schwestern.', 'Ich folge einer Duftspur.', 'Ich bin sehr stark.', 'Ich wohne in einem großen Hügel.'),
+  R('star', 'feder', 'Ich ahme andere Vögel nach.', 'Ich fliege in riesigen Schwärmen.', 'Ich stibitze gern Kirschen.', 'Ich bin dunkel mit hellen Punkten.'),
+  R('spatz', 'feder', 'Ich bin fast nie allein.', 'Ich bade gern im Staub.', 'Ich wohne unter dem Dach.', 'Ich rufe: Tschilp!'),
+  R('taube', 'feder', 'Ich füttere meine Kinder mit Kropfmilch.', 'Mein Nest ist nur ein paar Zweige dick.', 'Ich nicke beim Laufen.', 'Ich gurre.'),
+  R('kleiber', 'feder', 'Ich klebe mein Loch mit Lehm zu.', 'Ich verstecke Futter in der Rinde.', 'Ich trage eine schwarze Augenbinde.', 'Ich laufe kopfüber den Baum hinunter.'),
+  R('sperber', 'feder', 'Ich fliege flach an der Hecke entlang.', 'Mein Schnabel ist ein Haken.', 'Meine Beute sind kleine Vögel.', 'Am Futterhaus fliehen alle vor mir.'),
+  R('wolf', 'fell', 'Ich lebe mit meiner Familie.', 'Ich laufe viele Kilometer am Tag.', 'Der Hund stammt von mir ab.', 'Ich heule.'),
+  R('maus', 'fell', 'Ich habe viele Kinder und viele Feinde.', 'Ich knabbere gern Samen.', 'Ich wohne in einem kleinen Loch.', 'Die Katze jagt mich.')
 ];
 const Z = ['vogel', 'wiese', 'haustier', 'zug', 'winter', 'futterhaus'];
 const jede = f => Object.fromEntries(Z.map((z, i) => [z, f(z, i)]));
 const zone = (name, titel, em, farbe, hell, bild, wn, ws, wb, abk, falle) => ({ name, titel, pass: titel, em, farbe, hell, bild, wirt: { n: wn, s: ws, bild: wb }, abk: { em: abk[0], n: abk[1], t: 'Richtig? Dann ab nach vorn!' }, falle: { em: falle[0], n: falle[1], bild: falle[2], t: 'Richtig? Dann bist du gerettet!' } });
 window.RALLYE = {
-  stand: '2026-12-30',
+  stand: '2026-12-30b',
   zonen: {
     vogel: zone('Frühling', 'Vögel und Nester', '🐣', '#7bb661', '#e3f1d6', 'durchsjahr/05.jpg', 'Buchfink Benno', 'singt in der Hecke', 'rallye/leicht/buchfink', ['🌬️', 'Aufwind'], ['🦅', 'Sperber', 'rallye/leicht/sperber']),
     wiese: zone('Sommer', 'Auf der Wiese', '🌼', '#d9b43c', '#f7efcf', 'wiese-sommer', 'Spinne Karla', 'sitzt in der Blüte', 'karla', ['🕳️', 'Maulwurfsgang'], ['🚜', 'Rasenmäher']),
